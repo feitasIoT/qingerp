@@ -484,12 +484,9 @@ class TestAccrualReturnCycle(TransactionCase):
             self.assertAlmostEqual(bill.amount_residual, 1000)
             self.assertAlmostEqual(sum(payment_lines.mapped('amount_residual_currency')), 1000)
             self.assertFalse(any(payment_lines.mapped('reconciled')))
-            # Odoo 20 removes the previous exchange-difference entries while
-            # undoing the partial reconciliations. The remaining company-
-            # currency amount therefore stays on payable until it is matched
-            # again, while the payment exchange line keeps the journal entry
-            # balanced.
-            self._assert_foreign_balances(bank, -7180, 40, -60, 7200)
+            # Reversing both exchange entries leaves the original bill and
+            # payments on payable: 2,800 + 4,380 - 7,200 = -20 CNY.
+            self._assert_foreign_balances(bank, -7180, -20, 0, 7200)
             for payment in (advance, payments - advance):
                 line = payment.move_id.line_ids.filtered(lambda line: line.account_id == payable)
                 bill.js_assign_outstanding_line(line.id)
@@ -498,10 +495,9 @@ class TestAccrualReturnCycle(TransactionCase):
             self.assertTrue(all(bill_lines.mapped('reconciled')))
             self.assertEqual(self.env['account.payment'].search([
                 ('company_id', '=', self.company.id), ('partner_id', '=', self.vendor.id)]), payments)
-            # The rematch is dated on August 25 in Odoo 20. Its replacement
-            # exchange entry clears the foreign amount while retaining the
-            # company-currency difference on payable.
-            self._assert_foreign_balances(bank, -7180, 60, -80, 7200)
+            # The August 25 rematch posts new exchange entries, clearing
+            # payable and restoring the net exchange gain of 20 CNY.
+            self._assert_foreign_balances(bank, -7180, 0, -20, 7200)
 
     def _assert_foreign_balances(self, bank, bank_balance, payable_balance, exchange_balance, stock_value):
         lines = self.env['account.move.line'].search([
@@ -605,8 +601,9 @@ class TestAccrualReturnCycle(TransactionCase):
             self.assertNotEqual(saved.result_file, fresh.result_file)
         expected_by_state = {
             'paid': [('2026-08-05', 2800), ('2026-08-15', -4320), ('2026-08-21', 0)],
-            'unmatched': [('2026-08-05', 2800), ('2026-08-15', -4400), ('2026-08-21', 40)],
-            'rematched': [('2026-08-05', 2800), ('2026-08-15', -4400), ('2026-08-21', 40)],
+            # The rematch entries dated August 25 are outside these cutoffs.
+            'unmatched': [('2026-08-05', 2800), ('2026-08-15', -4400), ('2026-08-21', -20)],
+            'rematched': [('2026-08-05', 2800), ('2026-08-15', -4400), ('2026-08-21', -20)],
         }
         for stage, state in [('paid', original), ('unmatched', undone), ('rematched', restored)]:
             for cutoff, expected in expected_by_state[stage]:

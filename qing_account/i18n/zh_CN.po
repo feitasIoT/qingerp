@@ -53,12 +53,16 @@ msgid "Over 90 Days Overdue"
 msgstr "逾期90天以上"
 
 #. module: qing_account
+#. odoo-python
 #: model:ir.model.fields.selection,name:qing_account.selection__qing_partner_statement__account_type__liability_payable
+#: code:addons/qing_account/wizard/partner_statement.py:0
 msgid "Payable"
 msgstr "应付"
 
 #. module: qing_account
+#. odoo-python
 #: model:ir.model.fields.selection,name:qing_account.selection__qing_partner_statement__account_type__asset_receivable
+#: code:addons/qing_account/wizard/partner_statement.py:0
 msgid "Receivable"
 msgstr "应收"
 
@@ -118,3 +122,2133 @@ msgstr "编码"
 #: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__account_type
 msgid "Partner Type"
 msgstr "往来类型"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "%s days apart"
+msgstr "日期相差 %s 天"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "%s on this page"
+msgstr "本页 %s 笔"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "%s payment method \"%s\""
+msgstr "%s方式「%s」"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "A bank reference already exists with different details. Review the transaction."
+msgstr "已有同流水号但明细不同，请核对。"
+
+#. module: qing_account
+#: model:ir.model.constraint,message:qing_account.constraint_account_bank_statement_line_qing_bank_reference_unique
+msgid "A bank reference must be unique within a bank journal."
+msgstr "同一银行日记账的银行流水号不能重复。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "An accounting manager in the current company must perform this action."
+msgstr "请由当前公司的财务管理员操作。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+#: model:ir.ui.menu,name:qing_account.menu_bank_configuration
+#: model:ir.ui.menu,name:qing_account.menu_bank_root
+msgid "Bank"
+msgstr "银行"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Bank Amount"
+msgstr "银行金额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Bank Clearing Configuration Check"
+msgstr "银行清算配置检查"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+#: model:ir.actions.client,name:qing_account.action_bank_workbench
+#: model:ir.ui.menu,name:qing_account.menu_bank_workbench
+msgid "Bank Reconciliation Workbench"
+msgstr "银行对账工作台"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_bank_statement_line__qing_bank_reference
+msgid "Bank Reference"
+msgstr "银行流水号"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Bank Reference:"
+msgstr "银行流水号："
+
+#. module: qing_account
+#: model:ir.actions.act_window,name:qing_account.action_bank_transactions
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__line_id
+#: model:ir.ui.menu,name:qing_account.menu_bank_transactions
+msgid "Bank Transactions"
+msgstr "银行流水"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Bank ledger"
+msgstr "银行存款"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "Bank match completed"
+msgstr "已完成银行匹配"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Bank suspense"
+msgstr "银行暂记"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_payment_match_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Candidate Payments"
+msgstr "候选收付款"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Candidates are ranked by partner, account, and date. Verify each match."
+msgstr "按往来单位、对方账号及日期接近程度排序。金额相同仍需核实。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Check the bank clearing configuration."
+msgstr "请先检查银行清算配置。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Company currency · Match full payments"
+msgstr "本位币 · 整笔收付款匹配"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Configure a %s payment method."
+msgstr "%s方式未配置。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Configure the account for %s."
+msgstr "%s科目未配置。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_payment_match_form
+msgid "Confirm Match"
+msgstr "确认匹配"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Confirm and Next"
+msgstr "确认并下一笔"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Confirming clears the bank entry against the existing payment."
+msgstr "确认仅完成银行清算，不会重复登记收付款。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Current Bank Transaction"
+msgstr "当前流水"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "End Date"
+msgstr "结束日期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Enter a nonzero bank amount, positive for money in and negative for money out."
+msgstr "银行流水金额不能为 0，请填写实际金额：收入为正数，支出为负数。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Enter the actual amount before saving, or delete this draft transaction."
+msgstr "此记录金额为 0，不代表已匹配付款。请补填实际金额后保存，或删除误建记录。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_bank_statement_line__qing_import_filename
+msgid "Imported File"
+msgstr "导入文件"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Incoming"
+msgstr "收款"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Loading candidates…"
+msgstr "正在加载候选…"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_bank_statement_line__qing_edit_locked
+msgid "Locked After Match"
+msgstr "匹配后锁定"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Match"
+msgstr "本次匹配"
+
+#. module: qing_account
+#: model:ir.model,name:qing_account.model_qing_bank_payment_match
+msgid "Match Bank Transaction to Payment"
+msgstr "匹配银行流水与收付款"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Match Payment"
+msgstr "匹配收付款"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_list
+msgid "Matched"
+msgstr "已匹配"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_bank_statement_line__qing_matched_payment_id
+msgid "Matched Payment"
+msgstr "匹配的收付款"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Next"
+msgstr "下一页"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "No eligible recorded payment. Change the search or skip this transaction."
+msgstr "没有符合条件的已登记收付款。可修改搜索词，或暂时跳过此流水；手续费、拆分合并等场景将在后续支持。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "No pending bank transactions match these filters."
+msgstr "当前筛选下没有待处理流水。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid ""
+"No posted payment is eligible. Check the journal, currency, amount, and accounting entry on the "
+"payment."
+msgstr "没有可匹配的已过账待清算付款。请检查是否已登记同银行、同币种、同金额的收付款，以及付款是否生成会计分录；仅显示“完成”不代表存在可核销分录。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Only accounting managers can match bank transactions."
+msgstr "仅财务管理员可以匹配银行流水。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Only accounting managers can use the bank reconciliation workbench."
+msgstr "仅财务管理员可以使用银行对账工作台。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Only accounting managers in the current company can check this configuration."
+msgstr "请由当前公司的财务管理员检查配置。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Only the first 50 candidates are shown. Narrow the search by partner or payment number."
+msgstr "候选超过 50 条，仅显示优先项；可输入往来单位或单号缩小搜索范围。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Open Payment"
+msgstr "查看收付款"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Outgoing"
+msgstr "付款"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Over 1,000 payments have the same amount. Narrow the search by partner or payment number."
+msgstr "同额收付款超过 1000 条，请输入往来单位或单号缩小搜索范围。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__payment_partner_id
+msgid "Partner"
+msgstr "往来单位"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Partner Account:"
+msgstr "对方账号："
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Partner:"
+msgstr "对方："
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__payment_id
+msgid "Payment"
+msgstr "收付款"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__payment_amount
+msgid "Payment Amount"
+msgstr "付款金额"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__payment_date
+msgid "Payment Date"
+msgstr "付款日期"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_search
+msgid "Pending"
+msgstr "待认领"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Pending Bank Transactions"
+msgstr "待处理流水"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Post the bank entry and the payment entry before matching."
+msgstr "流水凭证和收付款凭证必须已经过账。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Previous"
+msgstr "上一页"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_search
+msgid "Processed"
+msgstr "已处理"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Processing…"
+msgstr "正在处理…"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Refresh Pending"
+msgstr "刷新待处理"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Refresh the pending list. This transaction has already been processed."
+msgstr "此流水已处理，请刷新待处理列表。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Remaining Difference:"
+msgstr "剩余差额："
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Review the possible duplicates and confirm they are distinct, or correct the file."
+msgstr "请检查疑似重复，确认是不同交易或修正文件。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Same account holder"
+msgstr "户名一致"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Same day"
+msgstr "同日"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Same partner"
+msgstr "往来单位一致"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Same partner account"
+msgstr "对方账号一致"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Search"
+msgstr "搜索"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Search by partner or payment number"
+msgstr "搜索往来单位或收付款单号"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Search candidate payments"
+msgstr "搜索候选收付款"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Select a bank journal."
+msgstr "请选择银行日记账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Select a bank transaction in the current company."
+msgstr "请选择当前公司的银行流水。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Select a candidate payment."
+msgstr "请在候选列表中选择一笔收付款。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_payment_match_form
+msgid ""
+"Select a recorded payment and verify its partner, amount, and date. Match the full amount in the "
+"company currency using the same bank journal."
+msgstr "选择已有收付款，核实往来单位、金额及日期。本入口支持同银行、本位币、整笔匹配；不会新建收付款或重复核销发票。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Select a transaction. Select a skipped transaction again or refresh the pending list."
+msgstr "请选择左侧流水。已暂时跳过的流水可重新选择，或点击“刷新待处理”。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Select an active bank journal in the current company."
+msgstr "请选择当前公司已启用的银行日记账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Select an unlocked bank transaction."
+msgstr "请选择未锁定的银行流水。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Select an unmatched payment for the full amount."
+msgstr "当前入口只支持整笔未匹配的收付款。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Set a bank account, bank ledger account, and suspense account on the journal."
+msgstr "请设置日记账的银行账号、银行科目和暂记科目。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Set a clearing account for %s and check the accounts used on existing payments."
+msgstr "%s未显式设置待清算科目，社区版可能自动补用科目；请明确配置并核查已有付款的实际科目。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Skip for Now"
+msgstr "暂时跳过"
+
+#. module: qing_account
+#. odoo-javascript
+#. odoo-python
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__date_from
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__date_from
+msgid "Start Date"
+msgstr "开始日期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "The account for %s is inactive or belongs to another company."
+msgstr "%s科目已停用或不属于本公司。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The bank entry is locked. Its match cannot be undone."
+msgstr "已锁定的银行凭证不能撤销匹配。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The bank entry is unposted or locked and cannot be matched."
+msgstr "流水凭证尚未过账或已锁定，当前不能匹配。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The bank journal does not belong to the current company."
+msgstr "银行日记账不属于当前公司。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "The bank transaction and the payment have different amounts or directions."
+msgstr "银行收支方向或金额与收付款不一致。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid ""
+"The clearing and suspense configuration passed. Check the journal entries on existing payments "
+"individually."
+msgstr "待收、待付及银行暂记配置检查通过。已有付款是否生成分录，仍须逐笔核实。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "The confirmed account number does not match the journal."
+msgstr "确认的银行账号与日记账不一致。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "The currency on the clearing account for %s must match the journal."
+msgstr "%s的待清算科目固定币种与日记账不一致。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The file, settings, or existing transactions have changed. Preview again."
+msgstr "文件、配置或已有流水已变化，请重新预览。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The payment no longer exists. Refresh the list."
+msgstr "收付款已不存在，请刷新。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The start date must be on or before the end date."
+msgstr "开始日期不能晚于结束日期。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "The suspense and bank ledger accounts must be different."
+msgstr "银行暂记科目不能与银行存款科目相同。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The transaction or payment changed. Refresh the candidates and verify the match."
+msgstr "流水或收付款已变化，请刷新候选后重新核实。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The upload repeats a bank transaction reference. Review the file."
+msgstr "文件包含重复银行流水号，请核对。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "This action matches payments in the company currency."
+msgstr "当前匹配入口仅支持本位币收付款；外币匹配将单独支持。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "This transaction has no bank match to undo."
+msgstr "此流水尚未匹配，无需 Reset。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "The quick match uses the company currency. Use Allocate Payment or Fee for foreign currencies."
+msgstr "快速匹配仅支持本位币。外币流水请使用“分配收付款或手续费”。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Too many transactions on these dates. Import a smaller date range."
+msgstr "这些日期的流水过多，请缩小日期范围。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "Unavailable"
+msgstr "未提供"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Undo Last Match"
+msgstr "撤销上次匹配"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Undo Match"
+msgstr "Reset（撤销匹配）"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Undo the bank match before editing or deleting this transaction."
+msgstr "已匹配的银行流水必须先 Reset（撤销匹配），才能编辑或删除。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "Undo the last bank match and keep the recorded payment and invoice reconciliation?"
+msgstr "撤销上次银行匹配？已登记收付款及其发票核销会保留。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Undo the match before editing or deleting this bank transaction."
+msgstr "已匹配流水已锁定，请先 Reset（撤销匹配）再编辑或删除。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Undo this match and keep the recorded payment and invoice reconciliation?"
+msgstr "撤销本笔流水的银行匹配？已登记收付款与发票的核销不受此操作影响。"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "Unknown"
+msgstr "未识别"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.js:0
+msgid "Unknown Partner"
+msgstr "未识别往来单位"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Use a dedicated clearing account for %s."
+msgstr "%s须使用独立待清算科目，不能使用银行存款或银行暂记科目。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Use a transaction and a payment from the same journal in the current company."
+msgstr "流水和收付款必须属于当前公司、同一个银行日记账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_journal.py:0
+msgid "Use an active, reconcilable current asset or liability account in this company for %s."
+msgstr "%s的待清算科目须为本公司启用、允许核销的流动资产或流动负债科目。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_payment_match.py:0
+msgid "Use an unmatched transaction and a payment with one unreconciled clearing line."
+msgstr "流水必须待认领，且收付款必须有一条未核销的银行待清算明细。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+msgid "Use positive amounts for money in and negative amounts for money out."
+msgstr "收入填写正数，支出填写负数；不能为 0。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Use the original workflow for automatically generated payments on this transaction."
+msgstr "流水已有其他自动生成付款，请使用对应原生流程处理。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_account_journal_form_clearing
+#: model:ir.actions.act_window,name:qing_account.action_bank_clearing_configuration
+#: model:ir.ui.menu,name:qing_account.menu_bank_clearing_configuration
+msgid "Bank Clearing Configuration"
+msgstr "银行清算配置"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_account_journal_form_clearing
+msgid ""
+"In the Incoming Payments and Outgoing Payments tabs, set separate outstanding receipts and "
+"outstanding payments accounts. Enable reconciliation for both accounts."
+msgstr "在「收到的付款」和「外付付款」页签中设置独立的待收、待付清算科目，并为两个科目启用「允许核销」。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_account_journal_form_clearing
+msgid ""
+"If these fields are empty, Community Edition may use a default clearing account. Set them "
+"explicitly so later payments use the intended accounts. The workbench flow of registering payments"
+" before importing bank transactions requires dedicated clearing accounts."
+msgstr "社区版留空时可能使用系统的默认清算科目。请明确指定科目，让后续付款使用相应科目。先登记付款、再导入银行流水的工作台流程需要使用独立的清算科目。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_account_journal_form_clearing
+msgid "Review existing payments separately after changing these settings."
+msgstr "调整配置后，请另行核对历史付款。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_account_journal_form_clearing
+msgid "Check Bank Clearing Configuration"
+msgstr "检查银行清算配置"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_profile_form
+msgid "Column Mapping (Leave Unused Optional Columns Blank)"
+msgstr "列名映射；可选列不使用时留空"
+
+#. module: qing_account
+#: model:ir.actions.act_window,name:qing_account.action_bank_import
+#: model:ir.ui.menu,name:qing_account.menu_bank_import
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid "Import Bank Transactions"
+msgstr "导入银行流水"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid "Preview and Check for Duplicates"
+msgstr "预览与查重"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid ""
+"Confirm that your bank account number and transaction signs are correct. This creates bank "
+"transactions and related journal entries."
+msgstr "确认本方银行账号及收支方向正确？此操作将创建银行交易及关联会计凭证。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid "Confirm Import"
+msgstr "确认导入"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Close"
+msgstr "关闭"
+
+#. module: qing_account
+#: model:ir.actions.act_window,name:qing_account.action_bank_profiles
+#: model:ir.model,name:qing_account.model_qing_bank_import_profile
+#: model:ir.ui.menu,name:qing_account.menu_bank_profiles
+msgid "Bank CSV Profiles"
+msgstr "银行 CSV 格式模板"
+
+#. module: qing_account
+#: model:qing.bank.import.profile,name:qing_account.bank_profile_standard
+msgid "Standard CSV (Positive Income, Negative Expense)"
+msgstr "标准 CSV（收入正、支出负）"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid ""
+"Preview the file and verify your account number and transaction signs before importing. Importing "
+"creates bank transactions and related journal entries in the bank suspense account. Each file is "
+"limited to 1 MiB and 2,000 rows."
+msgstr "先预览并核实本方账号及收支方向，再确认导入。确认后生成原生银行交易及关联凭证，暂记于银行暂记科目。单个文件限 1 MiB、2000 条。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid "Download Blank Standard CSV Template"
+msgstr "下载标准空白 CSV 模板"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.actions.act_window,name:qing_account.action_statement_snapshot
+#: model:ir.model,name:qing_account.model_qing_statement_snapshot
+#: model:ir.ui.menu,name:qing_account.menu_statement_snapshot
+#: model_terms:ir.ui.view,arch_db:qing_account.view_statement_snapshot_form
+msgid "Partner Statement Snapshot"
+msgstr "客商对账快照"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_statement_snapshot_form
+msgid ""
+"This snapshot records the statement at generation time. Later reconciliations do not change it. "
+"Each new snapshot is saved separately. The snapshot does not record customer approval or "
+"constitute an official accounting archive."
+msgstr "保存的是生成时的对账结果，后续核销不会改写此记录。新快照另存，不覆盖原记录；本快照不代表客户已确认或正式会计档案。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.actions.act_window,name:qing_account.action_partner_statement
+#: model:ir.model,name:qing_account.model_qing_partner_statement
+#: model:ir.ui.menu,name:qing_account.menu_partner_statement
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+msgid "Partner Statements and Aging"
+msgstr "客商对账与账龄"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+msgid "Generate Statement"
+msgstr "生成对账"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+msgid "Regenerate and Save Snapshot"
+msgstr "重新生成并保存快照"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+msgid "View Statement Journal Items"
+msgstr "查看范围分录"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_partner_statement_form
+msgid ""
+"The statement includes posted receivable and payable items of the current company, including "
+"opening balances, payments, credit notes, and other items. It excludes advances posted to other "
+"account types and does not reconcile any entries. Leave counterparties blank to include all or "
+"select exact contacts."
+msgstr ""
+"仅统计当前公司已过账应收应付科目，包含期初、收付款、贷项及其他往来分录。 预收预付专用的非应收应付科目暂不纳入；本功能只读，不执行核销。 留空往来单位查询全部，指定时按所选联系人精确筛选。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid ""
+"<p>Book balances show debits as positive and credits as negative. Aging shows debit receivables "
+"and credit payables as positive. Reverse open items are shown separately without classifying them "
+"as advances. The accounting date is used when there is no due date, and items due on the cutoff "
+"date are not overdue. Foreign amounts are grouped by currency. The statement is calculated from "
+"current posted entries and reconciliations. Regenerate it after unreconciliation or backdated "
+"changes.</p>"
+msgstr ""
+"<p>账面余额借正贷负；账龄应收借方、应付贷方为正，反向未结单列，不自动认定为预收预付。无到期日按记账日计算；截止日当天到期列未到期。原币按币种分组。按当前有效凭证及核销关系回算，撤销核销或回溯改账后须重新生成；本结果不是历史冻结快照。</p>"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__date_to
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__date_to
+msgid "Cutoff Date"
+msgstr "截止日期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__partner_ids
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Counterparty"
+msgstr "往来单位"
+
+#. module: qing_account
+#: model:ir.model.fields,help:qing_account.field_qing_partner_statement__partner_ids
+msgid ""
+"Leave blank to include all counterparties. Selecting contacts filters those exact contacts without"
+" grouping their child contacts."
+msgstr "留空查询全部；指定时按所选联系人精确筛选，不自动合并子联系人。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__result
+msgid "Statement and Aging"
+msgstr "对账与账龄"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__result_file
+msgid "Download Details (CSV)"
+msgstr "下载明细 CSV"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "No Counterparty Set"
+msgstr "未填写往来单位"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "<p>%s / %s to %s / company currency %s. %s posted counterparty journal items.</p>"
+msgstr "<p>%s / %s 至 %s / 本位币 %s；共 %s 条已过账往来分录。</p>"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid ""
+"<p>This snapshot reflects the entries and reconciliations in effect when it was saved. Later "
+"changes do not overwrite it. Book balances show debits as positive and credits as negative. Aging "
+"shows credit payables as positive and reverse open items separately. The accounting date is used "
+"for missing due dates, items due on the cutoff date are not overdue, and foreign amounts are "
+"grouped by currency.</p>"
+msgstr ""
+"<p>此为保存时按当时有效凭证和核销关系生成的固定快照，后续变更不改写本结果。账面余额借正贷负；账龄应付贷方为正，反向未结单列。无到期日按记账日；当天到期列未到期；原币按币种分组。</p>"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Date"
+msgstr "日期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Journal Entry"
+msgstr "凭证"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Journal Item ID"
+msgstr "分录ID"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Account"
+msgstr "科目"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Memo"
+msgstr "摘要"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Type"
+msgstr "类别"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Due Date"
+msgstr "到期日"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.model,name:qing_account.model_res_currency
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_payment_match__payment_currency_id
+msgid "Currency"
+msgstr "币种"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Debit"
+msgstr "借方"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Credit"
+msgstr "贷方"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Amount in Original Currency"
+msgstr "原币发生额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Open in Company Currency at Cutoff"
+msgstr "截止日未结本币"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Open in Original Currency at Cutoff"
+msgstr "截止日未结原币"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Aging"
+msgstr "账龄"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Period Classification"
+msgstr "期间归属"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_partner_statement__company_id
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__company_id
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Company Currency"
+msgstr "本位币"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Statement Journal Items"
+msgstr "对账范围分录"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Only accounting managers can generate partner statements."
+msgstr "仅财务管理员可以生成客商对账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Switch back to the company that created this statement wizard."
+msgstr "请切换回创建对账向导时的公司。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Enter a valid date range with a start date on or before the cutoff date."
+msgstr "请填写有效的起止日期，开始日期不能晚于截止日期。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Selected counterparties cannot belong to another company."
+msgstr "选择的往来单位不能属于其他公司。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "More than 10,000 historical journal items match. Run separate statements by counterparty."
+msgstr "所选范围含超过10000条历史往来分录，请按往来单位拆分核对。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Opening History"
+msgstr "期初历史"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Current Period"
+msgstr "本期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Foreign Currency"
+msgstr "原币"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Opening Balance"
+msgstr "期初"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Period Debit"
+msgstr "本期借方"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Period Credit"
+msgstr "本期贷方"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/partner_statement.py:0
+msgid "Closing Balance"
+msgstr "期末"
+
+#. module: qing_account
+#: model:ir.model,name:qing_account.model_qing_bank_import
+msgid "Bank Transaction Import"
+msgstr "银行流水导入"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Already Imported (Skip)"
+msgstr "已导入，跳过"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Possible Duplicate (Review)"
+msgstr "疑似重复，需确认"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Ready to Import"
+msgstr "可导入"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Amount"
+msgstr "金额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Transaction Reference"
+msgstr "流水号"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Check"
+msgstr "检查"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__allow_suspected
+msgid "I verified that the possible duplicates are distinct transactions. Import them."
+msgstr "已核实疑似重复项均为独立真实交易，仍然导入"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__bank_account
+msgid "Confirm Own Bank Account Number"
+msgstr "确认本方银行账号"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__file
+msgid "Bank File"
+msgstr "银行文件"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__journal_id
+msgid "Bank Journal"
+msgstr "银行日记账"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__preview
+msgid "Preview Results"
+msgstr "预览结果"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__profile_id
+msgid "Import Profile"
+msgstr "格式模板"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Only accounting managers can import bank transactions."
+msgstr "仅财务管理员可以导入银行流水。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Upload a CSV file of at most 1 MiB."
+msgstr "请上传不超过 1 MiB 的 CSV 文件。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The header row number must be between 1 and 100."
+msgstr "表头行号必须在 1 至 100 之间。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The header contains duplicate or empty columns."
+msgstr "表头存在重复列或空列。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid ""
+"The CSV header does not match the profile. Leave unused optional columns blank in the profile."
+msgstr "CSV 表头与模板不匹配；不使用的可选列请在模板中留空。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The CSV has no transactions."
+msgstr "CSV 没有交易数据。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Check the encoding, date format, and structure against the CSV profile."
+msgstr "CSV 编码、日期或结构不正确，请检查格式模板。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The CSV has inconsistent column counts or more than 2,000 rows. Split the file."
+msgstr "CSV 列数不一致或超过 2000 条；请拆分文件。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "The CSV currency does not match the bank journal currency."
+msgstr "CSV 币种与银行日记账币种不一致。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Amounts must be non-zero and respect the currency precision."
+msgstr "金额不能为零，也不能超过币种精度。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Each bank transaction must have a memo."
+msgstr "每笔流水必须有摘要。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid ""
+"Amounts must be plain numbers without thousands separators, scientific notation, or currency "
+"symbols."
+msgstr "金额必须是普通数字，不含千分符、科学计数或货币符号。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Income and expense must be non-negative and cannot both have an amount."
+msgstr "收入和支出必须非负，且不能同时有金额。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__account_type
+msgid "Counterparty Type"
+msgstr "往来类型"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__captured_at
+msgid "Captured At"
+msgstr "保存时间"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__captured_by
+msgid "Captured By"
+msgstr "保存人"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__captured_by_name
+msgid "Captured By Name at the Time"
+msgstr "保存人名称（当时）"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__name
+msgid "Name"
+msgstr "名称"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__partner_scope
+msgid "Counterparty Scope at the Time"
+msgstr "往来范围（当时）"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__result
+msgid "Statement and Aging Snapshot"
+msgstr "对账与账龄快照"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_statement_snapshot__result_file
+msgid "Download Snapshot Details (CSV)"
+msgstr "下载快照明细 CSV"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "Save the snapshot from the partner statement wizard."
+msgstr "请从客商对账向导保存快照。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "Saved statement snapshots are immutable. Generate and save a new snapshot."
+msgstr "对账快照保存后不可修改，请重新生成并另存快照。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "Statement snapshots cannot be deleted."
+msgstr "对账快照不可删除。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "Statement snapshots cannot be duplicated. Generate a new one from the wizard."
+msgstr "对账快照不可复制，请从向导重新生成。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "Statement Snapshot %s — %s"
+msgstr "对账快照 %s — %s"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/statement_snapshot.py:0
+msgid "All Partners"
+msgstr "全部往来单位"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__account_column
+msgid "Counterparty Account Column"
+msgstr "对方账号列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__amount_column
+msgid "Amount Column"
+msgstr "金额列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__currency_column
+msgid "Currency Column"
+msgstr "币种列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__date_column
+msgid "Date Column"
+msgstr "日期列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__date_format
+msgid "Date Format"
+msgstr "日期格式"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__expense_column
+msgid "Expense Column"
+msgstr "支出列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__header_row
+msgid "Header Row Number"
+msgstr "表头行号"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__income_column
+msgid "Income Column"
+msgstr "收入列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__memo_column
+msgid "Memo Column"
+msgstr "摘要列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__name
+msgid "Profile Name"
+msgstr "模板名称"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__partner_column
+msgid "Counterparty Name Column"
+msgstr "对方户名列"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import_profile__reference_column
+msgid "Bank Reference Column"
+msgstr "银行流水号列"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "A hard lock cannot be removed or moved to an earlier date."
+msgstr "永久锁账日期不能移除或提前。"
+
+#. module: qing_account
+#: model:ir.actions.act_window,name:qing_account.action_qing_accounting_period
+#: model:ir.model,name:qing_account.model_qing_accounting_period
+#: model:ir.ui.menu,name:qing_account.menu_qing_accounting_period
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Accounting Period Controls"
+msgstr "会计期间控制"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid ""
+"Apply these settings to this company? A hard lock cannot be removed or moved to an earlier date."
+msgstr "将这些设置应用到当前公司？永久锁账日期不能移除或提前。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Closing Checklist"
+msgstr "期末检查清单"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/accounting_period.py:0
+msgid "Company settings changed. Reopen this wizard and review the latest values."
+msgstr "公司设置已更改。请重新打开此窗口并核对最新设置。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/accounting_period.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__draft_entry_count
+msgid "Draft Journal Entries"
+msgstr "草稿凭证"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Fiscal Year"
+msgstr "会计年度"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__fiscalyear_last_day
+msgid "Fiscal Year End Day"
+msgstr "财年结束日"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__fiscalyear_last_month
+msgid "Fiscal Year End Month"
+msgstr "财年结束月份"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__hard_lock_date
+msgid "Hard Lock Through"
+msgstr "永久锁账日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__fiscalyear_lock_date
+msgid "Lock All Entries Through"
+msgstr "总账锁账日期"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Lock Dates"
+msgstr "锁账日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__purchase_lock_date
+msgid "Lock Purchases Through"
+msgstr "采购锁账日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__sale_lock_date
+msgid "Lock Sales Through"
+msgstr "销售锁账日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__tax_lock_date
+msgid "Lock Tax Entries Through"
+msgstr "税务锁账日期"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/accounting_period.py:0
+msgid "Only accounting managers can manage periods."
+msgstr "仅财务管理员可以管理会计期间。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Review Bank Transactions"
+msgstr "查看银行流水"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Review Draft Entries"
+msgstr "查看草稿凭证"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__check_date
+msgid "Review Through"
+msgstr "检查截止日期"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_accounting_period_form
+msgid "Save Period Settings"
+msgstr "保存会计期间设置"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/accounting_period.py:0
+msgid "Switch to the company selected in this period."
+msgstr "请切换到此会计期间所属的公司。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/accounting_period.py:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_accounting_period__unreconciled_bank_count
+msgid "Unreconciled Bank Transactions"
+msgstr "未核销银行流水"
+
+#. module: qing_account
+#: model:ir.model.fields.selection,name:qing_account.selection__res_company__qing_fx_provider__ecb
+#: model:ir.model.fields.selection,name:qing_account.selection__res_currency_rate__qing_rate_source__ecb
+msgid "European Central Bank"
+msgstr "欧洲央行"
+
+#. module: qing_account
+#: model:ir.model.fields.selection,name:qing_account.selection__res_company__qing_fx_provider__manual
+msgid "Manual"
+msgstr "手动"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_res_currency_rate__qing_rate_source
+msgid "Rate Source"
+msgstr "汇率来源"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_res_config_settings_form_ecb
+#: model:ir.model.fields,field_description:qing_account.field_res_company__qing_fx_provider
+msgid "Exchange Rate Provider"
+msgstr "汇率来源"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_res_config_settings_form_ecb
+msgid "Exchange Rates"
+msgstr "汇率"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_res_company__qing_fx_last_quote_date
+msgid "Last ECB Quote Date"
+msgstr "欧洲央行最新报价日期"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_res_config_settings_form_ecb
+msgid "The ECB supplies reference rates. Existing rates are preserved."
+msgstr "欧洲央行提供参考汇率，系统保留已有的汇率记录。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_res_config_settings_form_ecb
+msgid "Import Last 90 Days"
+msgstr "导入最近 90 天"
+
+#. module: qing_account
+#: model:ir.cron,cron_name:qing_account.ir_cron_qing_update_ecb_rates
+msgid "Update ECB Exchange Rates"
+msgstr "更新欧洲央行汇率"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "Automatic rate sources are assigned by the provider."
+msgstr "自动汇率来源由数据提供方设置。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "Set the exchange rate provider on the parent accounting company."
+msgstr "请在总公司的财务设置中维护汇率来源。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "The European Central Bank returned an invalid exchange rate feed."
+msgstr "欧洲央行返回的汇率数据格式无效。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "The European Central Bank exchange rate feed is too large."
+msgstr "欧洲央行汇率数据超过允许大小。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "Unable to download exchange rates from the European Central Bank."
+msgstr "无法下载欧洲央行的汇率数据。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "Enable the European Central Bank provider on the parent accounting company."
+msgstr "请在总公司的财务设置中启用欧洲央行汇率来源。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/ecb_exchange_rate.py:0
+msgid "No ECB quote for %(currency)s was found between %(start)s and %(end)s."
+msgstr "在 %(start)s 至 %(end)s 之间未找到 %(currency)s 的欧洲央行报价。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/res_config_settings.py:0
+msgid "Only accounting managers can import exchange rates."
+msgstr "仅财务管理员可以导入汇率。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/res_config_settings.py:0
+msgid "Save the ECB provider in the current parent accounting company before importing."
+msgstr "请先在当前总公司保存欧洲央行汇率来源，再导入汇率。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/res_config_settings.py:0
+msgid "Created %(count)s missing rates. The latest ECB quote is dated %(date)s."
+msgstr "已补录 %(count)s 条汇率。欧洲央行最新报价日期为 %(date)s。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/res_config_settings.py:0
+msgid "ECB Exchange Rates"
+msgstr "欧洲央行汇率"
+
+#. module: qing_account
+#: model:ir.model,name:qing_account.model_qing_fx_revaluation
+msgid "Unrealized Foreign Currency Revaluation"
+msgstr "未实现汇兑重估"
+
+#. module: qing_account
+#: model:ir.actions.act_window,name:qing_account.action_fx_revaluation
+#: model:ir.ui.menu,name:qing_account.menu_fx_revaluation
+#: model:ir.model.fields,field_description:qing_account.field_account_move__qing_fx_revaluation_id
+msgid "Foreign Currency Revaluation"
+msgstr "外币期末重估"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__date
+msgid "Revaluation Date"
+msgstr "重估日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__reversal_date
+msgid "Reversal Date"
+msgstr "冲回日期"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__journal_id
+msgid "Adjustment Journal"
+msgstr "调整日记账"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__account_ids
+msgid "Monetary Accounts"
+msgstr "货币性科目"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__gain_account_id
+msgid "Unrealized Gain Account"
+msgstr "未实现汇兑收益科目"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__loss_account_id
+msgid "Unrealized Loss Account"
+msgstr "未实现汇兑损失科目"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__adjustment_move_id
+msgid "Adjustment Entry"
+msgstr "调整凭证"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__reversal_move_id
+msgid "Next Period Reversal"
+msgstr "次期冲回凭证"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__reversal_state
+msgid "Reversal State"
+msgstr "冲回状态"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_fx_revaluation_form
+#: model:ir.model.fields,field_description:qing_account.field_qing_fx_revaluation__preview
+msgid "Preview"
+msgstr "预览"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_fx_revaluation_form
+msgid "Post Revaluation"
+msgstr "过账重估"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_fx_revaluation_form
+msgid "Post the adjustment and create its next period reversal?"
+msgstr "是否过账调整凭证并生成次期冲回凭证？"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_fx_revaluation_form
+msgid "Select monetary accounts to review posted balances and reconciliations through the revaluation date."
+msgstr "请选择货币性科目，核对截至重估日期的已过账余额及核销结果。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Foreign Balance"
+msgstr "原币余额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Book Value"
+msgstr "账面本位币金额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Rate Date"
+msgstr "汇率日期"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Revalued Balance"
+msgstr "重估后本位币金额"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Adjustment"
+msgstr "调整金额"
+
+#. module: qing_account
+#: model:ir.model.constraint,message:qing_account.constraint_qing_fx_revaluation_period_identity
+msgid "A foreign currency revaluation already exists for this company and date."
+msgstr "该公司在此日期已有外币重估记录。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Only accounting managers can revalue foreign currency balances."
+msgstr "仅财务管理员可以执行外币重估。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Switch to the company selected for this revaluation."
+msgstr "请切换到此重估记录所属公司。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Revaluation results are generated by the preview and posting actions."
+msgstr "重估结果由预览和过账操作生成。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "The revaluation workflow sets the company and results."
+msgstr "所属公司和重估结果由重估流程维护。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Posted revaluations are kept for audit."
+msgstr "已过账的重估记录须保留备查。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "The accounting date %(date)s is locked by %(locks)s."
+msgstr "记账日期 %(date)s 已被锁定。锁账项目为 %(locks)s。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Select a revaluation date on or before today."
+msgstr "重估日期不得晚于今天。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Select an active miscellaneous journal in the company currency."
+msgstr "请选择本公司使用本位币的已启用杂项日记账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Select active monetary accounts of the current company."
+msgstr "请选择当前公司已启用的货币性科目。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Select active income and expense accounts in the company currency."
+msgstr "请选择使用本位币的已启用收入及费用科目。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Post the earlier revaluation reversal that falls within this period first."
+msgstr "请先过账落入本期间的以前重估冲回凭证。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Historical exchange rates are missing on or before %(date)s for %(currencies)s."
+msgstr "以下币种缺少 %(date)s 当日或之前的历史汇率：%(currencies)s。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "There are no foreign currency balances to revalue on the selected date."
+msgstr "所选日期没有待重估的外币余额。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "This revaluation is already posted."
+msgstr "此重估记录已过账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Preview the foreign currency balances before posting."
+msgstr "请先预览外币余额，再过账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Balances or exchange rates changed. Refresh the preview before posting."
+msgstr "余额或汇率已变化，请重新预览后过账。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Unrealized Foreign Currency Revaluation %s"
+msgstr "未实现汇兑重估 %s"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "The selected balances do not require an adjustment."
+msgstr "所选余额无需调整。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Odoo could not post the adjustment on the selected date."
+msgstr "未能在所选日期过账调整凭证。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation.py:0
+msgid "Odoo could not record the reversal on the next period date."
+msgstr "未能按次期日期生成冲回凭证。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation_move.py:0
+msgid "Revaluation links are assigned by the revaluation workflow."
+msgstr "重估关联由重估流程生成。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation_move.py:0
+msgid "This journal entry is managed by the foreign currency revaluation."
+msgstr "此凭证由外币重估流程管理。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation_move.py:0
+msgid "Post the revaluation reversal on its next period date or later."
+msgstr "请在次期日期到达后过账冲回凭证。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/fx_revaluation_move.py:0
+msgid "Odoo could not post the reversal on the next period date."
+msgstr "未能按次期日期过账冲回凭证。"
+
+#. module: qing_account
+#: model:ir.model,name:qing_account.model_qing_bank_allocation
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Allocate Bank Transaction"
+msgstr "分配银行流水"
+
+#. module: qing_account
+#: model:ir.model,name:qing_account.model_qing_bank_allocation_line
+msgid "Bank Allocation Payment"
+msgstr "银行流水分配明细"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_qing_bank_allocation_form
+msgid "Confirm Allocation"
+msgstr "确认分配"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_transactions_form
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Allocate Payment or Fee"
+msgstr "分配收付款或手续费"
+
+#. module: qing_account
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__unallocated_amount
+msgid "Open Bank Amount"
+msgstr "待分配银行金额"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__fee_amount
+msgid "Bank Fee"
+msgstr "银行手续费"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__fee_account_id
+msgid "Fee Account"
+msgstr "手续费科目"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__preview_fee
+msgid "Fee to Book"
+msgstr "本次入账手续费"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__preview_remaining
+msgid "Remaining After Allocation"
+msgstr "分配后剩余金额"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__preview_text
+msgid "Allocation Summary"
+msgstr "分配明细"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation_line__open_payment_amount
+msgid "Open Payment Amount"
+msgstr "付款未清金额"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Use Preview to update the bank allocation summary."
+msgstr "请点击“预览”更新分配明细。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Select a posted, unlocked bank transaction with an open suspense balance."
+msgstr "请选择已过账、未锁定并有待分配余额的银行流水。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "This bank transaction has no amount left to allocate."
+msgstr "这条银行流水的余额已全部分配。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Choose an active expense account available to this company."
+msgstr "请选择当前公司可用且已启用的费用科目。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Select each payment only once."
+msgstr "每笔收付款只能选择一次。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The allocation exceeds the open balance on %s."
+msgstr "分配金额超过 %s 的未清余额。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Use the same amount in both columns when the currencies are the same."
+msgstr "币种相同时，请在两列中填写相同金额。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Enter a nonnegative bank fee."
+msgstr "请填写大于或等于零的银行手续费。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The net allocation must be positive and within the open bank balance. A fee on its own must cover the entire debit."
+msgstr "净分配金额必须大于零且不超过流水待分配金额。单独登记手续费时，手续费须等于整笔扣款。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The fee is below the minimum amount in the company currency."
+msgstr "手续费低于本位币的最小入账金额。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The allocation is below the minimum amount in the company currency."
+msgstr "分配金额低于本位币的最小入账金额。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Each allocation must have a positive value in the company currency."
+msgstr "每笔分配按本位币折算后必须大于零。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Bank fee"
+msgstr "银行手续费"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Configure the company's exchange gain and loss accounts before allocating."
+msgstr "请先设置公司的汇兑损益科目。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Bank exchange difference"
+msgstr "银行汇兑差额"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "%(payment)s: %(payment_amount)s against %(bank_amount)s"
+msgstr "%(payment)s 分配 %(payment_amount)s，对应银行金额 %(bank_amount)s"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Bank amount at the recorded rate: %s"
+msgstr "按流水汇率折算的银行金额为 %s"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "Exchange difference in the bank entry: %s"
+msgstr "银行分录的汇兑差额为 %s"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The allocation changed. Preview it again before confirming."
+msgstr "分配内容已变更，请重新预览后确认。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The payment could not be reconciled for the specified amount."
+msgstr "无法按指定金额核销这笔收付款。"
+
+#. module: qing_account
+#: code:addons/qing_account/wizard/bank_allocation_line.py:0
+msgid "Enter positive payment and bank amounts."
+msgstr "收付款金额和银行金额必须大于零。"
+
+#. module: qing_account
+#: code:addons/qing_account/models/account_payment.py:0
+msgid "Select a posted payment in the same bank journal with a clearing balance in the transaction direction."
+msgstr "请选择同一银行日记账中已过账、方向一致且有待清算余额的收付款。"
+
+#. module: qing_account
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "Use Allocate Payment or Fee to distribute the remaining bank balance."
+msgstr "请使用“分配收付款或手续费”处理银行流水的剩余金额。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_journal__qing_auto_bank_rules
+#: model:ir.cron,name:qing_account.ir_cron_qing_apply_bank_rules
+msgid "Apply Automated Bank Rules"
+msgstr "自动应用银行规则"
+
+#. module: qing_account
+#: model:ir.model.fields,help:qing_account.field_account_journal__qing_auto_bank_rules
+msgid "Automatically reconcile unambiguous transactions using the automated rules for this bank journal."
+msgstr "按此银行日记账的自动规则核销能够唯一确认的流水。"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_account_bank_statement_line__qing_bank_rule_auto_excluded
+msgid "Skip Automatic Bank Rules"
+msgstr "跳过自动银行规则"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_allocation__reconcile_model_id
+msgid "Matching Rule"
+msgstr "匹配规则"
+
+#. module: qing_account
+#. odoo-javascript
+#: code:addons/qing_account/static/src/bank_workbench/bank_workbench.xml:0
+msgid "Review Rule Suggestion"
+msgstr "查看规则建议"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/models/account_bank_statement_line.py:0
+msgid "There is no unambiguous rule suggestion for this bank transaction."
+msgstr "这条银行流水没有能唯一确认的规则建议。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_allocation.py:0
+msgid "The rule suggestion changed. Reopen the suggestion before confirming."
+msgstr "规则建议已变更，请重新打开建议后确认。"
+
+#. module: qing_account
+#: model:ir.ui.menu,name:qing_account.menu_partner_statement_root
+msgid "Partner Statements"
+msgstr "客商对账"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__file_format_label
+msgid "Detected Format"
+msgstr "识别到的格式"
+
+#. module: qing_account
+#: model:ir.model.fields,field_description:qing_account.field_qing_bank_import__supported_formats
+msgid "Supported Formats"
+msgstr "支持的格式"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Not recognized"
+msgstr "无法识别"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "Choose an import profile for CSV files."
+msgstr "请为 CSV 文件选择导入格式模板。"
+
+#. module: qing_account
+#. odoo-python
+#: code:addons/qing_account/wizard/bank_import.py:0
+msgid "This bank file format is not supported here. Upload one of the supported formats."
+msgstr "这里不支持这种银行文件格式，请上传受支持的格式。"
+
+#. module: qing_account
+#: model_terms:ir.ui.view,arch_db:qing_account.view_bank_import_form
+msgid "The file format is detected when you upload it. Supported formats:"
+msgstr "上传后自动识别文件格式。支持的格式："

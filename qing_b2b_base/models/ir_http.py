@@ -49,6 +49,10 @@ class IrHttp(models.AbstractModel):
         return super()._authenticate(endpoint)
 
     @classmethod
+    def _b2b_portal_destination(cls, buyer, rule_args, login_complete):
+        return "/b2b?native=1" if login_complete else "/b2b"
+
+    @classmethod
     def _pre_dispatch(cls, rule, args):
         super()._pre_dispatch(rule, args)
         path = request.httprequest.path
@@ -63,8 +67,8 @@ class IrHttp(models.AbstractModel):
         if request.session.uid and (login_complete or segments.intersection({"my", "shop"})):
             user = request.env["res.users"].sudo().browse(request.session.uid)
             if user.b2b_website_id and user._is_portal():
-                destination = "/b2b?native=1" if login_complete else "/b2b"
-                raise HTTPException(response=request.redirect(destination, code=303))
+                destination = cls._b2b_portal_destination(user, args, login_complete)
+                raise HTTPException(response=request.redirect(destination, local=False, code=303))
 
     @classmethod
     def _b2b_apply_cors_headers(cls, response):

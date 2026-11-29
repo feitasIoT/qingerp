@@ -8,9 +8,15 @@ from odoo.tests.common import new_test_user
 @tagged('post_install', '-at_install')
 class TestServiceAccess(TransactionCase):
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.company.account_fiscal_country_id = cls.env.ref('base.cn')
+        cls.env['qing.service.instance'].sudo()._local_instance()._ensure_not_clone()
+
     def test_connection_access_is_company_scoped(self):
         company = self.env.company
-        other_company = self.env['res.company'].create({'name': 'Other service company'})
+        other_company = self.env['res.company'].create({'name': 'Other service company', 'country_id': self.env.ref('base.cn').id})
         connection_model = self.env['qing.fapiao.service.connection']
         own = connection_model.create({
             'company_id': company.id, 'seller_name': 'Own seller', 'seller_tax_id': 'TEST-OWN',

@@ -1,7 +1,7 @@
 {
     'name': 'Qing 云端开票服务连接',
     'summary': '申请并连接 QingERP 托管开票服务',
-    'version': '20.0.1.0.11',
+    'version': '20.0.1.0.12',
     'category': 'Accounting/Accounting',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',

@@ -297,24 +297,29 @@
         &__footer { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--o-qing-sidebar-border); font-size: 11px; }
         &__footer span { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
     }
+    // Colours and key caps: command_palette.scss.
     .o_qing_command_search {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         width: 320px;
         max-width: 28vw;
         height: 34px;
         align-self: center;
         margin-inline-start: 16px;
-        padding: 0 12px;
-        border: 1px solid var(--o-qing-border);
-        border-radius: 7px;
-        background: var(--o-qing-bg);
+        padding: 0 6px 0 11px;
+        border: 1px solid var(--qing-cmd-trigger-border);
+        border-radius: 9px;
+        background: var(--qing-cmd-trigger-bg);
         color: var(--o-qing-text-soft);
         font: inherit;
-        font-size: 12px;
-        span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        &:focus-visible { outline: 2px solid var(--o-qing-accent); }
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+        > i { flex: 0 0 auto; font-size: 17px; }
+        &__label { flex: 1 1 auto; min-width: 0; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        &:hover { background: var(--qing-cmd-trigger-hover); border-color: var(--qing-cmd-key-border); color: var(--o-qing-text); }
+        &:focus-visible { outline: 2px solid var(--o-qing-accent); outline-offset: 2px; }
     }
     .o_qing_ui--sidebar-collapsed .o_qing_sidebar {
         &__brand { justify-content: center; padding: 0 8px; gap: 0; }
@@ -371,6 +376,7 @@
             justify-content: center; padding: 0;
             background: transparent; border-color: transparent;
             span { display: none; }
+            &:hover { background: var(--qing-cmd-hover); }
         }
         .o_menu_systray { min-height: var(--o-qing-topbar-height); }
         .o_switch_company_menu .oe_topbar_name { font-size: var(--o-qing-top-app-font-size); }
@@ -454,9 +460,12 @@
 @media (min-width: 1600px) {
     .o_qing_web_ui:has(.o_qing_sidebar) .o_main_navbar:has(.o_qing_top_apps) .o_qing_command_search {
         width: 220px; max-width: 220px; flex: 0 0 220px;
-        justify-content: flex-start; padding: 0 12px;
-        border-color: var(--o-qing-sidebar-border);
-        span { display: inline; }
+        justify-content: flex-start; padding: 0 6px 0 11px;
+        background: var(--qing-cmd-trigger-bg);
+        border-color: var(--qing-cmd-trigger-border);
+        .o_qing_command_search__label { display: inline; }
+        .o_qing_command_search__keys { display: inline-flex; }
+        &:hover { background: var(--qing-cmd-trigger-hover); border-color: var(--qing-cmd-key-border); }
     }
 }
 

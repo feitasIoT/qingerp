@@ -14,3 +14,6 @@ from . import test_clearing_configuration
 from . import test_currency_rate_date
 
 from . import test_journal_chinese_alias
+from . import test_accounting_period
+from . import test_ecb_exchange_rate
+from . import test_fx_revaluation

@@ -6,7 +6,9 @@
         <field name="inherit_id" ref="product.product_category_form_view"/>
         <field name="arch" type="xml">
             <field name="parent_id" position="after">
+                <field name="qing_fapiao_eligible" invisible="1"/>
                 <field name="qing_fapiao_tax_classification_id" groups="account.group_account_manager"
+                       invisible="not qing_fapiao_eligible"
                        options="{'no_create': True}"/>
             </field>
         </field>
@@ -17,7 +19,9 @@
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
             <field name="categ_id" position="after">
+                <field name="qing_fapiao_eligible" invisible="1"/>
                 <field name="qing_fapiao_tax_classification_id" groups="account.group_account_manager"
+                       invisible="not qing_fapiao_eligible"
                        options="{'no_create': True}" placeholder="Inherit from product category"/>
             </field>
         </field>

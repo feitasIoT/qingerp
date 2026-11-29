@@ -1,5 +1,6 @@
 from unittest.mock import patch
 
+from odoo import Command
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, new_test_user, tagged
@@ -32,7 +33,7 @@ class TestBankWorkbench(AccountTestInvoicingCommon):
         self._payment(payment_type='inbound')
         result = line.qing_workbench_candidates()
         self.assertEqual([x['id'] for x in result['candidates']], [matching.id, other.id])
-        self.assertIn('往来单位一致', result['candidates'][0]['reasons'])
+        self.assertIn('Same partner', result['candidates'][0]['reasons'])
         item = result['candidates'][0]
         line.qing_workbench_match(item['id'], item['token'])
         self.assertTrue(line.is_reconciled)
@@ -99,7 +100,7 @@ class TestBankWorkbench(AccountTestInvoicingCommon):
             foreign = self.env.ref('base.USD')
         foreign.active = True
         line = self._line(foreign_currency_id=foreign.id, amount_currency=-200)
-        self.assertIn('外币', line.qing_workbench_candidates()['notice'])
+        self.assertIn('company currency', line.qing_workbench_candidates()['notice'])
         self.assertFalse(line.qing_workbench_candidates()['candidates'])
 
     def test_queue_pagination(self):
@@ -166,10 +167,10 @@ class TestBankWorkbench(AccountTestInvoicingCommon):
 
     def test_zero_amount_cannot_be_saved(self):
         for amount in [0, 0.001]:
-            with self.assertRaisesRegex(UserError, '金额不能为 0'), self.env.cr.savepoint():
+            with self.assertRaisesRegex(UserError, 'nonzero bank amount'), self.env.cr.savepoint():
                 self._line(amount=amount)
         line = self._line()
-        with self.assertRaisesRegex(UserError, '金额不能为 0'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'nonzero bank amount'), self.env.cr.savepoint():
             line.write({'amount': 0})
         self.assertEqual(line.amount, -300)
 
@@ -194,3 +195,205 @@ class TestBankWorkbench(AccountTestInvoicingCommon):
         self.assertFalse(line.qing_edit_locked)
         obsolete.unlink()
         self.assertFalse(obsolete.exists())
+
+    def _allocation(self, line, allocations=(), fee=0):
+        return self.env['qing.bank.allocation'].create({
+            'line_id': line.id,
+            'allocation_ids': [Command.create({
+                'payment_id': payment.id, 'payment_amount': payment_amount, 'bank_amount': bank_amount,
+            }) for payment, payment_amount, bank_amount in allocations],
+            'fee_amount': fee,
+            'fee_account_id': self.company_data['default_account_expense'].id if fee else False,
+        })
+
+    def _apply_allocation(self, wizard, remaining=0):
+        wizard.action_preview()
+        self.assertEqual(wizard.preview_remaining, remaining)
+        wizard.action_allocate()
+        self.assertEqual(abs(wizard.line_id.amount_residual), remaining)
+        self.assertEqual(wizard.line_id.is_reconciled, not remaining)
+
+    def test_allocation_splits_combines_and_undoes(self):
+        bank = self._line(-182)
+        first, second = self._payment(100), self._payment(100, partner=self.partner_b)
+        first_item = first._qing_bank_open_clearing(bank)
+        second_item = second._qing_bank_open_clearing(bank)
+        self._apply_allocation(self._allocation(bank, [(first, 100, 100), (second, 70, 70)], fee=2), remaining=10)
+        self.assertTrue(first_item.reconciled)
+        self.assertEqual(second_item.amount_residual, -30)
+        self.assertEqual(bank.qing_workbench_candidates()['line']['open_amount'], 10)
+        self.assertTrue(bank.qing_edit_locked)
+        self._apply_allocation(self._allocation(bank, [(second, 10, 10)]))
+        other = self._line(-20)
+        self._apply_allocation(self._allocation(other, [(second, 20, 20)]))
+        self.assertTrue(second_item.reconciled)
+        expense = bank.line_ids.filtered(lambda item: item.account_id == self.company_data['default_account_expense'])
+        self.assertEqual(expense.balance, 2)
+        bank.action_qing_undo_match()
+        self.assertEqual(abs(bank.amount_residual), 182)
+        self.assertEqual(first_item.amount_residual, -100)
+        self.assertEqual(second_item.amount_residual, -80)
+        self.assertTrue(other.is_reconciled)
+
+    def test_allocation_requires_current_preview(self):
+        bank = self._line(-100)
+        payment = self._payment(100)
+        wizard = self._allocation(bank, [(payment, 100, 100)])
+        with self.assertRaisesRegex(UserError, 'Preview it again'):
+            wizard.action_allocate()
+        wizard.action_preview()
+        wizard.allocation_ids.write({'payment_amount': 50, 'bank_amount': 50})
+        with self.assertRaisesRegex(UserError, 'Preview it again'):
+            wizard.action_allocate()
+        with self.assertRaises(UserError):
+            wizard.write({'preview_token': 'arbitrary'})
+        self.assertFalse(bank.is_reconciled)
+
+    def test_allocation_rejects_invalid_and_cross_company_inputs(self):
+        bank = self._line(-100)
+        payment = self._payment(100)
+        incoming = self._payment(100, payment_type='inbound', partner_type='customer')
+        for payments in (
+            [(payment, 10, 10), (payment, 10, 10)],
+            [(payment, 101, 101)],
+            [(payment, 50, 51)],
+            [(incoming, 100, 100)],
+            [(payment, 0, 0)],
+        ):
+            with self.subTest(payments=payments), self.assertRaises(UserError):
+                self._allocation(bank, payments).action_preview()
+        other = self.env['res.company'].create({'name': 'Allocation other company'})
+        with self.assertRaises(AccessError):
+            self._allocation(bank, [(payment, 100, 100)]).with_company(other).action_preview()
+        self.assertFalse(bank.is_reconciled)
+
+    def test_allocation_uses_existing_bank_rate(self):
+        company = self.env.company
+        foreign = self.env.ref('base.EUR' if company.currency_id.name != 'EUR' else 'base.USD')
+        foreign.active = True
+        payment = self._payment(100)
+        clearing = payment.move_id.line_ids.filtered(lambda row: row.account_id == payment.outstanding_account_id)
+        bank = self._line(-102, foreign_currency_id=foreign.id, amount_currency=-120)
+        self._apply_allocation(self._allocation(bank, [(payment, 100, 120)]))
+        fx = bank.line_ids.filtered(lambda row: row.account_id == company.expense_currency_exchange_account_id)
+        self.assertEqual(fx.balance, 2)
+        self.assertTrue(clearing.reconciled)
+        bank.action_qing_undo_match()
+        self.assertEqual(abs(bank.amount_residual), 120)
+        self.assertEqual(clearing.amount_residual, -100)
+
+    def test_allocation_standalone_fee(self):
+        bank = self._line(-3)
+        with self.assertRaises(UserError):
+            self._allocation(bank, fee=1).action_preview()
+        self._apply_allocation(self._allocation(bank, fee=3))
+        expense = bank.line_ids.filtered(lambda item: item.account_id == self.company_data['default_account_expense'])
+        self.assertEqual(expense.balance, 3)
+        bank.action_qing_undo_match()
+        self.assertFalse(bank.is_reconciled)
+
+    def _bank_rule(self, **values):
+        return self.env['account.reconcile.model'].create({
+            'name': 'Workbench rule test',
+            'sequence': 1,
+            'company_id': self.env.company.id,
+            'rule_type': 'matching_rule',
+            'trigger': 'auto_reconcile',
+            'match_journal_ids': [Command.set(self.company_data['default_journal_bank'].ids)],
+            'match_label': 'contains',
+            'match_label_param': 'RULE-TEST',
+            **values,
+        })
+
+    def test_bank_rule_review_and_audited_undo(self):
+        ignored = self._bank_rule(sequence=0, match_label_param='Not the bank label')
+        rule = self._bank_rule()
+        bank = self._line(-100, payment_ref='RULE-TEST single', partner_id=self.partner_a.id)
+        payment = self._payment(100)
+        self._payment(100, partner=self.partner_b)
+        self.assertEqual(bank.qing_workbench_rule_suggestion(), {'name': rule.display_name})
+        self.assertFalse(bank._qing_apply_automatic_bank_rule())
+        action = bank.action_qing_review_bank_rule()
+        wizard = self.env['qing.bank.allocation'].browse(action['res_id'])
+        self.assertEqual(wizard.reconcile_model_id, rule)
+        self.assertEqual(wizard.allocation_ids.payment_id, payment)
+        wizard.action_allocate()
+        self.assertTrue(bank.is_reconciled)
+        self.assertEqual(bank.line_ids.reconcile_model_id, rule)
+        self.assertFalse(ignored.line_ids)
+        bank.journal_id.qing_auto_bank_rules = True
+        bank.action_qing_undo_match()
+        self.assertFalse(bank.line_ids.reconcile_model_id)
+        self.assertFalse(bank.is_reconciled)
+        self.assertTrue(bank.qing_bank_rule_auto_excluded)
+        self.assertFalse(bank._qing_apply_automatic_bank_rule())
+        self.assertTrue(bank.qing_workbench_rule_suggestion())
+
+    def test_automatic_bank_rule_skips_ambiguous_and_unidentified_payments(self):
+        self._bank_rule()
+        ambiguous = self._line(-100, payment_ref='RULE-TEST both payments', partner_id=self.partner_a.id)
+        unidentified = self._line(-200, payment_ref='RULE-TEST no verified payee')
+        ambiguous.journal_id.qing_auto_bank_rules = True
+        self._payment(100)
+        self._payment(100)
+        self._payment(200)
+        self.assertFalse(ambiguous.qing_workbench_rule_suggestion())
+        self.assertFalse(ambiguous._qing_apply_automatic_bank_rule())
+        self.assertTrue(unidentified.qing_workbench_rule_suggestion())
+        self.assertFalse(unidentified._qing_apply_automatic_bank_rule())
+        self.assertFalse((ambiguous | unidentified).filtered('is_reconciled'))
+
+    def test_automatic_bank_rule_posts_configured_fee_with_payment(self):
+        account = self.company_data['default_account_expense']
+        rule = self._bank_rule(payment_tolerance=2, payment_tolerance_type='amount', line_ids=[Command.create({
+            'label': 'Bank rule fee',
+            'account_id': account.id,
+            'amount_type': 'fixed',
+            'amount_string': '-2',
+        })])
+        bank = self._line(-102, payment_ref='RULE-TEST wire', partner_id=self.partner_a.id)
+        payment = self._payment(100)
+        clearing = payment._qing_bank_open_clearing(bank)
+        bank.journal_id.qing_auto_bank_rules = True
+        self.assertTrue(bank._qing_apply_automatic_bank_rule())
+        self.assertTrue(clearing.reconciled)
+        fee = bank.line_ids.filtered(lambda item: item.account_id == account)
+        self.assertEqual(fee.balance, 2)
+        self.assertEqual(fee.name, 'Bank rule fee')
+        self.assertEqual(fee.reconcile_model_id, rule)
+
+    def test_manual_bank_fee_rule_and_stale_preview(self):
+        account = self.company_data['default_account_expense']
+        rule = self._bank_rule(rule_type='reco_model', trigger='manual', line_ids=[Command.create({
+            'account_id': account.id, 'amount_type': 'percentage', 'amount_string': '100',
+        })])
+        bank = self._line(-3, payment_ref='RULE-TEST monthly charge')
+        bank.journal_id.qing_auto_bank_rules = True
+        self.assertFalse(bank._qing_apply_automatic_bank_rule())
+        action = bank.action_qing_review_bank_rule()
+        wizard = self.env['qing.bank.allocation'].browse(action['res_id'])
+        rule.active = False
+        with self.assertRaisesRegex(UserError, 'rule suggestion changed'):
+            wizard.action_allocate()
+        self.assertFalse(bank.is_reconciled)
+        rule.active = True
+        action = bank.action_qing_review_bank_rule()
+        self.env['qing.bank.allocation'].browse(action['res_id']).action_allocate()
+        self.assertTrue(bank.is_reconciled)
+        self.assertEqual(bank.line_ids.reconcile_model_id, rule)
+
+    def test_bank_rule_uses_payment_residual_for_percentage_tolerance(self):
+        account = self.company_data['default_account_expense']
+        self._bank_rule(payment_tolerance=2, payment_tolerance_type='percentage', line_ids=[Command.create({
+            'account_id': account.id, 'amount_type': 'percentage', 'amount_string': '100',
+        })])
+        first_statement = self._line(40, payment_ref='Initial bank receipt')
+        payment = self._payment(140, payment_type='inbound', partner_type='customer')
+        clearing = payment._qing_bank_open_clearing(first_statement)
+        self._apply_allocation(self._allocation(first_statement, [(payment, 40, 40)]))
+        self.assertEqual(clearing.amount_residual, 100)
+        bank = self._line(98, payment_ref='RULE-TEST final payment', partner_id=self.partner_a.id)
+        bank.journal_id.qing_auto_bank_rules = True
+        self.assertTrue(bank._qing_apply_automatic_bank_rule())
+        self.assertTrue(clearing.reconciled)
+        self.assertEqual(bank.line_ids.filtered(lambda item: item.account_id == account).balance, 2)

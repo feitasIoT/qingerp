@@ -33,6 +33,7 @@ class Fapiao(models.Model):
 
     def _lock(self):
         self.check_access('write')
+        self.company_id._qing_check_fapiao_country()
         records = self | self.original_id
         records.check_access('read')
         self.env.cr.execute('SELECT id FROM qing_fapiao WHERE id IN %s ORDER BY id FOR UPDATE', [tuple(records.ids) or (0,)])
@@ -211,6 +212,10 @@ class Fapiao(models.Model):
     _active_identity = models.UniqueIndex(
         "(company_id, direction, COALESCE(code, ''), number) WHERE state != 'cancelled'",
         '本公司该进销项、发票代码和票号已有登记，请检查重复。')
+
+    @api.constrains('company_id')
+    def _check_qing_fapiao_country(self):
+        self.company_id._qing_check_fapiao_country()
 
     @api.model_create_multi
     def create(self, vals_list):

@@ -4,16 +4,16 @@ from odoo.exceptions import UserError
 
 class AccrualSource(models.Model):
     _name = 'qing.accrual.source'
-    _description = '暂估批次来源占用'
+    _description = 'Accrual Batch Source Reservation'
 
-    _purchase_line_unique = models.Constraint('UNIQUE(purchase_line_id)', '该采购明细已被另一批次锁定，请先取消原批次。')
+    _purchase_line_unique = models.Constraint('UNIQUE(purchase_line_id)', 'Another batch has locked this purchase line. Cancel that batch first.')
 
     @api.model
     def _acquire(self, batch):
         batch._check_manager()
         domain = [('purchase_line_id', 'in', batch.source_line_ids.ids)]
         if self.search_count(domain):
-            raise UserError(self.env._('部分采购明细已被其他批次锁定，请先取消原批次。'))
+            raise UserError(self.env._('Other batches have locked some purchase lines. Cancel those batches first.'))
         # The database uniqueness constraint also arbitrates concurrent locks.
         return super().create([{'batch_id': batch.id, 'purchase_line_id': line.id}
                                for line in batch.source_line_ids])
@@ -31,10 +31,10 @@ class AccrualSource(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        raise UserError(self.env._('来源占用只能通过批次锁定生成。'))
+        raise UserError(self.env._('Lock an accrual batch to reserve its source lines.'))
 
     def write(self, values):
-        raise UserError(self.env._('来源占用不可直接修改。'))
+        raise UserError(self.env._('Source reservations cannot be edited directly.'))
 
     def unlink(self):
-        raise UserError(self.env._('请取消批次以释放来源占用。'))
+        raise UserError(self.env._('Cancel the batch to release its source reservations.'))

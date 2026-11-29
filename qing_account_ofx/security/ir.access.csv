@@ -1,0 +1,2 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_qing_bank_import_ofx_manager,bank.import.ofx.manager,model_qing_bank_import_ofx,account.group_account_manager,crud,

@@ -21,6 +21,7 @@ class FapiaoOcr(models.TransientModel):
     def _lock(self):
         self.ensure_one()
         self.check_access('write')
+        self.company_id._qing_check_fapiao_country()
         self.env.cr.execute('SELECT id FROM qing_fapiao_ocr WHERE id = %s FOR UPDATE', [self.id])
         self.invalidate_recordset()
         if self.company_id != self.env.company:
@@ -54,6 +55,10 @@ class FapiaoOcr(models.TransientModel):
     seller_tax_id = fields.Char(string='销售方税号')
     source_file = fields.Binary(string='原始票据', required=True, attachment=False)
     source_filename = fields.Char(string='文件名', required=True)
+
+    @api.constrains('company_id')
+    def _check_qing_fapiao_country(self):
+        self.company_id._qing_check_fapiao_country()
 
     @api.model_create_multi
     def create(self, vals_list):

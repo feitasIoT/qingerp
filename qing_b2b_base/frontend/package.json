@@ -1,6 +1,6 @@
 {
   "name": "qing-b2b-front",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "QingERP mobile wholesale ordering",
   "scripts": {
     "build": "vite build && node scripts/release.mjs",

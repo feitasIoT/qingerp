@@ -43,9 +43,9 @@ class TestAccrualClosing(ReturnValuationCommon):
         batch.action_post()
         check = self.env['qing.accrual.closing'].create({})
         batch.reversal_date = False
-        self.assertIn('缺少', check._issues()[1][0][1])
+        self.assertIn('missing reversal date', check._issues()[1][0][1])
         batch.reversal_date = batch.draft_move_id.date - timedelta(days=1)
-        self.assertIn('早于', check._issues()[1][0][1])
+        self.assertIn('on or after the original entry date', check._issues()[1][0][1])
 
     def test_scope_and_permissions(self):
         wizard = self._wizard()
@@ -70,4 +70,4 @@ class TestAccrualClosing(ReturnValuationCommon):
         wizard.batch_id.action_cancel()
         check.action_check()
         self.assertNotIn('/odoo/qing.accrual.batch/', check.result)
-        self.assertIn('不代表整个账套', check.result)
+        self.assertIn('Complete the other period-end checks separately', check.result)

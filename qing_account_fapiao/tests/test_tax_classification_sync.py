@@ -11,6 +11,8 @@ class TestTaxClassificationSync(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env.company.account_fiscal_country_id = cls.env.ref('base.cn')
+        cls.env['qing.service.instance'].sudo()._local_instance()._ensure_not_clone()
         cls.manager = new_test_user(
             cls.env,
             login='tax_catalog_manager',

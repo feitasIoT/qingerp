@@ -3,7 +3,7 @@ from unittest.mock import patch
 from lxml import html
 
 from odoo import Command
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 from odoo.exceptions import UserError
 
 
@@ -112,8 +112,9 @@ class TestChinaVoucher(TransactionCase):
 
     def test_mixed_company_batch_uses_document_style(self):
         first = self._move()
-        other = self.env['res.company'].create({
-            'name': '传统凭证公司', 'currency_id': self.company.currency_id.id,
+        other = self.env['res.company'].with_context(chart_template_load=True).create({
+            'name': '传统凭证公司', 'country_id': self.env.ref('base.cn').id,
+            'currency_id': self.company.currency_id.id,
             'qing_cn_voucher_style': 'traditional',
         })
         other_env = self.env(context=dict(self.env.context, allowed_company_ids=(self.company | other).ids))
@@ -133,3 +134,43 @@ class TestChinaVoucher(TransactionCase):
         settings.qing_cn_voucher_style = 'standard'
         self.assertEqual(other.qing_cn_voucher_style, 'standard')
         self.assertEqual(self.company.qing_cn_voucher_style, 'standard')
+
+    def test_foreign_company_does_not_get_china_actions(self):
+        country = self.env['res.country'].search([('code', '=', 'GB')], limit=1)
+        foreign = self.env['res.company'].with_context(chart_template_load=True).create({
+            'name': 'Non-Chinese voucher company', 'country_id': country.id,
+            'currency_id': self.env.ref('base.GBP').id,
+        })
+        env = self.env(context=dict(self.env.context, allowed_company_ids=[foreign.id, self.company.id]))
+        manager = new_test_user(
+            env, login='china_binding_manager', groups='account.group_account_manager',
+            company_id=foreign.id, company_ids=[Command.set([foreign.id, self.company.id])],
+        )
+        Action = env['ir.actions.actions'].with_user(manager)
+        voucher = self.report.id
+        opening = env.ref('qing_account_cn.action_check_opening_entries').id
+        foreign_actions = Action.get_bindings('account.move')
+        self.assertNotIn(voucher, [action['id'] for action in foreign_actions.get('report', [])])
+        self.assertNotIn(opening, [action['id'] for action in foreign_actions.get('action', [])])
+        cn_actions = Action.with_context(allowed_company_ids=[self.company.id, foreign.id]).get_bindings('account.move')
+        self.assertIn(voucher, [action['id'] for action in cn_actions.get('report', [])])
+        self.assertIn(opening, [action['id'] for action in cn_actions.get('action', [])])
+
+        journal = env['account.journal'].create({
+            'name': 'Foreign Journal', 'code': 'FOR', 'type': 'general', 'company_id': foreign.id,
+        })
+        account = env['account.account'].create({
+            'name': 'Foreign Account', 'code': 'QA2699', 'account_type': 'asset_current',
+            'company_ids': [Command.set(foreign.ids)],
+        })
+        move = env['account.move'].with_company(foreign).create({
+            'journal_id': journal.id,
+            'line_ids': [
+                Command.create({'account_id': account.id, 'debit': 10}),
+                Command.create({'account_id': account.id, 'credit': 10}),
+            ],
+        }).with_user(manager)
+        with self.assertRaises(UserError):
+            move.action_qing_cn_check_opening_entries()
+        with self.assertRaises(UserError):
+            self.report.with_env(move.env)._render_qweb_html(self.report.report_name, move.ids)

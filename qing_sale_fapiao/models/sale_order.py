@@ -186,11 +186,11 @@ class SaleOrder(models.Model):
             return 'reversed', red_pending
         return 'partial', red_pending
 
-    @api.depends('invoice_ids', 'invoice_ids.state', 'invoice_ids.amount_untaxed',
+    @api.depends('qing_fapiao_eligible', 'invoice_ids', 'invoice_ids.state', 'invoice_ids.amount_untaxed',
                  'invoice_ids.amount_tax', 'invoice_ids.invoice_line_ids.sale_line_ids')
     def _compute_qing_fapiao_status(self):
         # Sales users see only coarse states; ledger queries retain their ACL bypass.
-        orders = self.sudo()
+        orders = self.filtered('qing_fapiao_eligible').sudo()
         invoices_by_order = {
             order.id: order.invoice_ids.filtered(
                 lambda move: move.state == 'posted' and move.move_type == 'out_invoice')
@@ -203,6 +203,11 @@ class SaleOrder(models.Model):
             orders, allocations_by_move, tickets_by_move)
 
         for order in self:
+            if not order.qing_fapiao_eligible:
+                order.qing_fapiao_issuance_state = False
+                order.qing_fapiao_reversal_state = False
+                order.qing_fapiao_pending = False
+                continue
             invoices = invoices_by_order[order.id]
             if not invoices:
                 order.qing_fapiao_issuance_state = 'no_invoice'
@@ -222,6 +227,7 @@ class SaleOrder(models.Model):
             order.qing_fapiao_reversal_state = reversal
             order.qing_fapiao_pending = pending or red_pending
 
+    qing_fapiao_eligible = fields.Boolean(related='company_id.qing_cn_fiscal_company')
     qing_fapiao_issuance_state = fields.Selection(
         ISSUANCE_STATES, string='Tax Invoice Status', compute='_compute_qing_fapiao_status',
         help='Compares confirmed allocations of registered blue tax invoices with posted customer invoices. '

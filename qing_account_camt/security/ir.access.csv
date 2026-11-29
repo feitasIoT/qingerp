@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_bank_import_camt_manager,bank.import.camt.manager,qing.bank.import.camt,account.group_account_manager,crud,

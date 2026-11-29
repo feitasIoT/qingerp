@@ -213,3 +213,52 @@ msgstr "网站"
 #: model:ir.model,name:qing_b2b_sale.model_res_users
 msgid "User"
 msgstr "用户"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "The quotation is being updated. Try again."
+msgstr "报价正在更新，请重试。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "This quotation can no longer be cancelled."
+msgstr "这张报价已无法取消。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "Quotation cancelled by the buyer."
+msgstr "买家已取消报价。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "This quotation can no longer be signed."
+msgstr "这张报价已无法签署。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "Enter your name and draw a valid signature."
+msgstr "请输入姓名并手写签名。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+#, python-format
+msgid "Order signed by %s"
+msgstr "%s 已签署报价。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/controllers/portal.py:0
+msgid "This quotation cannot be signed from this account."
+msgstr "此账号无法签署这张报价。"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/controllers/portal.py:0
+msgid "This quotation cannot be paid from this account."
+msgstr "此账号无法支付这张报价。"

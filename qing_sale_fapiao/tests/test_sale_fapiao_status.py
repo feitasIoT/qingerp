@@ -7,6 +7,9 @@ from odoo.tools.binary import BinaryBytes
 
 @tagged('post_install', '-at_install')
 class TestSaleFapiaoStatus(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -28,7 +31,7 @@ class TestSaleFapiaoStatus(AccountTestInvoicingCommon):
             })],
         })
 
-    def _invoice(self, order, extra_order=None):
+    def _invoice(self, order, extra_order=None, tax=None):
         sale_lines = order.order_line | (extra_order.order_line if extra_order else order.order_line.browse())
         move = self.env['account.move'].create({
             'move_type': 'out_invoice', 'partner_id': self.partner_a.id,
@@ -36,7 +39,7 @@ class TestSaleFapiaoStatus(AccountTestInvoicingCommon):
             'invoice_line_ids': [Command.create({
                 'name': 'Synthetic goods', 'quantity': 1, 'price_unit': 100,
                 'account_id': self.company_data['default_account_revenue'].id,
-                'tax_ids': [Command.clear()],
+                'tax_ids': [Command.set(tax.ids)] if tax else [Command.clear()],
                 'sale_line_ids': [Command.set(sale_lines.ids)],
             })],
         })
@@ -122,7 +125,8 @@ class TestSaleFapiaoStatus(AccountTestInvoicingCommon):
 
     def test_submitted_request_is_pending_not_issued(self):
         order = self._order()
-        move = self._invoice(order)
+        tax = self.env['account.tax'].create({'name': 'Synthetic sale VAT', 'amount': 13, 'type_tax_use': 'sale'})
+        move = self._invoice(order, tax=tax)
         action = move.with_user(self.manager).action_create_fapiao_request()
         request = self.env['qing.fapiao.request'].with_user(self.manager).browse(action['res_id'])
         request.seller_tax_id = 'SYNTHETIC-SELLER'

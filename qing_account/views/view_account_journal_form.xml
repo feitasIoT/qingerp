@@ -11,24 +11,29 @@
             <xpath expr="//field[@name='outbound_payment_method_line_ids']//field[@name='payment_account_id']" position="attributes">
                 <attribute name="groups">account.group_account_readonly,account.group_account_manager</attribute>
             </xpath>
-            <xpath expr="//sheet" position="inside">
-                <group string="银行清算配置" invisible="type != 'bank'" groups="account.group_account_manager">
-                    <div class="alert alert-info" role="status">
-                        在“收款”和“付款”页签中设置独立的待收、待付清算科目，并为科目启用“允许核销”。
-                        当前社区版留空可能由系统补用待清算科目，请显式配置以统一后续付款；直接使用银行存款科目不适用于先登记付款、后导入流水的工作台流程。
-                        修改配置不会自动补记历史付款。
+            <xpath expr="//notebook/page[@name='advanced_settings']" position="before">
+                <page name="qing_bank_clearing" string="Bank Clearing Configuration" groups="account.group_account_manager"
+                      invisible="type != 'bank'">
+                    <div class="alert alert-info mb-3" role="note">
+                        <p class="mb-2">In the Incoming Payments and Outgoing Payments tabs, set separate outstanding receipts and outstanding payments accounts. Enable reconciliation for both accounts.</p>
+                        <p class="mb-2">If these fields are empty, Community Edition may use a default clearing account. Set them explicitly so later payments use the intended accounts. The workbench flow of registering payments before importing bank transactions requires dedicated clearing accounts.</p>
+                        <p class="mb-0">Review existing payments separately after changing these settings.</p>
                     </div>
-                    <button name="action_qing_check_clearing" type="object" string="检查银行清算配置" class="btn-primary"/>
-                </group>
+                    <group>
+                        <field name="qing_auto_bank_rules"/>
+                    </group>
+                    <button name="action_qing_check_clearing" type="object" string="Check Bank Clearing Configuration"
+                            class="btn-primary"/>
+                </page>
             </xpath>
         </field>
     </record>
     <record id="action_bank_clearing_configuration" model="ir.actions.act_window">
-        <field name="name">银行清算配置</field>
+        <field name="name">Bank Clearing Configuration</field>
         <field name="res_model">account.journal</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('type', '=', 'bank')]</field>
         <field name="context">{'default_type': 'bank'}</field>
     </record>
-    <menuitem id="menu_bank_clearing_configuration" name="银行清算配置" parent="account.menu_finance_entries" action="action_bank_clearing_configuration" sequence="38" groups="account.group_account_manager"/>
+    <menuitem id="menu_bank_clearing_configuration" name="Bank Clearing Configuration" parent="menu_bank_configuration" action="action_bank_clearing_configuration" sequence="10" groups="account.group_account_manager"/>
 </odoo>

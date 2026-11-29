@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_management_statement_form" model="ir.ui.view">
+        <field name="name">qing.management.statement.form</field>
+        <field name="model">qing.management.statement</field>
+        <field name="arch" type="xml">
+            <form string="Management Financial Statements">
+                <group>
+                    <field name="company_id"/>
+                    <field name="statement_type" invisible="context.get('qing_statement_locked')"/>
+                    <field name="date_from" invisible="statement_type in ['balance', 'aged_receivable', 'aged_payable']"/>
+                    <field name="date_to"/>
+                    <field name="journal_id" domain="[('company_id', '=', company_id)]"
+                           invisible="statement_type not in ['ledger', 'journal']"/>
+                    <field name="partner_ids" widget="many2many_tags" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"
+                           invisible="statement_type not in ['aged_receivable', 'aged_payable']"/>
+                    <field name="tax_id" domain="[('company_id', '=', company_id)]" invisible="statement_type != 'tax_by_tax'"/>
+                    <field name="tag_id" domain="[('applicability', '=', 'taxes')]" invisible="statement_type != 'tax_by_tag'"/>
+                </group>
+                <field name="result" nolabel="1" invisible="not result"/>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object" class="btn-primary"/>
+                    <button name="action_export_pdf" string="Download PDF" type="object" class="btn-secondary"/>
+                    <button name="action_export_xlsx" string="Download XLSX" type="object" class="btn-secondary"/>
+                    <button name="action_open_tax_items" string="View Tax Journal Items" type="object" class="btn-secondary"
+                            invisible="statement_type not in ['tax_by_tax', 'tax_by_tag']"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_qing_management_statement" model="ir.actions.act_window">
+        <field name="name">Management Financial Statements</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <!-- One action and menu per statement, placed like the native Enterprise reporting
+         groups. The locked context hides the statement selector in the dialog. -->
+    <record id="action_qing_statement_balance" model="ir.actions.act_window">
+        <field name="name">Management Balance Sheet</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'balance', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_balance" name="Management Balance Sheet" parent="account.account_reports_legal_statements_menu"
+              action="action_qing_statement_balance" groups="account.group_account_manager" sequence="10"/>
+    <record id="action_qing_statement_profit" model="ir.actions.act_window">
+        <field name="name">Management Profit and Loss</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'profit', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_profit" name="Management Profit and Loss" parent="account.account_reports_legal_statements_menu"
+              action="action_qing_statement_profit" groups="account.group_account_manager" sequence="12"/>
+    <record id="action_qing_statement_general_ledger" model="ir.actions.act_window">
+        <field name="name">General Ledger</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'ledger', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_general_ledger" name="General Ledger" parent="menu_ledger_root"
+              action="action_qing_statement_general_ledger" groups="account.group_account_manager" sequence="30"/>
+    <record id="action_qing_statement_journal" model="ir.actions.act_window">
+        <field name="name">Journal Report</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'journal', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_journal" name="Journal Report" parent="menu_ledger_root"
+              action="action_qing_statement_journal" groups="account.group_account_manager" sequence="40"/>
+    <record id="action_qing_statement_aged_receivable" model="ir.actions.act_window">
+        <field name="name">Aged Receivables</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'aged_receivable', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_aged_receivable" name="Aged Receivables" parent="account.account_reports_partners_reports_menu"
+              action="action_qing_statement_aged_receivable" groups="account.group_account_manager" sequence="10"/>
+    <record id="action_qing_statement_aged_payable" model="ir.actions.act_window">
+        <field name="name">Aged Payables</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'aged_payable', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_aged_payable" name="Aged Payables" parent="account.account_reports_partners_reports_menu"
+              action="action_qing_statement_aged_payable" groups="account.group_account_manager" sequence="20"/>
+    <record id="action_qing_statement_tax_by_tax" model="ir.actions.act_window">
+        <field name="name">Tax Summary by Tax</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'tax_by_tax', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_tax_by_tax" name="Tax Summary by Tax" parent="account.account_reports_taxes_and_fiscal_menu"
+              action="action_qing_statement_tax_by_tax" groups="account.group_account_manager" sequence="10"/>
+    <record id="action_qing_statement_tax_by_tag" model="ir.actions.act_window">
+        <field name="name">Tax Summary by Tag</field>
+        <field name="res_model">qing.management.statement</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement_type': 'tax_by_tag', 'qing_statement_locked': True}</field>
+    </record>
+    <menuitem id="menu_qing_statement_tax_by_tag" name="Tax Summary by Tag" parent="account.account_reports_taxes_and_fiscal_menu"
+              action="action_qing_statement_tax_by_tag" groups="account.group_account_manager" sequence="20"/>
+</odoo>

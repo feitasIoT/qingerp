@@ -30,49 +30,35 @@ class DeliveryCarrier(models.Model):
 
     @api.model
     def _qing_address_lines(self, partner):
-        """Return the ordered address parts used to build a printable address."""
-        if partner.country_id.code != 'CN':
-            parts = [partner.street, partner.street2, partner.city, partner.state_id.name, partner.zip]
-            return [part for part in parts if part]
-        parts = []
-        for part in (
-            partner.state_id.name,
-            partner.city_id.name if partner.city_id.qing_cn_code else partner.city,
-            partner.qing_cn_district_id.name,
-            partner.qing_cn_subdistrict_id.name,
-            partner.street,
-            partner.street2,
-        ):
-            # Municipalities repeat the province as city name; skip duplicates.
-            if part and part not in parts:
-                parts.append(part)
-        return parts
+        """Return the ordered parts of a standard contact address."""
+        return [part for part in (partner.street, partner.street2, partner.city, partner.state_id.name, partner.zip) if part]
 
-    @api.model
+    def _qing_contact_country(self, partner):
+        return partner.country_id or (self.company_id or self.env.company).country_id
+
     def _qing_normalize_phone(self, partner):
         """Return a carrier-friendly phone number: national digits for China."""
         number = (partner.phone or '').strip()
         if not number:
             return ''
+        country = self._qing_contact_country(partner)
         if hasattr(partner, '_phone_format'):
-            force_format = 'NATIONAL' if partner.country_id.code in (False, 'CN') else 'INTERNATIONAL'
             number = partner._phone_format(
-                number=number, country=partner.country_id or self.env.ref('base.cn'),
-                force_format=force_format,
+                number=number, country=country,
+                force_format='NATIONAL' if country.code == 'CN' else 'INTERNATIONAL',
             ) or number
-        if partner.country_id.code in (False, 'CN'):
-            return re.sub(r'\D', '', number)
-        return re.sub(r'[^\d+]', '', number)
+        return re.sub(r'\D' if country.code == 'CN' else r'[^\d+]', '', number)
 
     def _qing_check_contact(self, partner, role):
         """Raise a readable error when a carrier cannot use the given contact."""
         self.ensure_one()
+        values = self._qing_contact_values(partner)
         missing = []
         if not partner.street:
             missing.append(self.env._('street'))
-        if partner.country_id.code == 'CN' and not partner.state_id:
+        if values['country_code'] == 'CN' and not partner.state_id:
             missing.append(self.env._('province'))
-        if not (partner.city_id or partner.city):
+        if not values['city']:
             missing.append(self.env._('city'))
         if not partner.phone:
             missing.append(self.env._('phone'))
@@ -83,26 +69,28 @@ class DeliveryCarrier(models.Model):
             ))
 
     def _qing_contact_values(self, partner):
-        """Return carrier-neutral contact values built from the QingERP address structure."""
+        """Return carrier-neutral contact values for the selected address."""
         self.ensure_one()
-        city = partner.city_id.name if partner.city_id.qing_cn_code else partner.city
+        country_code = self._qing_contact_country(partner).code
         company = partner.commercial_company_name or (partner.parent_id.name if partner.parent_id else '')
         name = partner.name or company or ''
-        separator = '' if partner.country_id.code == 'CN' else ', '
-        return {
-            'address': separator.join(self._qing_address_lines(partner)),
-            'city': city or '',
+        values = {
+            'address': ', '.join(self._qing_address_lines(partner)),
+            'city': partner.city or '',
             'company': company if company != name else '',
-            'country_code': partner.country_id.code or 'CN',
-            'district': partner.qing_cn_district_id.name or '',
+            'country_code': country_code or '',
+            'district': '',
             'email': partner.email or '',
             'name': name,
             'phone': self._qing_normalize_phone(partner),
             'province': partner.state_id.name or '',
             'street': ' '.join(part for part in (partner.street, partner.street2) if part),
-            'subdistrict': partner.qing_cn_subdistrict_id.name or '',
+            'subdistrict': '',
             'zip': partner.zip or '',
         }
+        if country_code == 'CN' and hasattr(partner, '_qing_cn_carrier_address'):
+            values.update(partner._qing_cn_carrier_address())
+        return values
 
     def _qing_get_sender(self, picking=None, order=None):
         """Return the shipping origin contact according to the sender policy."""

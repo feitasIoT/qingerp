@@ -201,3 +201,40 @@ msgstr "用户 API 密钥"
 #: model:ir.model,name:qing_b2b_base.model_website
 msgid "Website"
 msgstr "网站"
+
+#. module: qing_b2b_base
+#. odoo-python
+#: code:addons/qing_b2b_base/models/res_users.py:0
+msgid "Only an administrator can revoke ordering access."
+msgstr "只有管理员可以撤销订货权限。"
+
+#. module: qing_b2b_base
+#. odoo-python
+#: code:addons/qing_b2b_base/models/res_users.py:0
+msgid "This account is not an ordering buyer."
+msgstr "此账号尚未开通订货。"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Ordering accounts use the ordering site. Other portal users at this customer company keep their normal access to company orders and invoices."
+msgstr "订货账号使用订货入口。同一客户公司的其他门户用户仍可按原有权限查看公司的订单和发票。"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Revoke Ordering and Disable Portal"
+msgstr "撤销订货并停用门户"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Revoke Ordering and Restore Portal"
+msgstr "撤销订货并恢复门户"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "All ordering devices will be signed out and this account will no longer be able to sign in."
+msgstr "此账号的全部订货设备将退出登录，账号将停用。"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "All ordering devices will be signed out. This account will regain normal portal access to orders and invoices for its customer company."
+msgstr "此账号的全部订货设备将退出登录。账号恢复后可按原生门户权限查看所属客户公司的订单和发票。"

@@ -12,6 +12,9 @@ _DEFAULT_TAXES = object()
 
 @tagged('post_install', '-at_install')
 class TestFapiaoRequest(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

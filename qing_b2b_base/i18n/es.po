@@ -26,3 +26,40 @@ msgstr "Los pedidos no están disponibles en este sitio web."
 #. Translation
 msgid "The password could not be changed."
 msgstr "No se pudo cambiar la contraseña."
+
+#. module: qing_b2b_base
+#. odoo-python
+#: code:addons/qing_b2b_base/models/res_users.py:0
+msgid "Only an administrator can revoke ordering access."
+msgstr "Solo un administrador puede revocar el acceso a pedidos."
+
+#. module: qing_b2b_base
+#. odoo-python
+#: code:addons/qing_b2b_base/models/res_users.py:0
+msgid "This account is not an ordering buyer."
+msgstr "Esta cuenta no tiene acceso a pedidos."
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Ordering accounts use the ordering site. Other portal users at this customer company keep their normal access to company orders and invoices."
+msgstr "Las cuentas de pedidos usan el sitio de pedidos. Los demás usuarios del portal de esta empresa conservan su acceso habitual a pedidos y facturas."
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Revoke Ordering and Disable Portal"
+msgstr "Revocar pedidos y desactivar portal"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "Revoke Ordering and Restore Portal"
+msgstr "Revocar pedidos y restaurar portal"
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "All ordering devices will be signed out and this account will no longer be able to sign in."
+msgstr "Se cerrarán todas las sesiones de pedidos y la cuenta ya no podrá iniciar sesión."
+
+#. module: qing_b2b_base
+#: model_terms:ir.ui.view,arch_db:qing_b2b_base.view_res_users_form_b2b
+msgid "All ordering devices will be signed out. This account will regain normal portal access to orders and invoices for its customer company."
+msgstr "Se cerrarán todas las sesiones de pedidos. La cuenta recuperará el acceso habitual a pedidos y facturas de su empresa en el portal."

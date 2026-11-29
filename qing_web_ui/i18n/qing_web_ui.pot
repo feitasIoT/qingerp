@@ -647,3 +647,21 @@ msgstr ""
 #: code:addons/qing_web_ui/static/src/js/qing_debug_shortcut.js:0
 msgid "Leave developer mode"
 msgstr ""
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Select"
+msgstr ""
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Open"
+msgstr ""
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Close"
+msgstr ""

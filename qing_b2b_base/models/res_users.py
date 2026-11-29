@@ -66,6 +66,12 @@ class ResUsers(models.Model):
                 raise ValidationError(_("The account and ordering website must match."))
             buyer.b2b_website_id._b2b_check_ready()
 
+    def _b2b_check_revoke_permission(self):
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(_("Only an administrator can revoke ordering access."))
+        if not self.b2b_website_id or not self._is_portal():
+            raise ValidationError(_("This account is not an ordering buyer."))
+
     b2b_company_id = fields.Many2one("res.company", string="B2B Selling Company",
                                     groups="base.group_system", copy=False, readonly=True)
     b2b_device_ids = fields.One2many("res.users.apikeys", "user_id", string="B2B Devices",
@@ -97,3 +103,15 @@ class ResUsers(models.Model):
             ))
             affected._b2b_revoke_devices()
         return result
+
+
+    def action_b2b_disable_portal(self):
+        self.ensure_one()
+        self._b2b_check_revoke_permission()
+        self.write({"b2b_website_id": False, "active": False})
+        return {"type": "ir.actions.act_window_close"}
+
+    def action_b2b_restore_portal(self):
+        self.ensure_one()
+        self._b2b_check_revoke_permission()
+        self.write({"b2b_website_id": False, "active": True})

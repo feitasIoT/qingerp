@@ -1,0 +1,239 @@
+// Command palette (Ctrl+K / ⌘K) and the top-bar button that opens it.
+// Native markup, routing and keyboard handling are unchanged; this file only
+// restyles them. The top-bar button's layout lives in sidebar.scss. Glass
+// (qing_web_glass, glass_command_palette.css) only remaps the variables below.
+.o_qing_web_ui {
+    --qing-cmd-seam: color-mix(in srgb, var(--o-qing-border) 75%, transparent);
+    --qing-cmd-selected: color-mix(in srgb, var(--o-qing-accent) 13%, transparent);
+    --qing-cmd-hover: color-mix(in srgb, var(--o-qing-text) 5%, transparent);
+    --qing-cmd-key-bg: var(--o-qing-surface);
+    --qing-cmd-key-border: color-mix(in srgb, var(--o-qing-text) 15%, transparent);
+    --qing-cmd-key-text: var(--o-qing-text-soft);
+    --qing-cmd-trigger-bg: color-mix(in srgb, var(--o-qing-text) 4%, var(--o-qing-surface));
+    --qing-cmd-trigger-border: color-mix(in srgb, var(--o-qing-text) 9%, transparent);
+    --qing-cmd-trigger-hover: color-mix(in srgb, var(--o-qing-text) 7%, var(--o-qing-surface));
+    --qing-cmd-shadow: 0 24px 64px rgba(15, 23, 42, .18), 0 2px 8px rgba(15, 23, 42, .08);
+}
+.o_qing_web_ui.o_qing_ui--dark {
+    --qing-cmd-key-bg: var(--o-qing-surface-weak);
+    --qing-cmd-key-border: color-mix(in srgb, var(--o-qing-text) 18%, transparent);
+    --qing-cmd-selected: color-mix(in srgb, var(--o-qing-accent) 22%, transparent);
+    --qing-cmd-hover: color-mix(in srgb, var(--o-qing-text) 7%, transparent);
+    --qing-cmd-shadow: 0 24px 64px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+// Key caps, shared by the palette and the top-bar button. Native palette
+// markup puts Bootstrap utilities on kbd elsewhere; ours carry none.
+.o_qing_web_ui :is(.o_command_palette, .o_qing_command_search) kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 1px 5px 0;
+    border: 1px solid var(--qing-cmd-key-border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--qing-cmd-key-bg);
+    color: var(--qing-cmd-key-text);
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+// On the button the caps are outlined only: the button already has the
+// key-cap fill, so a filled cap would disappear into it.
+.o_qing_web_ui .o_qing_command_search kbd {
+    min-width: 18px;
+    height: 18px;
+    padding: 1px 4px 0;
+    background: transparent;
+    font-size: 10.5px;
+}
+.o_qing_web_ui .o_qing_cmd_keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+}
+
+.o_qing_web_ui .o_command_palette {
+    overflow: hidden;
+    color: var(--o-qing-text);
+
+    @media (min-width: 768px) {
+        border: 1px solid var(--qing-cmd-seam);
+        border-radius: 14px;
+        background: var(--o-qing-surface);
+        box-shadow: var(--qing-cmd-shadow);
+    }
+
+    // Search field: icon on the left, no box or focus ring of its own; the
+    // whole palette is the field. Bootstrap utilities on the native markup
+    // (mb-2 px-4 py-3, fs-4, opacity-75) are !important.
+    .o_command_palette_search {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+        min-height: 56px;
+        margin: 0 !important;
+        padding: 0 18px !important;
+        border-bottom: 1px solid var(--qing-cmd-seam) !important;
+        background: transparent;
+
+        > .input-group-text {
+            order: -1;
+            padding: 0;
+            color: var(--o-qing-text-soft);
+            font-size: 18px;
+        }
+        > input.form-control {
+            height: 54px;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            outline: 0;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--o-qing-text);
+            caret-color: var(--o-qing-accent);
+            font-size: 16px;
+            &::placeholder {
+                color: var(--o-qing-text-soft);
+                opacity: .75;
+            }
+        }
+        > .o_namespace {
+            margin: 0 !important;
+            padding: 3px 8px;
+            // Bootstrap squares the inner corners of input-group children.
+            border-radius: 6px !important;
+            background: color-mix(in srgb, var(--o-qing-accent) 14%, transparent);
+            color: var(--o-qing-accent) !important;
+            font-size: 13px !important;
+            font-weight: 600;
+            line-height: 1.2;
+            opacity: 1 !important;
+        }
+    }
+
+    .o_command_palette_listbox {
+        padding: 6px;
+        scroll-padding-block: 6px;
+        @media (min-width: 768px) {
+            // libsass would evaluate a bare min() as its own function.
+            max-height: unquote("min(56vh, 520px)");
+        }
+        hr {
+            margin: 6px 10px !important;
+            border: 0;
+            border-top: 1px solid var(--qing-cmd-seam);
+            opacity: 1;
+        }
+        .o_command_category > span {
+            display: block;
+            padding: 10px 12px 4px !important;
+            color: var(--o-qing-text-soft) !important;
+            font-size: 11px !important;
+            letter-spacing: .05em;
+            opacity: 1 !important;
+        }
+        .o_command {
+            border-radius: 8px;
+            &:hover:not(.focused) {
+                background: var(--qing-cmd-hover);
+            }
+            &.focused {
+                background: var(--qing-cmd-selected);
+            }
+        }
+        :is(.o_command_default, .o_command_hotkey) {
+            gap: 16px;
+            min-height: 38px;
+            padding: 7px 12px !important;
+        }
+        .o_command_name {
+            font-size: 14px;
+            // Matched characters (highlightText adds "fw-bolder text-primary").
+            .text-primary {
+                color: color-mix(in srgb, var(--o-qing-accent) 85%, var(--o-qing-text)) !important;
+            }
+        }
+        .o_command_focus {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 auto;
+            color: var(--o-qing-text-soft);
+            font-size: 12px;
+            opacity: 1;
+        }
+    }
+    .o_command_palette_listbox_empty {
+        padding: 14px 12px !important;
+        color: var(--o-qing-text-soft);
+        font-style: normal !important;
+    }
+
+    .o_command_palette_footer {
+        margin: 0 !important;
+        padding: 8px 12px !important;
+        border-top: 1px solid var(--qing-cmd-seam) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: var(--o-qing-text-soft) !important;
+        font-size: 12px;
+    }
+}
+
+.o_qing_web_ui .o_qing_cmd_footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+
+    &__prefixes,
+    &__hints {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 14px;
+    }
+    &__prefixes {
+        gap: 4px;
+    }
+    &__hints > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    @media (hover: none), (max-width: 767.98px) {
+        &__hints {
+            display: none;
+        }
+    }
+}
+.o_qing_web_ui .o_qing_cmd_prefix {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px 3px 3px;
+    border-radius: 6px;
+    color: inherit;
+    cursor: pointer;
+    &:hover {
+        background: var(--qing-cmd-hover);
+        color: var(--o-qing-text);
+    }
+}
+
+@media (forced-colors: active) {
+    .o_qing_web_ui .o_command_palette .o_command.focused {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}

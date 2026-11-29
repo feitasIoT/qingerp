@@ -1,7 +1,7 @@
 {
     'name': 'Qing Sale Tax Invoice Status',
     'summary': 'Show issued tax invoice and red reversal progress on sales orders',
-    'version': '20.0.1.4',
+    'version': '20.0.1.5',
     'category': 'Sales/Sales',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',

@@ -42,6 +42,863 @@ msgid "Reversed"
 msgstr "已冲回"
 
 #. module: qing_account_stock
+#. odoo-python
 #: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__state
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
 msgid "Status"
 msgstr "状态"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_preview_form
+msgid "Generate Preview"
+msgstr "生成预览"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_preview_form
+msgid "Create Draft Entry"
+msgstr "生成凭证草稿"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_closing_form
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_preview_form
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_unbilled_purchase_form
+msgid "Close"
+msgstr "关闭"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_preview_form
+msgid ""
+"The preview uses current untaxed purchase estimates. It debits the native stock variation or "
+"expense account and credits the selected accrual liability account. Native closing adjustments "
+"handle inventory balances separately. The preview does not write entries or calculate tax. It "
+"reflects current balances. Review, post, and reverse draft entries from the batch."
+msgstr ""
+"预览采用当前采购未税参考额：借原生库存变动/费用科目，贷所选暂估负债。 原生期末库存调整单独处理库存余额，避免重复借记库存。生成预览不写账；生成凭证草稿后须回到批次复核过账。不计算税额， "
+"不代表历史期末余额；过账及到期冲回须由财务人员在批次中执行。"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_closing_form
+msgid "Run Check"
+msgstr "执行检查"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+#: model:ir.actions.act_window,name:qing_account_stock.action_accrual_closing
+#: model:ir.model,name:qing_account_stock.model_qing_accrual_closing
+#: model:ir.ui.menu,name:qing_account_stock.menu_accrual_closing
+msgid "Accrual Closing Check"
+msgstr "暂估结账检查"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_closing_form
+msgid ""
+"Check current-company accrual batches for unposted entries, overdue reversals, missing or invalid "
+"reversal dates, and mismatched entry statuses. Reversals that are not yet due are excluded. Run "
+"the check again after fixing issues. It leaves the ledger and lock dates unchanged and only covers"
+" purchases included in accrual batches."
+msgstr ""
+"检查当前公司的暂估批次：未过账、到期未冲回、缺少或异常冲回日期及凭证状态不一致。 "
+"未到期暂估不作为异常。结果是检查时的快照，处理后请重新检查；本操作不改账、不设置锁账日期，不核验完整库存及未纳入批次的采购余额。"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Confirm Posting"
+msgstr "确认过账"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Reverse Accrual"
+msgstr "冲回暂估"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Lock Sources"
+msgstr "锁定来源"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+#: model:ir.model,name:qing_account_stock.model_qing_accrual_preview
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Accrual Entry Preview"
+msgstr "暂估分录预览"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Check for Source Changes"
+msgstr "检查来源变化"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid "Cancel and Release Sources"
+msgstr "取消并释放来源"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
+msgid "Reversal Due"
+msgstr "到期未冲回"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
+msgid "Missing Reversal Date"
+msgstr "缺少冲回日期"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
+msgid "Pending Batches"
+msgstr "待处理批次"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
+msgid "Posted and Unreversed"
+msgstr "已过账未冲回"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__company_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_closing__company_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__company_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_source__company_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__company_id
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_search
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model:ir.actions.act_window,name:qing_account_stock.action_accrual_batch
+#: model:ir.model,name:qing_account_stock.model_qing_accrual_batch
+#: model:ir.model.fields,field_description:qing_account_stock.field_account_bank_statement_line__qing_accrual_batch_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_account_move__qing_accrual_batch_id
+#: model:ir.ui.menu,name:qing_account_stock.menu_accrual_batch
+msgid "Accrual Preparation Batch"
+msgstr "暂估准备批次"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_accrual_batch_form
+msgid ""
+"This batch keeps an unbilled snapshot while receipts, returns, and billing continue. Cancel and "
+"regenerate it if sources change before posting or the draft is no longer dated today. After "
+"posting, reverse the original accrual here to release the sources. The reversal date defaults to "
+"the first day of next month and requires manual execution when due. The batch reports current "
+"balances and controls editing of its entries."
+msgstr ""
+"此批次保留生成时的未到票快照；正常收货、退货和到票仍可继续。 过账前来源变化或草稿跨日，请取消并重新生成。过账后通过本页冲回原暂估金额，再释放来源。 "
+"冲回日期默认下月首日，到期后手动执行；当前不提供历史期末余额。凭证禁止直接修改。"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_account_move_form
+msgid ""
+"Accrual entries are managed from their batch. Open the linked batch to post or reverse the entry."
+msgstr "暂估凭证由批次管理，不能直接编辑或删除。过账和冲回请进入关联批次操作。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model:ir.actions.act_window,name:qing_account_stock.action_unbilled_purchase
+#: model:ir.model,name:qing_account_stock.model_qing_unbilled_purchase
+#: model:ir.ui.menu,name:qing_account_stock.menu_unbilled_purchase
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_unbilled_purchase_form
+msgid "Received and Unbilled Purchase Check"
+msgstr "到货未到票核对"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_unbilled_purchase_form
+msgid "Run Purchase Check"
+msgstr "生成核对"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_unbilled_purchase_form
+msgid "Create Accrual Preparation Batch"
+msgstr "生成暂估准备批次"
+
+#. module: qing_account_stock
+#: model_terms:ir.ui.view,arch_db:qing_account_stock.view_unbilled_purchase_form
+msgid ""
+"Compare current net receipts with posted vendor bills and credits for stockable products in the "
+"current company. Draft bills are excluded. Leave filters blank to include everything. A negative "
+"difference means billing exceeds net receipts or a return awaits a credit. Run after processing "
+"receipts, returns, and bills. The check is read-only and covers current quantities."
+msgstr ""
+"核对当前公司库存商品的当前净收货与已过账业务账单、贷项数量。草稿账单不计入到票。 留空筛选项查询全部，供应商和采购单同时指定时取交集。负差额提示到票超过净收货或退货待贷项。 "
+"本入口只读，不生成暂估分录；不代表历史截止日、税务发票或库存估值对账。请在收退货及账单处理完成后生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Purchase Order / Line"
+msgstr "采购单 / 明细"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__partner_ids
+msgid "Vendor"
+msgstr "供应商"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Product"
+msgstr "商品"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Unit"
+msgstr "单位"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Net Received"
+msgstr "净收货"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Net Billed (Posted)"
+msgstr "已过账净到票"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Quantity Difference"
+msgstr "数量差额"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Currency"
+msgstr "币种"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Estimated Unbilled Amount"
+msgstr "未到票参考额"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Receipts / Returns"
+msgstr "收退货单"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Vendor Bills / Credits"
+msgstr "业务账单 / 贷项"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__include_balanced
+msgid "Include Lines with Matching Quantities"
+msgstr "包含数量一致的明细"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__order_ids
+msgid "Purchase Order"
+msgstr "采购单"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__result
+msgid "Purchase Check Results"
+msgstr "核对结果"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_unbilled_purchase__result_file
+msgid "Download Purchase Check CSV"
+msgstr "下载核对 CSV"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Received and Unbilled"
+msgstr "到货未到票"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Purchase Line ID"
+msgstr "采购明细ID"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Vendor Bills/Credits"
+msgstr "业务账单/贷项"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Only accounting managers can check received and unbilled purchases."
+msgstr "仅财务管理员可以核对到货未到票。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Switch to the wizard company before regenerating the purchase check."
+msgstr "请切换回向导所属公司后重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "The counterparty cannot belong to another company."
+msgstr "往来单位不能属于其他公司。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "The purchase order cannot belong to another company."
+msgstr "采购单不能属于其他公司。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "More than 1,000 purchase lines match. Narrow the scope by vendor or purchase order."
+msgstr "范围超过1000条采购明细，请按供应商或采购单缩小范围。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Billed Beyond Net Receipts (Including Pending Credits)"
+msgstr "到票超过净收货（含待贷项）"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Quantities Match"
+msgstr "数量一致"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "Cannot Calculate"
+msgstr "无法计算"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid ""
+"<p>Generated at %s (UTC). %s lines. Estimated amounts use the discounted, tax-exclusive purchase "
+"unit price in its original currency. They do not represent accrual entries or tax invoice "
+"balances.</p>"
+msgstr "<p>生成时间（UTC）：%s；共%s条。参考额按采购单折扣后未税单价计算，未换算本位币，不是暂估凭证或税务发票余额。</p>"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/unbilled_purchase.py:0
+msgid "A linked bill has a different company or product. Verify the source documents."
+msgstr "采购关联账单的公司或商品不一致，请先核实来源。"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_closing__result
+msgid "Check Results"
+msgstr "检查结果"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid ""
+"<p>Checked at %s (UTC). Company batches checked: %s. Issues: %s.</p><p>%s</p><table class=\"table "
+"table-bordered\"><thead><tr><th>Batch</th><th>Issue to "
+"Review</th></tr></thead><tbody>%s</tbody></table>"
+msgstr ""
+"<p>检查时间（UTC）：%s；当前公司待处理批次：%s；提示：%s项。</p><p>%s</p><table class=\"table table-"
+"bordered\"><thead><tr><th>批次</th><th>待核查事项</th></tr></thead><tbody>%s</tbody></table>"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Only accounting managers can run the accrual closing check."
+msgstr "仅财务管理员可以执行暂估结账检查。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Switch to the closing check company."
+msgstr "请切换到检查所属公司。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid ""
+"More than 1,000 batches are pending. Clear drafts or process them in batches before running the "
+"check."
+msgstr "待处理批次超过1000条，请先清理草稿或分批处理；本次不生成不完整检查结果。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Resolve the following issues and run the check again."
+msgstr "请处理下列事项后重新检查。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "This check found no accrual batch issues. Complete the other period-end checks separately."
+msgstr "当前未发现暂估批次待核查事项；这不代表整个账套已通过结账检查。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "The batch has not been posted. Review and process it or cancel it."
+msgstr "尚未过账，请复核后处理或取消。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Review the mismatch between the batch status and the journal entry status."
+msgstr "批次与会计凭证状态不一致，请核查。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Set the missing reversal date."
+msgstr "缺少冲回日期，请补充。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "Set a reversal date on or after the original entry date."
+msgstr "冲回日期早于原凭证，请修正。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_closing.py:0
+msgid "The reversal is due. Open the batch to reverse it."
+msgstr "已到期未冲回，请进入批次执行冲回。"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__batch_id
+msgid "Preparation Batch"
+msgstr "准备批次"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__entry_date
+msgid "Accounting Date"
+msgstr "凭证日期"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__journal_id
+msgid "Accrual Journal"
+msgstr "暂估日记账"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__liability_account_id
+msgid "Accrued Liability Account"
+msgstr "暂估负债科目"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_preview__result
+msgid "Journal Entry Preview"
+msgstr "分录预览"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid ""
+"<p>Previewed at %s (UTC). Company currency: %s. Debit and credit totals: %s each.</p><table "
+"class=\"table table-bordered\"><thead><tr><th>Purchase "
+"Order</th><th>Vendor</th><th>Debit</th><th>Credit</th><th>Amount</th></tr></thead><tbody>%s</tbody></table>"
+msgstr ""
+"<p>预览时间（UTC）：%s；本位币：%s；借贷合计各 %s。</p><table class=\"table table-"
+"bordered\"><thead><tr><th>采购单</th><th>供应商</th><th>借方</th><th>贷方</th><th>金额</th></tr></thead><tbody>%s</tbody></table>"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "Lock the accrual preparation batch first."
+msgstr "请先锁定暂估准备批次。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "The source data has changed. Cancel the old batch and regenerate it."
+msgstr "来源已变化，请取消旧批次并重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid ""
+"Select an active current-liability account in this company for accrued liabilities. Exclude "
+"accounts payable."
+msgstr "请选择本公司启用的流动负债科目作为暂估负债；不要使用应付账款科目。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "There are no accrual sources to preview."
+msgstr "没有可预览的暂估来源。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid ""
+"Create today's draft from today's snapshot. Current balances cannot be backdated to a historical "
+"closing date."
+msgstr "当前仅支持当天快照生成当天草稿；不能把当前余额回填为历史期末余额。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "Select an active miscellaneous journal in this company."
+msgstr "请选择本公司启用的杂项日记账。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "The accrual journal currency must match the company currency."
+msgstr "暂估日记账币种必须与公司本位币一致。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "The accounting date is in a locked period. Check the lock dates."
+msgstr "凭证日期位于原生锁账范围，请检查锁账设置。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "This preview supports accruals only when the purchase currency matches the company currency."
+msgstr "本批预览仅支持采购币种与公司本位币一致，外币暂估待汇率口径完成后开放。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid ""
+"Check the stock valuation and stock variation or expense accounts. The preview does not debit the "
+"inventory account directly."
+msgstr "请检查原生库存估值及库存变动/费用科目配置；预览不会直接借记库存科目。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/wizard/accrual_preview.py:0
+msgid "Some accrual sources have zero or negative amounts. Check the purchase prices."
+msgstr "存在零额或负额暂估来源，请先检查采购价格。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/stock_move.py:0
+msgid "After the unbilled return, the remaining quantity is billed in full at the same price."
+msgstr "未到票退货后，剩余数量全部按同价到票。"
+
+#. module: qing_account_stock
+#: model:ir.model.constraint,message:qing_account_stock.constraint_account_move_qing_reversal_unique
+msgid "A reversal entry has already been created for this batch."
+msgstr "该批次已生成冲回凭证。"
+
+#. module: qing_account_stock
+#: model:ir.model.constraint,message:qing_account_stock.constraint_account_move_qing_accrual_unique
+msgid "A draft accrual entry has already been created for this batch."
+msgstr "该批次已生成暂估草稿。"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_account_bank_statement_line__qing_accrual_reversal_batch_id
+#: model:ir.model.fields,field_description:qing_account_stock.field_account_move__qing_accrual_reversal_batch_id
+msgid "Accrual Reversal Batch"
+msgstr "暂估冲回批次"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/account_move.py:0
+msgid ""
+"Open the linked batch to manage accrual and reversal entries. Direct edits, deletion, and reset "
+"are unavailable."
+msgstr "暂估及冲回凭证由批次管理，不能直接修改、删除或重置；请进入关联批次操作。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/account_move.py:0
+msgid "Only draft accrual entries can be cancelled with the batch."
+msgstr "非草稿暂估凭证不能随批次取消。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/account_move.py:0
+msgid "Create the draft entry from its accrual batch."
+msgstr "请通过暂估批次生成凭证草稿。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/account_move.py:0
+msgid "The accrual batch link cannot be edited directly."
+msgstr "不能直接修改暂估批次关联。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/account_move.py:0
+msgid "Post or reverse the entry from the accrual batch."
+msgstr "请通过暂估批次的受控入口过账或冲回。"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__cancelled_at
+msgid "Cancelled At"
+msgstr "取消时间"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__cancelled_by
+msgid "Cancelled By"
+msgstr "取消人"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__captured_at
+msgid "Snapshot Time"
+msgstr "快照时间"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__draft_move_id
+msgid "Accrual Entry"
+msgstr "暂估凭证"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__entry_snapshot
+msgid "Entry Generation Snapshot"
+msgstr "凭证生成快照"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__locked_at
+msgid "Locked At"
+msgstr "锁定时间"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__locked_by
+msgid "Locked By"
+msgstr "锁定人"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__name
+msgid "Batch Number"
+msgstr "批次编号"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__notes
+msgid "Notes"
+msgstr "备注"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__posted_at
+msgid "Posted At"
+msgstr "过账时间"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__posted_by
+msgid "Posted By"
+msgstr "过账人"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__reversal_date
+msgid "Reversal Date"
+msgstr "冲回日期"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__reversal_move_id
+msgid "Reversal Entry"
+msgstr "冲回凭证"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__reversed_at
+msgid "Reversed At"
+msgstr "冲回时间"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__reversed_by
+msgid "Reversed By"
+msgstr "冲回人"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__snapshot_file
+msgid "Download Batch CSV"
+msgstr "下载批次 CSV"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__snapshot_html
+msgid "Purchase Check Snapshot"
+msgstr "核对快照"
+
+#. module: qing_account_stock
+#: model:ir.model.fields,field_description:qing_account_stock.field_qing_accrual_batch__source_line_ids
+msgid "Source Purchase Lines"
+msgstr "来源采购明细"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Create the batch from the received and unbilled purchase check."
+msgstr "请从“到货未到票核对”生成批次，不能手工创建快照。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The source data matches the snapshot."
+msgstr "来源与快照一致。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid ""
+"The source data has changed. Cancel and regenerate the batch to reflect the current unbilled "
+"balances."
+msgstr "来源已经变化；此快照不再代表当前未到票余额，请取消后重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only accounting managers can manage accrual preparation batches."
+msgstr "仅财务管理员可以操作暂估准备批次。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Switch to the batch company before proceeding."
+msgstr "请切换到批次所属公司后操作。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Some lines were billed beyond the received quantity. Resolve them or narrow the scope."
+msgstr "范围内有到票超过收货的明细，请先处理或缩小范围。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid ""
+"No positive unbilled purchase lines were found, or their estimated amount could not be calculated."
+msgstr "没有可用的正数未到票明细，或参考额无法计算。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only draft notes can be changed. Cancel and regenerate the batch if source data has changed."
+msgstr "批次快照不可修改；仅草稿备注可编辑。来源变化请取消后重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only unlocked draft batches can be deleted."
+msgstr "仅未锁定的草稿可删除；其他批次保留记录。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only draft batches can be locked."
+msgstr "仅草稿可以锁定。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The source data has changed. Cancel this batch and regenerate it from the purchase check."
+msgstr "来源已变化，请取消此批次并从核对入口重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Source Check"
+msgstr "来源检查"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Reverse the posted batch instead of cancelling it."
+msgstr "已过账批次不能取消，请使用冲回入口。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only batches with a prepared draft entry can be posted."
+msgstr "仅已生成草稿的批次可以过账。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The draft is not dated today or its source data has changed. Cancel and regenerate it."
+msgstr "草稿日期不是当天或来源已变化，请取消后重新生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The posting date is in a locked period."
+msgstr "过账日期处于锁账范围。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The entry differs from the generation snapshot and cannot be posted."
+msgstr "凭证与生成快照不一致，不能过账。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "Only posted batches that have never been reversed can be reversed."
+msgstr "仅尚未冲回的已过账批次可以冲回。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The reversal date must be between the original entry date and today."
+msgstr "冲回日期不得早于原凭证，也不能晚于今天。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The reversal date is in a locked period."
+msgstr "冲回日期处于锁账范围。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The posted entry or its accounting date differs from the batch."
+msgstr "原生过账结果或日期与批次不一致。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_batch.py:0
+msgid "The reversal entry or its accounting date differs from the batch."
+msgstr "原生冲回结果或日期与批次不一致。"
+
+#. module: qing_account_stock
+#: model:ir.model,name:qing_account_stock.model_qing_accrual_source
+msgid "Accrual Batch Source Reservation"
+msgstr "暂估批次来源占用"
+
+#. module: qing_account_stock
+#: model:ir.model.constraint,message:qing_account_stock.constraint_qing_accrual_source_purchase_line_unique
+msgid "Another batch has locked this purchase line. Cancel that batch first."
+msgstr "该采购明细已被另一批次锁定，请先取消原批次。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_source.py:0
+msgid "Lock an accrual batch to reserve its source lines."
+msgstr "来源占用只能通过批次锁定生成。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_source.py:0
+msgid "Source reservations cannot be edited directly."
+msgstr "来源占用不可直接修改。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_source.py:0
+msgid "Cancel the batch to release its source reservations."
+msgstr "请取消批次以释放来源占用。"
+
+#. module: qing_account_stock
+#. odoo-python
+#: code:addons/qing_account_stock/models/accrual_source.py:0
+msgid "Other batches have locked some purchase lines. Cancel those batches first."
+msgstr "部分采购明细已被其他批次锁定，请先取消原批次。"
+
+#. module: qing_account_stock
+#: model:ir.ui.menu,name:qing_account_stock.menu_accrual_root
+msgid "Accruals"
+msgstr "暂估"

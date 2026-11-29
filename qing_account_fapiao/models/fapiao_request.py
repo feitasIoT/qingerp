@@ -19,6 +19,7 @@ class FapiaoRequest(models.Model):
 
     def _lock(self):
         self.check_access('write')
+        self.company_id._qing_check_fapiao_country()
         if self:
             self.env.cr.execute('SELECT id FROM qing_fapiao_request WHERE id IN %s ORDER BY id FOR UPDATE', [tuple(self.ids)])
             self.invalidate_recordset()
@@ -31,6 +32,7 @@ class FapiaoRequest(models.Model):
     def _check_scope(self):
         self.ensure_one()
         self.check_access('write')
+        self.company_id._qing_check_fapiao_country()
         if not self.env.user.has_group('account.group_account_manager'):
             raise AccessError(self.env._('Only accounting administrators can process invoice requests.'))
         if self.company_id != self.env.company:
@@ -149,6 +151,10 @@ class FapiaoRequest(models.Model):
     submitted_by = fields.Many2one('res.users', string='Submitted By', readonly=True)
 
     _unique_fapiao = models.Constraint('UNIQUE(fapiao_id)', 'A tax invoice can complete only one request.')
+
+    @api.constrains('company_id')
+    def _check_qing_fapiao_country(self):
+        self.company_id._qing_check_fapiao_country()
 
     @api.model_create_multi
     def create(self, vals_list):

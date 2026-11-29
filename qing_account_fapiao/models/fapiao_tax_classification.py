@@ -148,6 +148,7 @@ class FapiaoTaxClassification(models.Model):
         """Synchronize the tax code catalog for an instance with an active service subscription."""
         if not self.env.user.has_group('account.group_account_manager'):
             raise AccessError(self.env._('Only accounting managers can synchronize tax classification codes.'))
+        self.env.company._qing_check_fapiao_country()
 
         instance = self.env['qing.service.instance'].sudo().search([], limit=1)
         if not instance:

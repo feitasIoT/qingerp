@@ -41,6 +41,9 @@ COLUMN_TEXT = '''电子发票（普通发票）
 
 @tagged('post_install', '-at_install')
 class TestFapiaoOcr(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

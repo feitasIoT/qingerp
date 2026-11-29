@@ -86,3 +86,52 @@ msgstr "Completa los campos obligatorios de la dirección."
 #. Translation
 msgid "The merchant needs to configure an eligible salesperson."
 msgstr "El proveedor debe configurar un vendedor habilitado."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "The quotation is being updated. Try again."
+msgstr "El presupuesto se está actualizando. Inténtalo de nuevo."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "This quotation can no longer be cancelled."
+msgstr "Este presupuesto ya no se puede cancelar."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "Quotation cancelled by the buyer."
+msgstr "El comprador canceló el presupuesto."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "This quotation can no longer be signed."
+msgstr "Este presupuesto ya no se puede firmar."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+msgid "Enter your name and draw a valid signature."
+msgstr "Introduce tu nombre y dibuja una firma válida."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/models/ordering_checkout.py:0
+#, python-format
+msgid "Order signed by %s"
+msgstr "Presupuesto firmado por %s"
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/controllers/portal.py:0
+msgid "This quotation cannot be signed from this account."
+msgstr "Esta cuenta no puede firmar el presupuesto."
+
+#. module: qing_b2b_sale
+#. odoo-python
+#: code:addons/qing_b2b_sale/controllers/portal.py:0
+msgid "This quotation cannot be paid from this account."
+msgstr "Esta cuenta no puede pagar el presupuesto."

@@ -6,7 +6,8 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
-                <block title="中国核算基础" name="qing_account_cn" groups="account.group_account_manager">
+                <field name="qing_cn_applies" invisible="1"/>
+                <block title="中国核算基础" name="qing_account_cn" groups="account.group_account_manager" invisible="not qing_cn_applies">
                     <setting id="qing_cn_taxpayer_setting" string="纳税人身份" help="由财务确认，独立于会计准则；修改身份不会自动改变税率或历史单据。">
                         <field name="qing_cn_taxpayer_type"/>
                     </setting>

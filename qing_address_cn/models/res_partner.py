@@ -12,6 +12,20 @@ ADDRESS_RELATIONS = ('country_id', 'state_id', 'city_id', 'qing_cn_district_id',
 class ResPartner(models.Model):
     _inherit = 'res.partner'
 
+    def _qing_cn_carrier_address(self):
+        """Return carrier address overrides using the structured China hierarchy."""
+        self.ensure_one()
+        city = self.city_id.name if self.city_id.qing_cn_code else self.city
+        district = self.qing_cn_district_id.name
+        subdistrict = self.qing_cn_subdistrict_id.name
+        parts = (self.state_id.name, city, district, subdistrict, self.street, self.street2)
+        return {
+            'address': ''.join(dict.fromkeys(part for part in parts if part)),
+            'city': city or '',
+            'district': district or '',
+            'subdistrict': subdistrict or '',
+        }
+
     def _view_get_address(self, arch):
         if self.env.context.get('no_address_format'):
             return super()._view_get_address(arch)

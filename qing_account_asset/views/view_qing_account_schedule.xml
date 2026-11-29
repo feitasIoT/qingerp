@@ -1,0 +1,127 @@
+<odoo>
+    <record id="view_qing_account_schedule_list" model="ir.ui.view">
+        <field name="name">qing.account.schedule.list</field>
+        <field name="model">qing.account.schedule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="first_date"/>
+                <field name="periods"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="cost"/>
+                <field name="recognized_amount"/>
+                <field name="remaining_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_qing_account_schedule_form" model="ir.ui.view">
+        <field name="name">qing.account.schedule.form</field>
+        <field name="model">qing.account.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" string="Preview Schedule" type="object" class="btn-secondary"
+                            invisible="state != 'draft'" groups="account.group_account_manager"/>
+                    <button name="action_schedule" string="Generate Recognition Entries" type="object" class="btn-primary"
+                            invisible="state != 'draft' or not preview_token" groups="account.group_account_manager"/>
+                    <button name="action_cancel" string="Cancel Schedule" type="object"
+                            invisible="state != 'scheduled' or has_posted_entries"
+                            confirm="Remove the draft recognition entries and cancel this schedule?"
+                            groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled"/>
+                </header>
+                <sheet>
+                    <field name="preview_token" invisible="1"/>
+                    <field name="has_posted_entries" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="state != 'draft'" placeholder="Schedule name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="source_line_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id), ('parent_state', '=', 'posted'),
+                                            ('account_id.account_type', 'in', ['asset_fixed', 'asset_non_current'] if kind == 'asset'
+                                            else (['asset_prepayments', 'asset_current', 'asset_non_current'] if kind == 'expense'
+                                            else ['liability_current', 'liability_non_current']))]"/>
+                            <field name="cost" readonly="state != 'draft'"/>
+                            <field name="salvage_value" readonly="state != 'draft'" invisible="kind != 'asset'"/>
+                        </group>
+                        <group>
+                            <field name="first_date" readonly="state != 'draft'"/>
+                            <field name="periods" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id), ('type', '=', 'general')]"/>
+                            <field name="recognition_account_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   domain="[('active', '=', True), ('account_type', 'in', ['income', 'income_other']
+                                            if kind == 'revenue' else ['expense', 'expense_direct_cost', 'expense_depreciation'])]"/>
+                            <field name="contra_account_id" readonly="state != 'draft'" required="kind == 'asset'"
+                                   invisible="kind != 'asset'" options="{'no_create': True}"
+                                   domain="[('active', '=', True), ('account_type', 'in', ['asset_fixed', 'asset_non_current'])]"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'scheduled'">
+                        <field name="recognized_amount"/>
+                        <field name="remaining_amount"/>
+                    </group>
+                    <field name="preview_html" nolabel="1" invisible="state != 'draft' or not preview_token"/>
+                    <field name="move_ids" nolabel="1" invisible="state != 'scheduled'">
+                        <list create="false" delete="false" default_order="qing_schedule_period">
+                            <field name="qing_schedule_period"/>
+                            <field name="date"/>
+                            <field name="ref"/>
+                            <field name="name"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="amount_total"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_account_move_form_qing_schedule" model="ir.ui.view">
+        <field name="name">account.move.form.qing.schedule</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']/field[@name='ref'][last()]" position="after">
+                <field name="qing_schedule_id" invisible="not qing_schedule_id"
+                       groups="account.group_account_readonly,account.group_account_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_qing_fixed_assets" model="ir.actions.act_window">
+        <field name="name">Fixed Assets</field>
+        <field name="res_model">qing.account.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'asset')]</field>
+        <field name="context">{'default_kind': 'asset'}</field>
+    </record>
+    <record id="action_qing_expense_deferrals" model="ir.actions.act_window">
+        <field name="name">Expense Deferrals</field>
+        <field name="res_model">qing.account.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'expense')]</field>
+        <field name="context">{'default_kind': 'expense'}</field>
+    </record>
+    <record id="action_qing_revenue_deferrals" model="ir.actions.act_window">
+        <field name="name">Revenue Deferrals</field>
+        <field name="res_model">qing.account.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'revenue')]</field>
+        <field name="context">{'default_kind': 'revenue'}</field>
+    </record>
+    <menuitem id="menu_qing_asset_root" name="Assets and Deferrals" parent="account.menu_finance_entries"
+              sequence="16" groups="account.group_account_manager"/>
+    <menuitem id="menu_qing_fixed_assets" name="Fixed Assets" parent="menu_qing_asset_root"
+              action="action_qing_fixed_assets" groups="account.group_account_manager" sequence="10"/>
+    <menuitem id="menu_qing_expense_deferrals" name="Expense Deferrals" parent="menu_qing_asset_root"
+              action="action_qing_expense_deferrals" groups="account.group_account_manager" sequence="20"/>
+    <menuitem id="menu_qing_revenue_deferrals" name="Revenue Deferrals" parent="menu_qing_asset_root"
+              action="action_qing_revenue_deferrals" groups="account.group_account_manager" sequence="30"/>
+</odoo>

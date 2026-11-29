@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Financial statements share the native statement group. Rename it and expose
+         it to Community accounting managers; the native Chinese label reads as
+         partner statements. -->
+    <record id="account.account_reports_legal_statements_menu" model="ir.ui.menu">
+        <field name="name" model="res.lang"
+               eval="{'en_US': 'Financial Statements', 'zh_CN': '财务报表'} if obj().search_count([('code', '=', 'zh_CN'), ('active', '=', True)]) else {'en_US': 'Financial Statements'}"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_manager'))]"/>
+    </record>
+    <!-- Native partner and tax report groups now hold the aging and tax summaries.
+         Their native Chinese labels do not match the rest of the finance menu. -->
+    <record id="account.account_reports_partners_reports_menu" model="ir.ui.menu">
+        <field name="name" model="res.lang"
+               eval="{'en_US': 'Partner Reports', 'zh_CN': '客商报表'} if obj().search_count([('code', '=', 'zh_CN'), ('active', '=', True)]) else {'en_US': 'Partner Reports'}"/>
+    </record>
+    <record id="account.account_reports_taxes_and_fiscal_menu" model="ir.ui.menu">
+        <field name="name" model="res.lang"
+               eval="{'en_US': 'Taxes &amp; Fiscal', 'zh_CN': '税务'} if obj().search_count([('code', '=', 'zh_CN'), ('active', '=', True)]) else {'en_US': 'Taxes &amp; Fiscal'}"/>
+    </record>
+    <menuitem id="menu_ledger_root" name="Ledgers" parent="account.menu_finance_reports"
+              sequence="2" groups="account.group_account_manager"/>
+</odoo>

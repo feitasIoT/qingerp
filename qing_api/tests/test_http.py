@@ -64,6 +64,8 @@ class TestQingApiHttp(HttpCase):
 
 @tagged("post_install", "-at_install")
 class TestQingApiDocs(HttpCase):
+    favicon_url = "/qing_base/static/img/qing_logo_192.png?v=2"
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -93,8 +95,13 @@ class TestQingApiDocs(HttpCase):
         docs_response = self.url_open("/api/docs")
         self.assertEqual(docs_response.status_code, 200)
         self.assertIn("/qing_api/static/lib/scalar/scalar.js", docs_response.text)
+        self.assertIn(f'<link rel="icon" type="image/png" href="{self.favicon_url}">', docs_response.text)
         self.assertIn("hideTestRequestButton: true", docs_response.text)
         self.assertNotIn("https://", docs_response.text)
+
+        icon_response = self.url_open(self.favicon_url)
+        self.assertEqual(icon_response.status_code, 200)
+        self.assertEqual(icon_response.headers["Content-Type"], "image/png")
 
         openapi_response = self.url_open("/api/openapi.json")
         self.assertEqual(openapi_response.status_code, 200)
@@ -114,11 +121,13 @@ class TestQingApiDocs(HttpCase):
         swagger_response = self.url_open("/api/docs")
         self.assertEqual(swagger_response.status_code, 200)
         self.assertIn("/qing_api/static/lib/swagger-ui/swagger-ui.css", swagger_response.text)
+        self.assertIn(f'<link rel="icon" type="image/png" href="{self.favicon_url}">', swagger_response.text)
 
         self._set_documentation_ui("redoc")
         redoc_response = self.url_open("/api/docs")
         self.assertEqual(redoc_response.status_code, 200)
         self.assertIn("/qing_api/static/lib/redoc/redoc.standalone.js", redoc_response.text)
+        self.assertIn(f'<link rel="icon" type="image/png" href="{self.favicon_url}">', redoc_response.text)
         self.assertIn("disableGoogleFont: true", redoc_response.text)
 
     def test_authenticated_mode_rejects_public_users(self):

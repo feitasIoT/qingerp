@@ -10,6 +10,9 @@ from . import test_fapiao
 
 @tagged('post_install', '-at_install')
 class TestFapiaoReview(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     _ticket = test_fapiao.TestFapiao._ticket
     _bill = test_fapiao.TestFapiao._bill
     _allocation = test_fapiao.TestFapiao._allocation

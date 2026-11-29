@@ -1,3 +1,5 @@
+from . import res_company
+from . import ir_ui_menu
 from . import fapiao
 from . import fapiao_tax_classification
 from . import account_move

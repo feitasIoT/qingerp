@@ -69,6 +69,7 @@ class QingApiDocsController(http.Controller):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QingERP API</title>
+  <link rel="icon" type="image/png" href="/qing_base/static/img/qing_logo_192.png?v=2">
 </head>
 <body>
   <div id="app"></div>
@@ -94,6 +95,7 @@ class QingApiDocsController(http.Controller):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QingERP API</title>
+  <link rel="icon" type="image/png" href="/qing_base/static/img/qing_logo_192.png?v=2">
   <link rel="stylesheet" href="/qing_api/static/lib/swagger-ui/swagger-ui.css">
 </head>
 <body>
@@ -123,6 +125,7 @@ class QingApiDocsController(http.Controller):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QingERP API</title>
+  <link rel="icon" type="image/png" href="/qing_base/static/img/qing_logo_192.png?v=2">
 </head>
 <body>
   <div id="redoc"></div>

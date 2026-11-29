@@ -26,6 +26,9 @@ TEXT = '''仅测试样票
 
 @tagged('post_install', '-at_install')
 class TestSaleFapiaoOcr(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -130,6 +133,20 @@ class TestSaleFapiaoOcr(AccountTestInvoicingCommon):
         ])
         self.assertEqual(len(attachments), 1)
         self.assertEqual(bytes(attachments.raw), document)
+
+    def test_upload_button_uses_eligibility_from_its_own_module(self):
+        order = self._order()
+        self.assertTrue(order.qing_fapiao_upload_eligible)
+        foreign_company = self.env['res.company'].create({
+            'name': 'Synthetic UK OCR company',
+            'country_id': self.env.ref('base.uk').id,
+        })
+        foreign_order = self.env['sale.order'].new({'company_id': foreign_company.id})
+        self.assertFalse(foreign_order.qing_fapiao_upload_eligible)
+
+        arch = order.with_user(self.manager).get_view(view_type='form')['arch']
+        self.assertIn('name="qing_fapiao_upload_eligible"', arch)
+        self.assertIn('not qing_fapiao_upload_eligible', arch)
 
     def test_entry_has_order_context_and_blocks_quotation(self):
         order = self._order()

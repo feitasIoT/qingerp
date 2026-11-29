@@ -4,6 +4,6 @@
         <field name="name">Account Ledger</field>
         <field name="tag">qing_account_reports.account_ledger</field>
     </record>
-    <menuitem id="menu_account_ledger" name="Account Ledger" parent="account.menu_finance_reports"
-              action="action_account_ledger" groups="account.group_account_manager" sequence="11"/>
+    <menuitem id="menu_account_ledger" name="Account Ledger" parent="menu_ledger_root"
+              action="action_account_ledger" groups="account.group_account_manager" sequence="20"/>
 </odoo>

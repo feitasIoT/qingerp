@@ -1,7 +1,7 @@
 {
     "name": "Qing B2B Ordering",
     "summary": "Buyer accounts and mobile ordering entry",
-    "version": "20.0.1.0.7",
+    "version": "20.0.1.0.9",
     "category": "Sales",
     "author": "Qingdao Ohm Network Technology Co., Ltd.",
     "website": "https://www.qingsolution.com/",

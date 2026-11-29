@@ -12,6 +12,7 @@ class SaleOrder(models.Model):
             raise AccessError(self.env._('Only accounting administrators can upload issued tax invoices.'))
         if self.company_id != self.env.company:
             raise UserError(self.env._('Switch to the sales order company before uploading its tax invoice.'))
+        self.company_id._qing_check_fapiao_country()
         if self.state != 'sale':
             raise UserError(self.env._('Confirm the sales order before uploading its tax invoice.'))
 
@@ -42,6 +43,7 @@ class SaleOrder(models.Model):
             'invoice_lines', 'qty_invoiced', 'qty_to_invoice', 'invoice_status',
         ])
 
+    qing_fapiao_upload_eligible = fields.Boolean(related='company_id.qing_cn_fiscal_company')
     qing_invoice_upload_revision = fields.Integer(
         string='Invoice Upload Revision', copy=False, readonly=True,
         help='Internal revision used to serialize invoice creation for this order.',

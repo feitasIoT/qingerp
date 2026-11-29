@@ -10,6 +10,11 @@ _logger = logging.getLogger(__name__)
 BUILTINS = (
     dict(code="empty", name="空数据库 / Empty Database", version="1.0",
          native_demo=False, root_module=None, sequence=0),
+    dict(code="qing_formal_cn", name="QingERP Formal · China", name_zh="QingERP 正式环境 · 中国",
+         version="1.0", language="zh_CN", country_code="CN", native_demo=False,
+         root_module=None, formal=True, sequence=1),
+    dict(code="qing_formal_intl", name="QingERP Formal · Select a Country", name_zh="QingERP 正式环境 · 选择国家",
+         version="1.0", native_demo=False, root_module=None, formal=True, display_language="en_US", sequence=2),
     dict(code="odoo_us", name="Odoo 标准演示 / English · US · USD", version="1.0",
          language="en_US", country_code="US", currency_code="USD",
          native_demo=True, root_module=None, sequence=10),

@@ -4,14 +4,16 @@
         <field name="model">website</field>
         <field name="inherit_id" ref="website.view_website_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
-                <group string="B2B Ordering" name="b2b_ordering">
-                    <field name="b2b_enabled"/>
-                    <field name="b2b_device_days" invisible="not b2b_enabled"/>
-                    <field name="b2b_delivery_note" invisible="not b2b_enabled"/>
-                    <field name="b2b_payment_note" invisible="not b2b_enabled"/>
-                    <field name="b2b_cors_origins" invisible="not b2b_enabled"/>
-                </group>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="B2B Ordering" name="b2b_ordering">
+                    <group name="b2b_ordering">
+                        <field name="b2b_enabled"/>
+                        <field name="b2b_device_days" invisible="not b2b_enabled"/>
+                        <field name="b2b_delivery_note" invisible="not b2b_enabled"/>
+                        <field name="b2b_payment_note" invisible="not b2b_enabled"/>
+                        <field name="b2b_cors_origins" invisible="not b2b_enabled"/>
+                    </group>
+                </page>
             </xpath>
         </field>
     </record>

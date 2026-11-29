@@ -1,13 +1,15 @@
 {
     'name': 'Qing Account China',
     'summary': '中国核算基础配置与检查',
-    'version': '20.0.1.17',
+    'version': '20.0.1.20',
     'category': 'Accounting/Accounting',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',
     'support': 'kevin@odoomommy.com',
     'license': 'LGPL-3',
     'depends': ['qing_account', 'l10n_cn'],
+    'countries': ['cn'],
+    'auto_install': True,
     'data': [
         'security/ir.access.csv',
         'views/view_opening_balance_compare_form.xml',

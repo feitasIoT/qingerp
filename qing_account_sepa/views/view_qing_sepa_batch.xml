@@ -1,0 +1,60 @@
+<odoo>
+    <record id="view_qing_sepa_batch_list" model="ir.ui.view">
+        <field name="name">qing.sepa.batch.list</field>
+        <field name="model">qing.sepa.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="execution_date"/>
+                <field name="exported_at"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_qing_sepa_batch_form" model="ir.ui.view">
+        <field name="name">qing.sepa.batch.form</field>
+        <field name="model">qing.sepa.batch</field>
+        <field name="arch" type="xml">
+            <form duplicate="false">
+                <header>
+                    <button type="object" name="action_generate" string="Generate SEPA File"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button type="object" name="action_download" string="Download SEPA File"
+                            class="btn-primary" invisible="state != 'exported'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="journal_id" readonly="state != 'draft' or payment_ids"
+                                   domain="[('company_id', '=', company_id), ('type', '=', 'bank')]"
+                                   options="{'no_create': True}"/>
+                            <field name="execution_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group invisible="state == 'draft'">
+                            <field name="name"/>
+                            <field name="exported_at"/>
+                            <field name="exported_by_id"/>
+                        </group>
+                    </group>
+                    <field name="payment_ids" readonly="state != 'draft'" options="{'no_create': True}"
+                           domain="[('company_id', '=', company_id), ('journal_id', '=', journal_id),
+                                    ('payment_type', '=', 'outbound'), ('currency_id', '=', currency_id),
+                                    ('state', '=', 'paid'), ('move_id.state', '=', 'posted'),
+                                    ('is_matched', '=', False), ('qing_sepa_batch_id', '=', False)]"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_qing_sepa_batch" model="ir.actions.act_window">
+        <field name="name">SEPA Credit Transfer Exports</field>
+        <field name="res_model">qing.sepa.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_qing_sepa_batch" name="SEPA Credit Transfer Exports" parent="qing_account.menu_bank_root"
+              action="action_qing_sepa_batch" groups="account.group_account_manager" sequence="40"/>
+</odoo>

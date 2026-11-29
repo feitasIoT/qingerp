@@ -1,13 +1,18 @@
+from base64 import b64decode
+from binascii import Error as Base64Error
 from collections import defaultdict
 from datetime import timedelta
 from hashlib import sha256
+from io import BytesIO
 import json
+
+from PIL import Image
 
 from markupsafe import Markup, escape
 from psycopg2.errors import UniqueViolation
 
-from odoo import _, api, Command, models
-from odoo.exceptions import ConcurrencyError, ValidationError
+from odoo import _, api, Command, fields, models
+from odoo.exceptions import ConcurrencyError, LockError, ValidationError
 from odoo.fields import Domain
 from odoo.tools import hash_sign, verify_hash_signed
 from odoo.addons.qing_api.api import ApiError
@@ -294,6 +299,68 @@ class OrderingCheckout(models.AbstractModel):
         if not order:
             raise ApiError("ORDER_NOT_FOUND", _("This order is unavailable."), 404)
         return order
+
+    @api.model
+    def _order_detail(self, order):
+        return {
+            **self._order_summary(order),
+            "lines": [self._line_values(line) for line in order.order_line if line.product_id],
+            "can_sign": bool(order._has_to_be_signed() and not order.locked and not order._b2b_is_storefront_cart()),
+            "can_cancel": bool(order.state in ("draft", "sent") and not order.locked and not order._b2b_is_storefront_cart()),
+        }
+
+    @api.model
+    def _lock_buyer_quotation(self, website, order_id):
+        order = self._own_order(website, order_id)
+        try:
+            self.env.user.sudo().lock_for_update(allow_referencing=True)
+            order.lock_for_update(allow_referencing=True)
+        except LockError as error:
+            raise ApiError("QUOTATION_BUSY", _("The quotation is being updated. Try again."), 409) from error
+        return order
+
+    @api.model
+    def _cancel_quotation(self, website, order_id):
+        order = self._lock_buyer_quotation(website, order_id)
+        if order.state == "cancel":
+            return self._order_detail(order)
+        if order.state not in ("draft", "sent") or order.locked or order._b2b_is_storefront_cart():
+            raise ApiError("QUOTATION_NOT_CANCELLABLE", _("This quotation can no longer be cancelled."), 409)
+        order.action_cancel()
+        order.message_post(
+            body=_("Quotation cancelled by the buyer."),
+            author_id=order.partner_id.id,
+            subtype_xmlid="mail.mt_note",
+        )
+        return self._order_detail(order)
+
+    @api.model
+    def _sign_quotation(self, website, order_id, data):
+        order = self._lock_buyer_quotation(website, order_id)
+        if not order._has_to_be_signed() or order.locked or order._b2b_is_storefront_cart():
+            raise ApiError("QUOTATION_NOT_SIGNABLE", _("This quotation can no longer be signed."), 409)
+        signature = data["signature"]
+        name = data["name"].strip()
+        try:
+            with Image.open(BytesIO(b64decode(signature, validate=True)), formats=["PNG"]) as image:
+                if not name or max(image.size) > 1024:
+                    raise ValueError()
+                image.verify()
+        except (Base64Error, OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+            raise ApiError("INVALID_SIGNATURE", _("Enter your name and draw a valid signature."), 422) from error
+        order.write({"signed_by": name, "signed_on": fields.Datetime.now(), "signature": signature})
+        if not order._has_to_be_paid():
+            order.with_context(sale_include_signature=True)._validate_order()
+        reports = order.env["ir.actions.report"].with_context(sale_include_signature=True)
+        pdf = reports._render_qweb_pdf("sale.action_report_saleorder", res_ids=order.ids)[0]
+        order.message_post(
+            attachments=[(order.name + ".pdf", pdf)],
+            author_id=order.partner_id.id,
+            body=_("Order signed by %s", name),
+            message_type="auto_comment",
+            subtype_xmlid="mail.mt_comment",
+        )
+        return self._order_detail(order)
 
     @api.model
     def _repeat(self, website, order_id):

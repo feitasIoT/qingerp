@@ -2,7 +2,7 @@
     'name': 'Qing Sales Tax Invoice Upload',
     'summary': 'Create or link customer invoices from reviewed issued tax invoices',
     'description': 'Upload and review issued tax invoices, then link recognized results to customer invoices.',
-    'version': '20.0.1.4',
+    'version': '20.0.1.6',
     'category': 'Sales/Sales',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',

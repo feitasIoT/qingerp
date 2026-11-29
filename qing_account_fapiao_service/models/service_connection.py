@@ -155,6 +155,10 @@ class FapiaoServiceConnection(models.Model):
             if not connection.seller_name.strip() or not connection.seller_tax_id.strip():
                 raise ValidationError(_('Set the seller name and exact seller tax ID before applying.'))
 
+    @api.constrains('company_id')
+    def _check_qing_fapiao_country(self):
+        self.company_id._qing_check_fapiao_country()
+
     @api.model_create_multi
     def create(self, vals_list):
         self.check_access('create')

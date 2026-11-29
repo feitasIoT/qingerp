@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_profit_closing_list" model="ir.ui.view">
+        <field name="name">qing.cn.profit.closing.list</field>
+        <field name="model">qing.cn.profit.closing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="closing_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="journal_id"/>
+                <field name="profit_account_id"/>
+                <field name="move_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_profit_closing_form" model="ir.ui.view">
+        <field name="name">qing.cn.profit.closing.form</field>
+        <field name="model">qing.cn.profit.closing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" string="Preview" type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_post_closing" string="Post Closing Entry" type="object"
+                            invisible="state != 'draft' or not preview"
+                            confirm="Post the closing entry on the reviewed month end?"/>
+                    <button name="action_reverse_closing" string="Reverse Closing Entry" type="object"
+                            invisible="state != 'posted'"
+                            confirm="Post a reversal on the original month end?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="closing_date" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id), ('type', '=', 'general')]"/>
+                            <field name="candidate_account_ids" invisible="1"/>
+                            <field name="profit_account_id" readonly="state != 'draft'"
+                                   domain="[('id', 'in', candidate_account_ids)]" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="scheme_id" invisible="not scheme_id"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="reversal_move_id" invisible="not reversal_move_id"/>
+                        </group>
+                    </group>
+                    <div invisible="preview">
+                        Review posted income and expenses from January 1 through the selected month end.
+                    </div>
+                    <field name="preview" nolabel="1" invisible="not preview"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_profit_closing" model="ir.actions.act_window">
+        <field name="name">Earnings Closing</field>
+        <field name="res_model">qing.cn.profit.closing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_profit_closing" name="Earnings Closing" parent="account.account_closing_menu"
+              action="action_profit_closing" sequence="30" groups="account.group_account_manager"/>
+</odoo>

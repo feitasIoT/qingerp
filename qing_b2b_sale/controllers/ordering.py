@@ -89,7 +89,7 @@ class B2BSalesController(http.Controller):
 
     @api_route(API_PATH + "/orders", methods=["GET"], operation_id="b2bListOrders",
                tags=TAGS, summary="List orders and quotations belonging to the buyer",
-               query_model=schemas.PageQuery, response_model=schemas.OrdersResponse, **B2B_AUTH)
+               query_model=schemas.B2BOrderPageQuery, response_model=schemas.OrdersResponse, **B2B_AUTH)
     def history(self, query):
         return request.env["qing.b2b.checkout"]._history(buyer_website(), query)
 
@@ -99,8 +99,20 @@ class B2BSalesController(http.Controller):
     def order(self, id):
         service = request.env["qing.b2b.checkout"]
         order = service._own_order(buyer_website(), id)
-        return {**service._order_summary(order),
-                "lines": [service._line_values(line) for line in order.order_line if line.product_id]}
+        return service._order_detail(order)
+
+    @api_route(API_PATH + "/orders/<int:id>/cancel", methods=["POST"], operation_id="b2bCancelQuotation",
+               tags=TAGS, summary="Cancel the buyer's unconfirmed quotation",
+               path_model=schemas.Identifier, response_model=schemas.OrderDetail, **B2B_AUTH)
+    def cancel(self, id):
+        return request.env["qing.b2b.checkout"]._cancel_quotation(buyer_website(), id)
+
+    @api_route(API_PATH + "/orders/<int:id>/sign", methods=["POST"], operation_id="b2bSignQuotation",
+               tags=TAGS, summary="Sign the buyer's sales-entered quotation",
+               path_model=schemas.Identifier, request_model=schemas.QuotationSignature,
+               response_model=schemas.OrderDetail, max_body_bytes=100000, **B2B_AUTH)
+    def sign(self, id, data):
+        return request.env["qing.b2b.checkout"]._sign_quotation(buyer_website(), id, data)
 
     @api_route(API_PATH + "/orders/<int:id>/repeat", methods=["GET"], operation_id="b2bRepeatOrder",
                tags=TAGS, summary="Build a current cart from the buyer's order",

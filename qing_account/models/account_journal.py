@@ -1,7 +1,7 @@
 from collections import defaultdict
 
-from odoo import api, models
-from odoo.exceptions import AccessError
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 
 ALIAS_JOURNAL_TYPES = frozenset({'sale', 'purchase', 'bank', 'credit', 'cash'})
@@ -10,40 +10,62 @@ ALIAS_JOURNAL_TYPES = frozenset({'sale', 'purchase', 'bank', 'credit', 'cash'})
 class AccountJournal(models.Model):
     _inherit = 'account.journal'
 
+    def _qing_bank_import_currency(self, bank_account=None):
+        self.ensure_one()
+        self.check_access('write')
+        if self.company_id != self.env.company or self.type != 'bank' or not self.active:
+            raise UserError(self.env._("Select an active bank journal in the current company."))
+        if not (self.bank_account_id and self.default_account_id and self.suspense_account_id):
+            raise UserError(self.env._("Set a bank account, bank ledger account, and suspense account on the journal."))
+        if bank_account is not None and bank_account.strip().replace(' ', '') != self.bank_account_id.account_number.replace(' ', ''):
+            raise UserError(self.env._("The confirmed account number does not match the journal."))
+        return self.currency_id or self.company_id.currency_id
+
+    def _qing_lock_bank_import(self):
+        self.ensure_one()
+        # A row write also makes concurrent repeatable-read transactions retry.
+        self.env.cr.execute("UPDATE account_journal SET write_date = write_date WHERE id = %s", [self.id])
+
     def _qing_clearing_issues(self, payment_type=None):
         """Read-only diagnosis for the dedicated bank clearing workflow."""
         self.ensure_one()
         self.check_access('read')
         issues = []
         if self.type != 'bank':
-            return ['请选择银行日记账。']
-        for account, label in [(self.default_account_id, '银行存款'), (self.suspense_account_id, '银行暂记')]:
+            return [self.env._('Select a bank journal.')]
+        for account, label in [(self.default_account_id, self.env._('Bank ledger')), (self.suspense_account_id, self.env._('Bank suspense'))]:
             if not account:
-                issues.append('%s科目未配置。' % label)
+                issues.append(self.env._('Configure the account for %s.', label))
             elif not account.active or self.company_id not in account.company_ids:
-                issues.append('%s科目已停用或不属于本公司。' % label)
+                issues.append(self.env._('The account for %s is inactive or belongs to another company.', label))
         if self.default_account_id and self.default_account_id == self.suspense_account_id:
-            issues.append('银行暂记科目不能与银行存款科目相同。')
-        for kind, methods, label in [('inbound', self.inbound_payment_method_line_ids, '收款'),
-                                     ('outbound', self.outbound_payment_method_line_ids, '付款')]:
+            issues.append(self.env._('The suspense and bank ledger accounts must be different.'))
+        for kind, methods, label in [('inbound', self.inbound_payment_method_line_ids, self.env._('Incoming')),
+                                     ('outbound', self.outbound_payment_method_line_ids, self.env._('Outgoing'))]:
             if payment_type and kind != payment_type:
                 continue
             if not methods:
-                issues.append('%s方式未配置。' % label)
+                issues.append(self.env._('Configure a %s payment method.', label))
             for method in methods:
                 account = method.payment_account_id
-                prefix = '%s方式「%s」' % (label, method.name)
+                prefix = self.env._('%s payment method "%s"', label, method.name)
                 if not account:
-                    issues.append('%s未显式设置待清算科目，社区版可能自动补用科目；请明确配置并核查已有付款的实际科目。' % prefix)
+                    issues.append(self.env._('Set a clearing account for %s and check the accounts used on existing payments.', prefix))
                 elif account in (self.default_account_id | self.suspense_account_id):
-                    issues.append('%s须使用独立待清算科目，不能使用银行存款或银行暂记科目。' % prefix)
+                    issues.append(self.env._('Use a dedicated clearing account for %s.', prefix))
                 elif (not account.active or self.company_id not in account.company_ids
                       or account.account_type not in ('asset_current', 'liability_current')
                       or not account.reconcile):
-                    issues.append('%s的待清算科目须为本公司启用、允许核销的流动资产或流动负债科目。' % prefix)
+                    issues.append(self.env._('Use an active, reconcilable current asset or liability account in this company for %s.', prefix))
                 elif account.currency_id and account.currency_id != (self.currency_id or self.company_id.currency_id):
-                    issues.append('%s的待清算科目固定币种与日记账不一致。' % prefix)
+                    issues.append(self.env._('The currency on the clearing account for %s must match the journal.', prefix))
         return issues
+
+    qing_auto_bank_rules = fields.Boolean(
+        string='Apply Automated Bank Rules',
+        groups='account.group_account_manager',
+        help='Automatically reconcile unambiguous transactions using the automated rules for this bank journal.',
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -80,8 +102,8 @@ class AccountJournal(models.Model):
     def action_qing_check_clearing(self):
         self.ensure_one()
         if not self.env.user.has_group('account.group_account_manager') or self.company_id != self.env.company:
-            raise AccessError('请由当前公司的财务管理员检查配置。')
+            raise AccessError(self.env._('Only accounting managers in the current company can check this configuration.'))
         issues = self._qing_clearing_issues()
-        message = '\n'.join(issues) if issues else '待收、待付及银行暂记配置检查通过。已有付款是否生成分录，仍须逐笔核实。'
-        return self._qing_notify(message, title='银行清算配置检查',
+        message = '\n'.join(issues) if issues else self.env._('The clearing and suspense configuration passed. Check the journal entries on existing payments individually.')
+        return self._qing_notify(message, title=self.env._('Bank Clearing Configuration Check'),
                                  notification_type='warning' if issues else 'success', sticky=True)

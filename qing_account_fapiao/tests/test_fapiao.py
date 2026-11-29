@@ -14,6 +14,9 @@ _logger = logging.getLogger(__name__)
 
 @tagged('post_install', '-at_install')
 class TestFapiao(AccountTestInvoicingCommon):
+    country_code = 'CN'
+    chart_template = 'cn'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -29,6 +32,47 @@ class TestFapiao(AccountTestInvoicingCommon):
             'amount_untaxed': 100, 'amount_tax': 13,
             'source_filename': 'synthetic.txt', 'source_file': BinaryBytes(b'Synthetic tax document. Not a real invoice.'),
             **values})
+
+    def test_tax_invoice_features_follow_fiscal_company(self):
+        china = self.env.company
+        uk_country = self.env['res.country'].search([('code', '=', 'GB')], limit=1)
+        uk = self.env['res.company'].create({
+            'name': 'Fapiao UK Test Company',
+            'country_id': uk_country.id,
+            'account_fiscal_country_id': uk_country.id,
+        })
+        self.manager.company_ids += uk
+        ticket = self._ticket()
+        models_uk = self.env(user=self.manager, context={'allowed_company_ids': uk.ids})
+        models_mixed = self.env(user=self.manager, context={'allowed_company_ids': [uk.id, china.id]})
+        chinese_menus = self.env['ir.ui.menu'].with_user(self.manager).with_context(allowed_company_ids=china.ids)
+        menu = self.env.ref('qing_account_fapiao.menu_fapiao_root')
+        ledger = self.env.ref('qing_account_fapiao.menu_fapiao')
+        self.assertIn(menu.id, chinese_menus.load_menus(False))
+        self.assertNotIn(menu.id, models_mixed['ir.ui.menu'].load_menus(False))
+        self.assertNotIn(ledger.id, models_mixed['ir.ui.menu'].load_menus(False))
+        self.assertIn(menu.id, chinese_menus.load_menus(False))
+        self.assertFalse(models_uk['qing.fapiao'].search([('id', '=', ticket.id)]))
+        self.assertTrue(models_mixed['qing.fapiao'].search([('id', '=', ticket.id)]))
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            self._ticket(company_id=uk.id, number='UKTEST0001')
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            ticket.with_env(models_mixed).write({'company_id': uk.id})
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            models_uk['qing.fapiao.review'].create({})
+
+        uk.account_fiscal_country_id = self.env.ref('base.cn')
+        older_ticket = models_uk['qing.fapiao'].create({
+            'number': 'UK-HISTORICAL', 'partner_id': self.partner_a.id,
+            'buyer_name': 'Historical buyer', 'seller_name': 'Historical seller',
+            'amount_untaxed': 100, 'amount_tax': 13,
+        })
+        self.assertIn(menu.id, models_uk['ir.ui.menu'].load_menus(False))
+        uk.account_fiscal_country_id = uk_country
+        self.assertNotIn(menu.id, models_uk['ir.ui.menu'].load_menus(False))
+        with self.assertRaises(AccessError):
+            older_ticket.read(['number'])
+        self.assertEqual(older_ticket.sudo().number, 'UK-HISTORICAL')
 
     def _bill(self, move_type='in_invoice', count=1):
         bill = self.env['account.move'].create({

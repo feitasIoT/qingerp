@@ -7,9 +7,18 @@
             <xpath expr="//notebook" position="inside">
                 <page string="B2B Ordering" name="b2b_ordering" groups="base.group_system">
                     <group>
-                        <field name="b2b_website_id" domain="[('b2b_enabled', '=', True)]"/>
+                        <field name="b2b_website_id" readonly="b2b_website_id" domain="[('b2b_enabled', '=', True)]"/>
                         <field name="b2b_company_id" invisible="not b2b_website_id"/>
                     </group>
+                    <div class="text-muted mb-2">
+                        Ordering accounts use the ordering site. Other portal users at this customer company keep their normal access to company orders and invoices.
+                    </div>
+                    <div class="mb-3" invisible="not b2b_website_id">
+                        <button name="action_b2b_disable_portal" type="object" string="Revoke Ordering and Disable Portal"
+                                class="btn-primary" confirm="All ordering devices will be signed out and this account will no longer be able to sign in."/>
+                        <button name="action_b2b_restore_portal" type="object" string="Revoke Ordering and Restore Portal"
+                                class="btn-secondary" confirm="All ordering devices will be signed out. This account will regain normal portal access to orders and invoices for its customer company."/>
+                    </div>
                     <field name="b2b_device_ids" readonly="1">
                         <list create="0" delete="0" edit="0">
                             <field name="name"/><field name="create_date"/><field name="expiration_date"/>

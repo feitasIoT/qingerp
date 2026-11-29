@@ -1,3 +1,4 @@
+import ast
 import csv
 import io
 
@@ -179,13 +180,33 @@ class TestTrialBalance(AccountTestInvoicingCommon):
         client_action = self.env.ref('qing_account_reports.action_trial_balance_workspace')
         self.assertEqual(menu.action, client_action)
         reporting_menu = self.env.ref('account.menu_finance_reports')
-        for menu_xmlid in (
-            'qing_account_reports.menu_trial_balance',
-            'qing_account_reports.menu_balance_sheet',
-            'qing_account_reports.menu_profit_statement',
-            'qing_account_reports.menu_cash_flow',
-        ):
-            self.assertEqual(self.env.ref(menu_xmlid).parent_id, reporting_menu)
+        ledger_menu = self.env.ref('qing_account_reports.menu_ledger_root')
+        statement_menu = self.env.ref('account.account_reports_legal_statements_menu')
+        self.assertEqual(ledger_menu.parent_id, reporting_menu)
+        self.assertEqual(statement_menu.parent_id, reporting_menu)
+        self.assertEqual(menu.parent_id, ledger_menu)
+        self.assertEqual(self.env.ref('qing_account_reports.menu_account_ledger').parent_id, ledger_menu)
+        self.assertFalse(self.env.ref('qing_account_reports.menu_qing_management_statement', raise_if_not_found=False))
+        placement = {
+            'balance': statement_menu, 'profit': statement_menu,
+            'general_ledger': ledger_menu, 'journal': ledger_menu,
+            'aged_receivable': self.env.ref('account.account_reports_partners_reports_menu'),
+            'aged_payable': self.env.ref('account.account_reports_partners_reports_menu'),
+            'tax_by_tax': self.env.ref('account.account_reports_taxes_and_fiscal_menu'),
+            'tax_by_tag': self.env.ref('account.account_reports_taxes_and_fiscal_menu'),
+        }
+        statement_types = set()
+        for key, parent in placement.items():
+            statement = self.env.ref(f'qing_account_reports.menu_qing_statement_{key}')
+            self.assertEqual(statement.parent_id, parent)
+            self.assertEqual(parent.parent_id, reporting_menu)
+            context = ast.literal_eval(statement.action.context)
+            self.assertTrue(context['qing_statement_locked'])
+            wizard = self.env['qing.management.statement'].with_context(**context).new({})
+            statement_types.add(wizard.statement_type)
+        self.assertEqual(statement_types, {
+            'balance', 'profit', 'ledger', 'journal', 'aged_receivable', 'aged_payable', 'tax_by_tax', 'tax_by_tag',
+        })
         self.assertEqual(client_action.type, 'ir.actions.client')
         self.assertEqual(client_action.tag, 'qing_account_reports.financial_report')
         self.assertEqual(client_action.params, {'report_type': 'trial_balance'})

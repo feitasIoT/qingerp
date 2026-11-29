@@ -1,0 +1,330 @@
+# Translation of Qing Fixed Assets and Deferrals.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_account_asset
+#: model:ir.model,name:qing_account_asset.model_qing_account_schedule
+msgid "Asset and Deferral Schedule"
+msgstr "固定资产与摊销计划"
+
+#. module: qing_account_asset
+#: model_terms:ir.ui.view,arch_db:qing_account_asset.view_qing_account_schedule_form
+msgid "Preview Schedule"
+msgstr "预览计划"
+
+#. module: qing_account_asset
+#: model_terms:ir.ui.view,arch_db:qing_account_asset.view_qing_account_schedule_form
+msgid "Generate Recognition Entries"
+msgstr "生成分期分录"
+
+#. module: qing_account_asset
+#: model_terms:ir.ui.view,arch_db:qing_account_asset.view_qing_account_schedule_form
+msgid "Cancel Schedule"
+msgstr "取消计划"
+
+#. module: qing_account_asset
+#: model_terms:ir.ui.view,arch_db:qing_account_asset.view_qing_account_schedule_form
+msgid "Remove the draft recognition entries and cancel this schedule?"
+msgstr "删除未过账的分期分录并取消此计划？"
+
+#. module: qing_account_asset
+#: model_terms:ir.ui.view,arch_db:qing_account_asset.view_qing_account_schedule_form
+msgid "Schedule name"
+msgstr "计划名称"
+
+#. module: qing_account_asset
+#: model:ir.actions.act_window,name:qing_account_asset.action_qing_fixed_assets
+#: model:ir.ui.menu,name:qing_account_asset.menu_qing_fixed_assets
+msgid "Fixed Assets"
+msgstr "固定资产"
+
+#. module: qing_account_asset
+#: model:ir.actions.act_window,name:qing_account_asset.action_qing_expense_deferrals
+#: model:ir.ui.menu,name:qing_account_asset.menu_qing_expense_deferrals
+msgid "Expense Deferrals"
+msgstr "费用摊销"
+
+#. module: qing_account_asset
+#: model:ir.actions.act_window,name:qing_account_asset.action_qing_revenue_deferrals
+#: model:ir.ui.menu,name:qing_account_asset.menu_qing_revenue_deferrals
+msgid "Revenue Deferrals"
+msgstr "收入摊销"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__cost
+msgid "Scheduled Cost"
+msgstr "计划成本"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__contra_account_id
+msgid "Accumulated Depreciation Account"
+msgstr "累计折旧科目"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__first_date
+msgid "First Recognition Date"
+msgstr "首次确认日期"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__kind
+msgid "Schedule Type"
+msgstr "计划类型"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__move_ids
+msgid "Recognition Entries"
+msgstr "分期分录"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__periods
+msgid "Monthly Periods"
+msgstr "月度期数"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__recognition_account_id
+msgid "Recognition Account"
+msgstr "损益确认科目"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__recognized_amount
+msgid "Recognized Amount"
+msgstr "已确认金额"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__remaining_amount
+msgid "Remaining Amount"
+msgstr "未确认余额"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__salvage_value
+msgid "Salvage Value"
+msgstr "预计净残值"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_qing_account_schedule__source_line_id
+msgid "Source Journal Item"
+msgstr "来源分录明细"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_account_move__qing_schedule_id
+msgid "Accounting Schedule"
+msgstr "会计计划"
+
+#. module: qing_account_asset
+#: model:ir.model.fields,field_description:qing_account_asset.field_account_move__qing_schedule_period
+msgid "Schedule Period"
+msgstr "计划期次"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__kind__asset
+msgid "Fixed Asset"
+msgstr "固定资产"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__kind__expense
+msgid "Expense Deferral"
+msgstr "费用摊销"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__kind__revenue
+msgid "Revenue Deferral"
+msgstr "收入摊销"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__state__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__state__scheduled
+msgid "Scheduled"
+msgstr "已排期"
+
+#. module: qing_account_asset
+#: model:ir.model.fields.selection,name:qing_account_asset.selection__qing_account_schedule__state__canceled
+msgid "Canceled"
+msgstr "已取消"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "An accounting manager in the current company must manage the schedule."
+msgstr "请由当前公司的会计主管管理此计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Select a posted source journal item with the appropriate account and balance."
+msgstr "请选择已过账、科目及余额方向符合计划类型的来源分录。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Select an active miscellaneous journal in the company currency."
+msgstr "请选择已启用、使用公司本位币的杂项日记账。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Select an appropriate expense or income recognition account."
+msgstr "请选择适用的费用或收入确认科目。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Select a separate accumulated depreciation account."
+msgstr "请选择独立的累计折旧科目。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Use active accounts to generate the schedule."
+msgstr "请选择已启用的科目来生成计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "A fixed account currency must match the currency recorded on the source journal item."
+msgstr "科目固定币种须与来源分录明细使用的币种相同。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Enter a positive cost and a salvage value smaller than the asset cost."
+msgstr "请输入大于零的成本及小于资产成本的净残值。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Enter at least one monthly period."
+msgstr "请至少填写一个月度期间。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "The schedule cannot start before the source journal item's date."
+msgstr "计划起始日期不得早于来源分录日期。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "The scheduled costs exceed the company-currency balance of the source journal item."
+msgstr "计划成本合计超过来源分录的本位币余额。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "The selected number of months exceeds the supported date range."
+msgstr "所选月数超出可用日期范围。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "The period date %s is locked in accounting."
+msgstr "%s 已锁账。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "%(schedule)s (%(period)s/%(total)s)"
+msgstr "%(schedule)s（%(period)s/%(total)s）"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Create a draft schedule in the current company."
+msgstr "请在当前公司创建计划草稿。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Only draft schedules can be edited."
+msgstr "仅可编辑草稿计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Only draft schedules can be deleted."
+msgstr "仅可删除草稿计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Only draft schedules can be previewed."
+msgstr "仅可预览草稿计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Accounting Date"
+msgstr "会计日期"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Recognition"
+msgstr "本期确认"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Remaining Balance"
+msgstr "剩余余额"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Preview a draft schedule before generating its entries."
+msgstr "请先预览计划，再生成分期分录。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "The schedule changed. Preview it again before generating entries."
+msgstr "计划已变更，请重新预览后生成分录。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "Select a scheduled asset or deferral."
+msgstr "请选择已排期的固定资产或摊销计划。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_schedule.py:0
+msgid "A schedule with posted entries cannot be canceled."
+msgstr "已包含过账分录的计划不能取消。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_move.py:0
+msgid "A recognition period may be generated only once for each schedule."
+msgstr "同一计划的同一期只能生成一次分录。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_move.py:0
+msgid "Generate schedule entries from the asset or deferral."
+msgstr "请通过固定资产或摊销计划生成分录。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_move.py:0
+msgid "The origin and period of a schedule entry are fixed."
+msgstr "计划分录的来源和期次不能修改。"
+
+#. module: qing_account_asset
+#. odoo-python
+#: code:addons/qing_account_asset/models/account_move.py:0
+msgid "Cancel the accounting schedule to remove its unposted entries."
+msgstr "请取消计划以删除尚未过账的分期分录。"
+
+#. module: qing_account_asset
+#: model:ir.ui.menu,name:qing_account_asset.menu_qing_asset_root
+msgid "Assets and Deferrals"
+msgstr "资产与摊销"

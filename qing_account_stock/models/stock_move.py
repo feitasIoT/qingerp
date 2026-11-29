@@ -102,7 +102,7 @@ class StockMove(models.Model):
         if any(float_compare(price, prices[0], precision_digits=6) for price in prices):
             return None
         return {'quantity': quantity, 'value': self.company_currency_id.round(quantity * prices[0]),
-            'description': self.env._('未到票退货后，剩余数量全部按同价到票。')}
+            'description': self.env._('After the unbilled return, the remaining quantity is billed in full at the same price.')}
 
     def _qing_historical_account_value(self, quantity, cutoff):
         """Apply Odoo 20 purchase valuation to documents available at cutoff."""

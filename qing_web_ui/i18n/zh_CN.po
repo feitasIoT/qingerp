@@ -641,3 +641,21 @@ msgstr "开发者模式"
 #: code:addons/qing_web_ui/static/src/js/qing_debug_shortcut.js:0
 msgid "Leave developer mode"
 msgstr "退出开发者模式"
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Select"
+msgstr "选择"
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Open"
+msgstr "打开"
+
+#. module: qing_web_ui
+#. odoo-javascript
+#: code:addons/qing_web_ui/static/src/xml/qing_command_palette.xml:0
+msgid "Close"
+msgstr "关闭"

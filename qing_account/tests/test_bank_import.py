@@ -42,7 +42,7 @@ class TestBankImport(AccountTestInvoicingCommon):
         self.assertTrue(line.line_ids.filtered(lambda l: l.account_id == wizard.journal_id.suspense_account_id))
         second = self._wizard()
         second.action_preview()
-        self.assertIn('跳过', second.preview)
+        self.assertIn('Already Imported (Skip)', second.preview)
         self.assertEqual(second.action_import()['domain'], [('id', 'in', [])])
 
     def test_conflicting_reference(self):
@@ -150,4 +150,17 @@ class TestBankImport(AccountTestInvoicingCommon):
     def test_duplicate_ids_in_file_rejected(self):
         wizard = self._wizard('2026-09-01,-300,USD,Payment,REF1,Vendor,123\n' * 2)
         with self.assertRaises(UserError):
+            wizard.action_preview()
+
+    def test_file_format_detection_and_profile_requirement(self):
+        wizard = self._wizard()
+        self.assertEqual(wizard.file_format, 'csv')
+        self.assertIn('CSV', wizard.supported_formats)
+        wizard.profile_id = False
+        with self.assertRaisesRegex(UserError, 'import profile'):
+            wizard.action_preview()
+        # Markup that no installed bank file format claims is refused, never parsed as CSV.
+        wizard.file = BinaryBytes(b'\xef\xbb\xbf <statement><entry>1</entry></statement>')
+        self.assertEqual(wizard.file_format, 'unknown')
+        with self.assertRaisesRegex(UserError, 'not supported'):
             wizard.action_preview()

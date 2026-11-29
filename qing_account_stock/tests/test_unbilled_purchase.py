@@ -44,7 +44,7 @@ class TestUnbilledPurchase(ReturnValuationCommon):
         row = wizard._rows()[0]
         self.assertEqual(row['gap'], -2)
         self.assertEqual(row['reference'], 0)
-        self.assertIn('待贷项', row['status'])
+        self.assertIn('Pending Credits', row['status'])
         self._credit()
         self.assertFalse(wizard._rows())
         wizard.include_balanced = True

@@ -65,3 +65,18 @@ msgstr "凭证打印样式"
 #: model:ir.model.fields,field_description:qing_account_cn.field_res_config_settings__qing_cn_chart_template
 msgid "Current Chart Template"
 msgstr "当前科目模板"
+
+#. module: qing_account_cn
+#: code:addons/qing_account_cn/models/ir_actions_report.py:0
+msgid "Select only entries from companies using Chinese accounting for this voucher."
+msgstr "此凭证仅支持采用中国核算方案的公司分录。"
+
+#. module: qing_account_cn
+#: code:addons/qing_account_cn/models/res_company.py:0
+msgid "Chinese accounting settings require a company with China as its fiscal country."
+msgstr "请切换到税务所属国家为中国的公司后维护核算设置。"
+
+#. module: qing_account_cn
+#: code:addons/qing_account_cn/models/account_move.py:0
+msgid "Chinese opening balance checks require a Chinese accounting company."
+msgstr "请切换到启用中国核算的公司后检查期初分录。"

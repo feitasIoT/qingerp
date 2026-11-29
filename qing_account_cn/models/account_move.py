@@ -31,6 +31,8 @@ class AccountMove(models.Model):
         companies = self.company_id
         if len(companies) != 1 or companies != self.env.company:
             raise UserError(self.env._('请切换到目标公司，并且只选择该公司的期初分录。'))
+        if not self.env.company._qing_cn_applies():
+            raise UserError(self.env._('Chinese opening balance checks require a Chinese accounting company.'))
         lines = self.line_ids
         lines.check_access('read')
         currency = companies.currency_id

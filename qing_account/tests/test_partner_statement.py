@@ -96,7 +96,7 @@ class TestPartnerStatement(AccountTestInvoicingCommon):
         self.assertEqual(len(data['details']), 2)
         self.assertIn(False, [group['partner'].id for group in data['groups']])
         wizard.action_generate()
-        self.assertIn('未填写往来单位', wizard.result)
+        self.assertIn('No Counterparty Set', wizard.result)
 
     def test_permissions_company_and_date(self):
         self._line(100)
@@ -189,7 +189,7 @@ class TestPartnerStatement(AccountTestInvoicingCommon):
         first = self.env[action['res_model']].with_user(self.manager).browse(action['res_id'])
         original = first.read(['result', 'result_file', 'partner_scope', 'captured_by_name'])[0]
         self.assertEqual(first.captured_by, self.manager)
-        self.assertIn('固定快照', first.result)
+        self.assertIn('This snapshot reflects', first.result)
         self.assertTrue(first.result_file)
         (invoice | payment).reconcile()
         self.partner_a.name = 'Renamed after snapshot'

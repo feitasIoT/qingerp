@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_qing_bank_allocation_form" model="ir.ui.view">
+        <field name="name">qing.bank.allocation.form</field>
+        <field name="model">qing.bank.allocation</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="company_id" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="payment_type" invisible="1"/>
+                <field name="preview_token" invisible="1"/>
+                <field name="transaction_currency_id" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="line_id" options="{'no_open': True}"/>
+                        <field name="unallocated_amount"/>
+                        <field name="reconcile_model_id" invisible="not reconcile_model_id"/>
+                    </group>
+                    <group>
+                        <field name="fee_amount" readonly="reconcile_model_id"/>
+                        <field name="fee_account_id" readonly="reconcile_model_id" required="fee_amount &gt; 0" invisible="not fee_amount"
+                               domain="[('account_type', 'in', ['expense', 'expense_depreciation', 'expense_direct_cost']), ('active', '=', True), ('reconcile', '=', False)]"
+                               options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="allocation_ids" readonly="reconcile_model_id" nolabel="1" context="{'qing_bank_statement_id': line_id}">
+                    <list editable="bottom">
+                        <field name="payment_id" options="{'no_create': True}"
+                               domain="[('company_id', '=', parent.company_id), ('journal_id', '=', parent.journal_id),
+                                        ('payment_type', '=', parent.payment_type), ('move_id.state', '=', 'posted'),
+                                        ('is_matched', '=', False), ('outstanding_account_id', '!=', False)]"/>
+                        <field name="payment_currency_id" column_invisible="1"/>
+                        <field name="transaction_currency_id" column_invisible="1"/>
+                        <field name="open_payment_amount"/>
+                        <field name="payment_amount"/>
+                        <field name="bank_amount"/>
+                    </list>
+                </field>
+                <group invisible="not preview_token">
+                    <field name="preview_fee"/>
+                    <field name="preview_remaining"/>
+                    <field name="preview_text" invisible="not preview_text"/>
+                </group>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-secondary"/>
+                    <button name="action_allocate" type="object" string="Confirm Allocation" class="btn-primary"
+                            invisible="not preview_token"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

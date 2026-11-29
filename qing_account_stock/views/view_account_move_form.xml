@@ -7,7 +7,7 @@
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-info" role="status"
                      invisible="not qing_accrual_batch_id and not qing_accrual_reversal_batch_id">
-                    暂估凭证由批次管理，不能直接编辑或删除。过账和冲回请进入关联批次操作。
+                    Accrual entries are managed from their batch. Open the linked batch to post or reverse the entry.
                     <field name="qing_accrual_batch_id" readonly="1"/><field name="qing_accrual_reversal_batch_id" readonly="1"/>
                 </div>
             </xpath>

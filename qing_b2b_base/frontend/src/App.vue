@@ -3,6 +3,7 @@ import { computed, h, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch
 import { Button as VanButton, PullRefresh as VanPullRefresh } from "vant";
 import { absolute, embeddedSettings, nativeDevice, request, sameOrigin } from "./api.js";
 import { languages, messages } from "./messages.js";
+import OrderDetail from "./OrderDetail.vue";
 import { version } from "../package.json";
 
 const originKey = "qing-b2b:" + absolute("/");
@@ -92,6 +93,13 @@ const deviceUntil = computed(() => {
 });
 let ordersTimer;
 const activeOrder = ref(null);
+const pageParams = new URLSearchParams(location.search);
+const requestedOrder = ref(/^[1-9][0-9]{0,9}$/.test(pageParams.get("order") || "") ? pageParams.get("order") : null);
+const nativeDestination = () => {
+  const query = new URLSearchParams({ native: "1" });
+  if (requestedOrder.value) query.set("order", requestedOrder.value);
+  return absolute("/web/login?" + new URLSearchParams({ redirect: "/b2b?" + query }));
+};
 const addresses = ref([]);
 const address = ref(null);
 const note = ref("");
@@ -205,6 +213,7 @@ function forget() {
   orders.value = [];
   products.value = [];
   profile.value = null;
+  activeOrder.value = null;
   discardImages();
 }
 async function api(path, options = {}) {
@@ -229,6 +238,7 @@ async function enter(payload, account, remember) {
   const restoredPending = read(localStorage, cartKey.value + ":submission", null);
   cart.value = read(localStorage, cartKey.value, []);
   pending.value = restoredPending;
+  if (requestedOrder.value) { await loadLinkedOrder(); return; }
   if (pending.value) { page.value = "cart"; return; }
   await openPage("catalog");
 }
@@ -305,6 +315,24 @@ function pickCategory(id) {
   category.value = id;
   return action(loadCatalog);
 }
+async function loadLinkedOrder() {
+  page.value = "quote";
+  activeOrder.value = null;
+  try {
+    activeOrder.value = await api("orders/" + requestedOrder.value);
+  } catch (error) {
+    if (error.status === 404) return;
+    throw error;
+  }
+}
+async function updateQuotation(order, operation, data) {
+  await action(async () => {
+    const detail = await api("orders/" + order.id + "/" + operation, { method: "POST", data });
+    if (activeOrder.value?.id === detail.id) activeOrder.value = detail;
+    orders.value = orders.value.map((row) => row.id === detail.id ? detail : row);
+    status.value = text(operation === "sign" ? "quoteSigned" : "quoteCancelled");
+  });
+}
 async function viewOrder(order) {
   if (activeOrder.value?.id === order.id) { activeOrder.value = null; return; }
   await action(async () => {
@@ -368,10 +396,18 @@ async function loadAddresses() {
 }
 async function openPage(next) {
   clearStatus();
+  const previousPage = page.value;
   page.value = next;
   currentProduct.value = null;
   quick.value = null;
-  if (next !== "history") activeOrder.value = null;
+  if (next !== "history" || previousPage === "quote") activeOrder.value = null;
+  if (requestedOrder.value) {
+    requestedOrder.value = null;
+    const url = new URL(location.href);
+    url.searchParams.delete("order");
+    url.searchParams.delete("native");
+    history.replaceState(null, "", url);
+  }
   if (next === "catalog") {
     await Promise.all([loadCatalog(), api("categories").then((data) => { categories.value = data.items; })]);
   } else if (next === "history") {
@@ -475,8 +511,9 @@ onMounted(async () => {
       const restoredPending = read(localStorage, cartKey.value + ":submission", null);
       cart.value = restoredCart;
       pending.value = restoredPending;
-      await openPage(restoredPending ? "cart" : "catalog");
-    } else if (sameOrigin && new URLSearchParams(location.search).has("native")) {
+      if (requestedOrder.value) await loadLinkedOrder();
+      else await openPage(restoredPending ? "cart" : "catalog");
+    } else if (sameOrigin && pageParams.has("native")) {
       const result = await nativeDevice(false);
       if (result) await enter(result, "native", false);
     }
@@ -522,7 +559,7 @@ onMounted(async () => {
           <label v-if="askCode">{{ text("code") }}<input v-model="login.totp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
           <label class="check"><input v-model="login.remember" type="checkbox">{{ text("remember") }}</label>
           <van-button native-type="submit" block type="primary" :loading="busy" :disabled="!settings">{{ text("login") }}</van-button>
-          <a v-if="nativeLogin" :href="absolute('/web/login?redirect=/b2b?native=1')">{{ text("native") }}</a>
+          <a v-if="nativeLogin" :href="nativeDestination()">{{ text("native") }}</a>
           <p class="muted">{{ text("loginHelp") }}</p>
         </form>
       </section>
@@ -662,6 +699,23 @@ onMounted(async () => {
             <van-button size="small" @click="action(() => openPage('catalog'))">{{ text("back") }}</van-button>
           </div>
         </section>
+        <section v-else-if="page === 'quote'">
+          <template v-if="activeOrder">
+            <h1>{{ activeOrder.name }}</h1>
+            <div class="sheet">
+              <div class="order-row">
+                <span class="state" :data-state="activeOrder.state">{{ stateName(activeOrder.state) }}</span>
+                <span v-if="activeOrder.delivery" class="state" :data-delivery="activeOrder.delivery">{{ deliveryName(activeOrder.delivery) }}</span>
+                <strong class="num">{{ money(activeOrder.total, activeOrder.currency) }}</strong>
+              </div>
+              <order-detail :key="activeOrder.id" :order="activeOrder" :text="text" :money="money" :busy="busy"
+                @repeat="repeat(activeOrder)" @download="download(activeOrder)"
+                @cancel="updateQuotation(activeOrder, 'cancel')" @sign="updateQuotation(activeOrder, 'sign', $event)" />
+            </div>
+          </template>
+          <p v-else-if="!busy" class="notice caution" role="status">{{ text("quoteUnavailable") }}</p>
+          <van-button class="more" block @click="action(() => openPage('history'))">{{ text("history") }}</van-button>
+        </section>
         <section v-else-if="page === 'history'">
           <h1>{{ text("history") }}</h1>
           <form class="searchbar" role="search" @submit.prevent="action(loadOrders)">
@@ -685,16 +739,9 @@ onMounted(async () => {
                 <strong class="num">{{ money(order.total, order.currency) }}</strong>
                 <button class="plain" type="button" :aria-expanded="activeOrder?.id === order.id" @click="viewOrder(order)">{{ text("view") }}</button>
               </div>
-              <div v-if="activeOrder?.id === order.id" class="order-detail">
-                <ul class="slip-lines"><li v-for="line in activeOrder.lines" :key="line.product + ':' + line.unit">
-                  <div>{{ line.name }}<small>{{ line.quantity }} × {{ line.unit_name }}<span v-if="line.delivered !== undefined" class="shipped">{{ text("shippedQty") }} {{ line.delivered }}</span></small></div>
-                  <strong class="num">{{ money(line.total, activeOrder.currency) }}</strong>
-                </li></ul>
-                <div class="inline">
-                  <van-button type="primary" size="small" @click="repeat(activeOrder)">{{ text("refill") }}</van-button>
-                  <van-button size="small" @click="download(activeOrder)">{{ text("pdf") }}</van-button>
-                </div>
-              </div>
+              <order-detail v-if="activeOrder?.id === order.id" :order="activeOrder" :text="text" :money="money" :busy="busy"
+                @repeat="repeat(activeOrder)" @download="download(activeOrder)"
+                @cancel="updateQuotation(activeOrder, 'cancel')" @sign="updateQuotation(activeOrder, 'sign', $event)" />
             </li>
           </ul>
           <p v-else-if="!busy" class="empty">{{ text("noOrders") }}</p>

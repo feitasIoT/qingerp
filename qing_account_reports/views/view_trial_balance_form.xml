@@ -37,6 +37,6 @@
         <field name="params" eval="{'report_type': 'trial_balance'}"/>
     </record>
     <menuitem id="menu_trial_balance" name="Account Balances and Trial Balance"
-              parent="account.menu_finance_reports" action="action_trial_balance_workspace"
+              parent="menu_ledger_root" action="action_trial_balance_workspace"
               groups="account.group_account_manager" sequence="10"/>
 </odoo>

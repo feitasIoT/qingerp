@@ -1,13 +1,13 @@
 from odoo.addons.qing_api.api import ApiSchema, Boolean, Integer, List, Number, Object, String, UUID
 
 
-class PageQuery(ApiSchema):
+class B2BOrderPageQuery(ApiSchema):
     search = String(max_length=100)
     offset = Integer(default=0, minimum=0, maximum=100000)
     limit = Integer(default=20, minimum=1, maximum=40)
 
 
-class CatalogQuery(PageQuery):
+class CatalogQuery(B2BOrderPageQuery):
     category = Integer(minimum=1)
 
 
@@ -107,7 +107,14 @@ class OrderSummary(ItemName):
     currency = String(required=True)
 
 
+class QuotationSignature(ApiSchema):
+    name = String(required=True, min_length=1, max_length=180)
+    signature = String(required=True, min_length=1, max_length=96000, write_only=True)
+
+
 class OrderDetail(OrderSummary):
+    can_sign = Boolean()
+    can_cancel = Boolean()
     lines = List(Object(MoneyLine), required=True)
 
 

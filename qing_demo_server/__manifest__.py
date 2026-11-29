@@ -9,7 +9,7 @@
  'name': 'Qing 演示环境选择',
  'summary': '可选择的中文及人民币演示数据',
  'support': 'kevin@odoomommy.com',
- 'version': '20.0.1.5',
+ 'version': '20.0.1.6',
  'website': 'https://www.qingsolution.com/',
-    'description': 'Select a trusted demonstration profile when creating a new database.',
+    'description': 'Select a formal or demonstration profile when creating a new database.',
 }

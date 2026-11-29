@@ -103,14 +103,14 @@ class AccountMove(models.Model):
             move.qing_fapiao_request_remaining_untaxed = move.qing_fapiao_remaining_untaxed - move.qing_fapiao_reserved_untaxed
             move.qing_fapiao_request_remaining_tax = move.qing_fapiao_remaining_tax - move.qing_fapiao_reserved_tax
 
-    @api.depends('amount_untaxed', 'amount_tax', 'qing_fapiao_revision',
+    @api.depends('amount_untaxed', 'amount_tax', 'qing_fapiao_revision', 'qing_fapiao_eligible',
                  'qing_fapiao_source_ids', 'qing_fapiao_source_ids.state',
                  'qing_fapiao_allocation_ids.fapiao_id', 'qing_fapiao_allocation_ids.fapiao_id.state',
                  'qing_fapiao_allocation_ids.state', 'qing_fapiao_allocation_ids.amount_untaxed',
                  'qing_fapiao_allocation_ids.amount_tax',
                  'qing_fapiao_request_line_ids.request_id', 'qing_fapiao_request_line_ids.request_id.state')
     def _compute_qing_fapiao_indicators(self):
-        move_ids = set(self.ids)
+        move_ids = set(self.filtered('qing_fapiao_eligible').ids)
         request_counts = {}
         draft_requests = set()
         active_requests = set()
@@ -120,24 +120,24 @@ class AccountMove(models.Model):
         draft_tickets = set()
         if move_ids:
             RequestLine = self.env['qing.fapiao.request.line']
-            domain = [('move_id', 'in', self.ids)]
+            domain = [('move_id', 'in', list(move_ids))]
             request_counts = {move.id: count for move, count in RequestLine._read_group(
                 domain, ['move_id'], ['request_id:count_distinct'])}
-            domain = [('move_id', 'in', self.ids), ('request_id.state', '=', 'draft')]
+            domain = [('move_id', 'in', list(move_ids)), ('request_id.state', '=', 'draft')]
             draft_requests = {move.id for move, _count in RequestLine._read_group(
                 domain, ['move_id'], ['__count'])}
-            domain = [('move_id', 'in', self.ids), ('request_id.state', 'in', ('submitted', 'approved'))]
+            domain = [('move_id', 'in', list(move_ids)), ('request_id.state', 'in', ('submitted', 'approved'))]
             active_requests = {move.id for move, _count in RequestLine._read_group(
                 domain, ['move_id'], ['__count'])}
 
             Allocation = self.env['qing.fapiao.allocation']
-            domain = [('move_id', 'in', self.ids), ('state', '=', 'confirmed'),
+            domain = [('move_id', 'in', list(move_ids)), ('state', '=', 'confirmed'),
                       ('fapiao_id.state', '=', 'registered')]
             allocation_totals = {move.id: (untaxed, tax) for move, untaxed, tax in Allocation._read_group(
                 domain, ['move_id'], ['amount_untaxed:sum', 'amount_tax:sum'])}
 
             Fapiao = self.env['qing.fapiao']
-            domain = ['|', ('move_ids', 'in', self.ids), ('allocation_ids.move_id', 'in', self.ids)]
+            domain = ['|', ('move_ids', 'in', list(move_ids)), ('allocation_ids.move_id', 'in', list(move_ids))]
             for ticket in Fapiao.search(domain):
                 for move_id in set((ticket.move_ids | ticket.allocation_ids.move_id).ids) & move_ids:
                     ticket_ids[move_id].add(ticket.id)
@@ -149,7 +149,7 @@ class AccountMove(models.Model):
         for move in self:
             move.qing_fapiao_request_count = request_counts.get(move.id, 0)
             move.qing_fapiao_count = len(ticket_ids[move.id])
-            if move.move_type != 'out_invoice':
+            if not move.qing_fapiao_eligible or move.move_type != 'out_invoice':
                 move.qing_fapiao_status = False
                 continue
             untaxed, tax = allocation_totals.get(move.id, (0, 0))
@@ -171,6 +171,7 @@ class AccountMove(models.Model):
             else:
                 move.qing_fapiao_status = 'not_invoiced'
 
+    qing_fapiao_eligible = fields.Boolean(related='company_id.qing_cn_fiscal_company')
     qing_fapiao_allocation_ids = fields.One2many('qing.fapiao.allocation', 'move_id', groups='account.group_account_manager')
     qing_fapiao_count = fields.Integer(string='Tax Invoice Registrations', compute='_compute_qing_fapiao_indicators',
                                       groups='account.group_account_manager')
@@ -189,10 +190,14 @@ class AccountMove(models.Model):
     qing_fapiao_status = fields.Selection(FAPIAO_STATUSES, string='Tax Invoice Status',
                                          compute='_compute_qing_fapiao_indicators', groups='account.group_account_manager')
 
-    def action_create_fapiao_request(self):
+    def _qing_check_fapiao_access(self):
         self.check_access('read')
         if not self.env.user.has_group('account.group_account_manager'):
-            raise AccessError(self.env._('Only accounting administrators can process invoice requests.'))
+            raise AccessError(self.env._('Only accounting administrators can process tax invoices.'))
+        self.company_id._qing_check_fapiao_country()
+
+    def action_create_fapiao_request(self):
+        self._qing_check_fapiao_access()
         if (not self or any(m.state != 'posted' or m.move_type != 'out_invoice' for m in self)
                 or self.company_id != self.env.company or len(self.currency_id) != 1
                 or len(self.commercial_partner_id) != 1):
@@ -215,16 +220,14 @@ class AccountMove(models.Model):
 
     def action_open_fapiao_requests(self):
         self.ensure_one()
-        self.check_access('read')
+        self._qing_check_fapiao_access()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Tax Invoice Requests'),
                 'res_model': 'qing.fapiao.request', 'view_mode': 'list,form',
                 'domain': [('line_ids.move_id', '=', self.id)]}
 
     def action_open_fapiao(self):
         self.ensure_one()
-        self.check_access('read')
-        if not self.env.user.has_group('account.group_account_manager'):
-            raise AccessError(self.env._('仅财务管理员可查看税票登记。'))
+        self._qing_check_fapiao_access()
         return {'type': 'ir.actions.act_window', 'name': self.env._('关联税票登记'),
                 'res_model': 'qing.fapiao', 'view_mode': 'list,form',
                 'domain': ['|', ('move_ids', 'in', self.ids), ('allocation_ids.move_id', 'in', self.ids)]}

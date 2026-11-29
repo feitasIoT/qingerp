@@ -1,7 +1,7 @@
 {
     'name': 'Qing 税票本地识别',
     'summary': '服务器本地识别税票并经人工核对生成草稿',
-    'version': '20.0.1.9',
+    'version': '20.0.1.10',
     'category': 'Accounting/Accounting',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',

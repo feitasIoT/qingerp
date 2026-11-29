@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Hotkeys as compact key caps: ⌘ ⌃ ⌥ ⇧ on macOS, Ctrl Alt Shift
+         elsewhere, instead of upper-cased words joined by "+". -->
+    <t t-name="qing_web_ui.HotkeyCommandItem" t-inherit="web.HotkeyCommandItem" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_command_hotkey')]/span" position="replace">
+            <span class="o_qing_cmd_keys">
+                <kbd t-foreach="this.qingKeys(this.props)" t-as="key" t-key="key_index" t-att-title="key.title" t-out="key.label"/>
+            </span>
+        </xpath>
+    </t>
+    <t t-name="qing_web_ui.CommandPalette" t-inherit="web.CommandPalette" t-inherit-mode="extension">
+        <xpath expr="//small[hasclass('o_command_focus')]" position="replace">
+            <small t-if="!this.hasTouch and command.href and this.state.selectedCommand === command" class="o_command_focus">
+                <span class="o_qing_cmd_keys"><kbd t-out="this.isMacOS ? '⌘' : 'Ctrl'"/><kbd>⏎</kbd></span>
+                <span>new tab</span>
+            </small>
+        </xpath>
+    </t>
+    <!-- Footer: the search prefixes as key caps, plus the keys to move,
+         open and close. Prefixes stay non-focusable, like Odoo's, so the
+         search field keeps the focus. -->
+    <t t-name="qing_web_ui.CommandPaletteFooter" t-inherit="web.DefaultFooter" t-inherit-mode="extension">
+        <xpath expr="./span" position="replace">
+            <div class="o_qing_cmd_footer">
+                <span class="o_qing_cmd_footer__prefixes">
+                    <span t-foreach="this.elements" t-as="element" t-key="element.namespace" class="o_qing_cmd_prefix" role="button"
+                          t-on-click="() => this.onClick(element.namespace)">
+                        <kbd t-out="element.namespace"/>
+                        <span t-out="element.name"/>
+                    </span>
+                </span>
+                <span class="o_qing_cmd_footer__hints" aria-hidden="true">
+                    <span><span class="o_qing_cmd_keys"><kbd>↑</kbd><kbd>↓</kbd></span>Select</span>
+                    <span><span class="o_qing_cmd_keys"><kbd>⏎</kbd></span>Open</span>
+                    <span><span class="o_qing_cmd_keys"><kbd>Esc</kbd></span>Close</span>
+                </span>
+            </div>
+        </xpath>
+    </t>
+</templates>

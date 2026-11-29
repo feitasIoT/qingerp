@@ -1,5 +1,6 @@
 /** @odoo-module **/
 import { Component, onWillStart, onWillDestroy, proxy, useProps } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -15,10 +16,14 @@ export class BankWorkbench extends Component {
         this.notification = useService("notification");
         this.state = proxy({ lines: [], journals: [], company: "", journal: "", from: "", to: "",
             offset: 0, more: false, line: null, candidates: [], selected: null, query: "",
-            notice: "", busy: false, loading: false, lastMatched: null, skipped: [] });
+            notice: "", suggestion: null, busy: false, loading: false, lastMatched: null, skipped: [] });
         this.generation = 0;
         onWillDestroy(() => { this.generation++; });
         onWillStart(() => this.reload());
+    }
+    get labels() {
+        return { unknownPartner: _t("Unknown Partner"), unknown: _t("Unknown"),
+            unavailable: _t("Unavailable"), pageCount: _t("%s on this page", this.state.lines.length) };
     }
     async reload(reset = false) {
         if (this.state.busy) return;
@@ -33,7 +38,7 @@ export class BankWorkbench extends Component {
             });
             if (generation !== this.generation) return;
             Object.assign(this.state, { lines: data.lines, journals: data.journals, company: data.company, more: data.more,
-                line: null, candidates: [], notice: "" });
+                line: null, candidates: [], notice: "", suggestion: null });
             const next = data.lines.find(line => !this.state.skipped.includes(line.id));
             if (next) await this.selectLine(next);
         } finally { if (generation === this.generation) this.state.loading = false; }
@@ -51,11 +56,27 @@ export class BankWorkbench extends Component {
         this.state.loading = true;
         this.state.selected = null;
         this.state.candidates = [];
+        this.state.suggestion = null;
         try {
-            const data = await this.orm.call("account.bank.statement.line", "qing_workbench_candidates", [[id]], { query: this.state.query });
+            const [data, suggestion] = await Promise.all([
+                this.orm.call("account.bank.statement.line", "qing_workbench_candidates", [[id]], { query: this.state.query }),
+                this.orm.call("account.bank.statement.line", "qing_workbench_rule_suggestion", [[id]]),
+            ]);
             if (generation !== this.generation) return;
-            Object.assign(this.state, { line: data.line, candidates: data.candidates, notice: data.notice });
+            Object.assign(this.state, { line: data.line, candidates: data.candidates, notice: data.notice, suggestion });
         } finally { if (generation === this.generation) this.state.loading = false; }
+    }
+    async allocate(useRule = false) {
+        if (!this.state.line || this.state.busy || this.state.loading) return;
+        const id = this.state.line.id;
+        const method = useRule ? "action_qing_review_bank_rule" : "action_qing_allocate_payments";
+        const action = await this.orm.call("account.bank.statement.line", method, [[id]]);
+        await this.action.doAction(action, {
+            onClose: (info) => {
+                if (info?.bank_allocation_done) this.state.lastMatched = id;
+                return this.reload();
+            },
+        });
     }
     async confirm() {
         if (!this.state.selected || this.state.busy || this.state.loading) return;
@@ -66,7 +87,7 @@ export class BankWorkbench extends Component {
             await this.orm.call("account.bank.statement.line", "qing_workbench_match", [[id], selected.id, selected.token]);
             this.state.lastMatched = id;
             this.state.selected = null;
-            this.notification.add("已完成银行匹配", { type: "success" });
+            this.notification.add(_t("Bank match completed"), { type: "success" });
         } finally { this.state.busy = false; }
         await this.reload();
     }
@@ -77,6 +98,7 @@ export class BankWorkbench extends Component {
         if (next) { await this.selectLine(next); return; }
         this.state.line = null;
         this.state.selected = null;
+        this.state.suggestion = null;
         this.state.candidates = [];
     }
     async page(delta) {
@@ -89,7 +111,7 @@ export class BankWorkbench extends Component {
         if (!this.state.lastMatched || this.state.busy || this.state.loading) return;
         const id = this.state.lastMatched;
         this.dialog.add(ConfirmationDialog, {
-            body: "撤销上次银行匹配？已登记收付款及其发票核销会保留。",
+            body: _t("Undo the last bank match and keep the recorded payment and invoice reconciliation?"),
             confirm: async () => {
                 this.state.busy = true;
                 try {

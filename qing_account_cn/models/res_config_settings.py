@@ -1,9 +1,15 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
+    @api.depends('company_id.country_id', 'company_id.account_fiscal_country_id')
+    def _compute_qing_cn_applies(self):
+        for wizard in self:
+            wizard.qing_cn_applies = bool(wizard.company_id and wizard.company_id._qing_cn_applies())
+
+    qing_cn_applies = fields.Boolean(compute='_compute_qing_cn_applies')
     qing_cn_chart_template = fields.Selection(
         related='company_id.chart_template', string='Current Chart Template', readonly=True,
         groups='account.group_account_manager',

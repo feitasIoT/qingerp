@@ -16,7 +16,7 @@ MAX_STATEMENT_LINES = 10000
 
 class PartnerStatement(models.TransientModel):
     _name = 'qing.partner.statement'
-    _description = '客商对账与账龄'
+    _description = 'Partner Statements and Aging'
 
     def _age_labels(self):
         return [
@@ -32,15 +32,15 @@ class PartnerStatement(models.TransientModel):
     def _statement_domain(self):
         self.ensure_one()
         if not self.env.user.has_group('account.group_account_manager'):
-            raise AccessError(self.env._('仅财务管理员可以生成客商对账。'))
+            raise AccessError(self.env._('Only accounting managers can generate partner statements.'))
         self.check_access('write')
         if self.company_id != self.env.company:
-            raise UserError(self.env._('请切换回创建对账向导时的公司。'))
+            raise UserError(self.env._('Switch back to the company that created this statement wizard.'))
         if not self.date_from or not self.date_to or self.date_from > self.date_to:
-            raise UserError(self.env._('请填写有效的起止日期，开始日期不能晚于截止日期。'))
+            raise UserError(self.env._('Enter a valid date range with a start date on or before the cutoff date.'))
         self.partner_ids.check_access('read')
         if any(partner.company_id and partner.company_id != self.company_id for partner in self.partner_ids):
-            raise UserError(self.env._('选择的往来单位不能属于其他公司。'))
+            raise UserError(self.env._('Selected counterparties cannot belong to another company.'))
         types = ['asset_receivable', 'liability_payable'] if self.account_type == 'both' else [self.account_type]
         domain = [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'),
                   ('account_id.account_type', 'in', types), ('date', '<=', self.date_to)]
@@ -53,7 +53,7 @@ class PartnerStatement(models.TransientModel):
         domain = self._statement_domain()
         lines = self.env['account.move.line'].search(domain, order='date, move_id, id', limit=MAX_STATEMENT_LINES + 1)
         if len(lines) > MAX_STATEMENT_LINES:
-            raise UserError(self.env._('所选范围含超过10000条历史往来分录，请按往来单位拆分核对。'))
+            raise UserError(self.env._('More than 10,000 historical journal items match. Run separate statements by counterparty.'))
         partials = lines.matched_debit_ids | lines.matched_credit_ids
         partials.check_access('read')
         adjustments = defaultdict(lambda: [0.0, 0.0])
@@ -111,35 +111,45 @@ class PartnerStatement(models.TransientModel):
         amount = lambda value: f'{value:.{currency.decimal_places}f}'
         rows, ages = [], []
         for group in data['groups']:
-            name = group['partner'].display_name or '未填写往来单位'
-            kind = '应收' if group['type'] == 'asset_receivable' else '应付'
+            name = group['partner'].display_name or self.env._('No Counterparty Set')
+            kind = self.env._('Receivable') if group['type'] == 'asset_receivable' else self.env._('Payable')
             prefix = [kind, name, group['currency'].name]
             rows.append(prefix + [amount(group[key]) for key in ('opening', 'debit', 'credit', 'closing', 'residual')]
                         + [f"{group['residual_currency']:.{group['currency'].decimal_places}f}"])
             ages.append(prefix + [amount(value) for value in group['aging']])
-        title = Markup('<p>%s / %s 至 %s / 本位币 %s；共 %s 条已过账往来分录。</p>') % (
+        title = Markup(self.env._('<p>%s / %s to %s / company currency %s. %s posted counterparty journal items.</p>')) % (
             self.company_id.display_name, self.date_from, self.date_to, currency.name, len(data['details']))
-        warning = Markup('<p>账面余额借正贷负；账龄应收借方、应付贷方为正，反向未结单列，不自动认定为预收预付。'
-                         '无到期日按记账日计算；截止日当天到期列未到期。原币按币种分组。'
-                         '按当前有效凭证及核销关系回算，撤销核销或回溯改账后须重新生成；本结果不是历史冻结快照。</p>')
+        warning = Markup(self.env._(
+            '<p>Book balances show debits as positive and credits as negative. Aging shows debit receivables and '
+            'credit payables as positive. Reverse open items are shown separately without classifying them as '
+            'advances. The accounting date is used when there is no due date, and items due on the cutoff date '
+            'are not overdue. Foreign amounts are grouped by currency. The statement is calculated from current '
+            'posted entries and reconciliations. Regenerate it after unreconciliation or backdated changes.</p>'
+        ))
         if frozen:
-            warning = Markup('<p>此为保存时按当时有效凭证和核销关系生成的固定快照，后续变更不改写本结果。账面余额借正贷负；账龄应付贷方为正，反向未结单列。无到期日按记账日；当天到期列未到期；原币按币种分组。</p>')
-        return title + warning + table(['类别', '往来单位', '原币', '期初', '本期借方', '本期贷方', '期末', '截止日未结本币', '截止日未结原币'], rows) + table(['类别', '往来单位', '原币'] + age_labels[:6], ages)
+            warning = Markup(self.env._(
+                '<p>This snapshot reflects the entries and reconciliations in effect when it was saved. Later '
+                'changes do not overwrite it. Book balances show debits as positive and credits as negative. Aging '
+                'shows credit payables as positive and reverse open items separately. The accounting date is used '
+                'for missing due dates, items due on the cutoff date are not overdue, and foreign amounts are '
+                'grouped by currency.</p>'
+            ))
+        return title + warning + table([self.env._('Type'), self.env._('Counterparty'), self.env._('Foreign Currency'), self.env._('Opening Balance'), self.env._('Period Debit'), self.env._('Period Credit'), self.env._('Closing Balance'), self.env._('Open in Company Currency at Cutoff'), self.env._('Open in Original Currency at Cutoff')], rows) + table([self.env._('Type'), self.env._('Counterparty'), self.env._('Foreign Currency')] + age_labels[:6], ages)
 
     def _statement_csv(self, data):
         age_labels = self._age_labels()
         stream = io.StringIO()
         writer = csv.writer(stream)
-        writer.writerow(['日期', '凭证', '分录ID', '科目', '往来单位', '摘要', '类别', '到期日', '币种',
-                         '借方', '贷方', '原币发生额', '截止日未结本币', '截止日未结原币', '账龄', '期间归属', '公司', '本位币', '开始日期', '截止日期'])
+        writer.writerow([self.env._('Date'), self.env._('Journal Entry'), self.env._('Journal Item ID'), self.env._('Account'), self.env._('Counterparty'), self.env._('Memo'), self.env._('Type'), self.env._('Due Date'), self.env._('Currency'),
+                         self.env._('Debit'), self.env._('Credit'), self.env._('Amount in Original Currency'), self.env._('Open in Company Currency at Cutoff'), self.env._('Open in Original Currency at Cutoff'), self.env._('Aging'), self.env._('Period Classification'), self.env._('Company'), self.env._('Company Currency'), self.env._('Start Date'), self.env._('Cutoff Date')])
         for item in data['details']:
             line = item['line']
             labels = [line.move_id.name, line.account_id.display_name, line.partner_id.display_name or '', line.name or '']
             values = [line.date, labels[0], line.id, labels[1], labels[2], labels[3],
-                             '应收' if line.account_id.account_type == 'asset_receivable' else '应付',
+                             self.env._('Receivable') if line.account_id.account_type == 'asset_receivable' else self.env._('Payable'),
                              line.date_maturity or '', line.currency_id.name, line.debit, line.credit,
                              line.amount_currency, item['residual'], item['residual_currency'], age_labels[item['bucket']],
-                             '期初历史' if line.date < self.date_from else '本期', self.company_id.display_name,
+                             self.env._('Opening History') if line.date < self.date_from else self.env._('Current Period'), self.company_id.display_name,
                              self.company_id.currency_id.name, self.date_from, self.date_to]
             # Protect all text cells, including company and currency labels; keep numbers numeric.
             writer.writerow(["'" + value if isinstance(value, str) and value.lstrip().startswith(('=', '+', '-', '@'))
@@ -148,27 +158,27 @@ class PartnerStatement(models.TransientModel):
 
     account_type = fields.Selection(ACCOUNT_TYPES, string='Partner Type', default='both', required=True)
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company, required=True, readonly=True)
-    date_from = fields.Date(string='开始日期', required=True, default=lambda self: fields.Date.today().replace(day=1))
-    date_to = fields.Date(string='截止日期', required=True, default=fields.Date.today)
-    partner_ids = fields.Many2many('res.partner', string='往来单位', help='留空查询全部；指定时按所选联系人精确筛选，不自动合并子联系人。')
-    result = fields.Html(string='对账与账龄', readonly=True)
-    result_file = fields.Binary(string='下载明细 CSV', readonly=True, attachment=False)
+    date_from = fields.Date(string='Start Date', required=True, default=lambda self: fields.Date.today().replace(day=1))
+    date_to = fields.Date(string='Cutoff Date', required=True, default=fields.Date.today)
+    partner_ids = fields.Many2many('res.partner', string='Counterparty', help='Leave blank to include all counterparties. Selecting contacts filters those exact contacts without grouping their child contacts.')
+    result = fields.Html(string='Statement and Aging', readonly=True)
+    result_file = fields.Binary(string='Download Details (CSV)', readonly=True, attachment=False)
     result_filename = fields.Char(default='partner-statement.csv', readonly=True)
 
     def action_generate(self):
         data = self._statement_data()
         self.write({'result': self._statement_html(data), 'result_file': BinaryBytes(self._statement_csv(data))})
-        return {'type': 'ir.actions.act_window', 'name': self.env._('客商对账与账龄'),
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Partner Statements and Aging'),
                 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
 
     def action_save_snapshot(self):
         snapshot = self.env['qing.statement.snapshot']._from_wizard(self)
-        return {'type': 'ir.actions.act_window', 'name': self.env._('客商对账快照'),
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Partner Statement Snapshot'),
                 'res_model': snapshot._name, 'res_id': snapshot.id, 'view_mode': 'form', 'target': 'current'}
 
     def action_open_lines(self):
         domain = self._statement_domain()
-        return {'type': 'ir.actions.act_window', 'name': self.env._('对账范围分录'),
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Statement Journal Items'),
                 'res_model': 'account.move.line', 'view_mode': 'list,form', 'domain': domain}
 
     def write(self, values):

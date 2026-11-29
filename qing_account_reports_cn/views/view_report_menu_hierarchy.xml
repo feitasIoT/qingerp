@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reassert the intended placement under Reporting > Financial Statements on module upgrades. -->
+    <record id="menu_balance_sheet" model="ir.ui.menu">
+        <field name="parent_id" ref="account.account_reports_legal_statements_menu"/>
+    </record>
+    <record id="menu_profit_statement" model="ir.ui.menu">
+        <field name="parent_id" ref="account.account_reports_legal_statements_menu"/>
+    </record>
+    <record id="menu_cash_flow" model="ir.ui.menu">
+        <field name="parent_id" ref="account.account_reports_legal_statements_menu"/>
+    </record>
+</odoo>

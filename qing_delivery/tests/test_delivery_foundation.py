@@ -11,15 +11,12 @@ class TestDeliveryFoundation(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
-        cls.shibei = cls.env.ref('qing_address_cn.district_370203')
-        cls.subdistrict = cls.env['qing.address.cn.subdistrict'].search(
-            [('district_id', '=', cls.shibei.id)], limit=1)
         cls.customer = cls.env['res.partner'].create({
-            'name': 'Zhang San',
-            'qing_cn_subdistrict_id': cls.subdistrict.id,
+            'name': 'Delivery Customer',
+            'country_id': cls.env.ref('base.us').id,
+            'city': 'Boston',
             'street': 'Test Road 88',
-            'phone': '+86 131-2345-6789',
-            'zip': '266000',
+            'phone': '+1 617 555 0110',
         })
         cls.foreign = cls.env['res.partner'].create({
             'name': 'John Doe',
@@ -56,17 +53,6 @@ class TestDeliveryFoundation(TransactionCase):
                 'location_dest_id': cls.env.ref('stock.stock_location_customers').id,
             })],
         })
-
-    def test_china_contact_uses_structured_address(self):
-        values = self.carrier._qing_contact_values(self.customer)
-        self.assertEqual(values['province'], self.customer.state_id.name)
-        self.assertEqual(values['district'], self.shibei.name)
-        self.assertEqual(values['subdistrict'], self.subdistrict.name)
-        self.assertEqual(values['phone'], '13123456789')
-        self.assertEqual(values['country_code'], 'CN')
-        self.assertTrue(values['address'].startswith(self.customer.state_id.name))
-        self.assertIn(self.shibei.name + self.subdistrict.name, values['address'])
-        self.assertTrue(values['address'].endswith('Test Road 88'))
 
     def test_foreign_contact_keeps_international_phone(self):
         values = self.carrier._qing_contact_values(self.foreign)

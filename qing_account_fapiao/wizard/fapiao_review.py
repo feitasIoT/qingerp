@@ -15,6 +15,7 @@ class FapiaoReview(models.TransientModel):
     def _check_scope(self):
         self.ensure_one()
         self.check_access('write')
+        self.company_id._qing_check_fapiao_country()
         if not self.env.user.has_group('account.group_account_manager'):
             raise AccessError(self.env._('Only accounting administrators can review tax invoice differences.'))
         if self.company_id != self.env.company:
@@ -101,6 +102,10 @@ class FapiaoReview(models.TransientModel):
     line_ids = fields.One2many('qing.fapiao.review.line', 'review_id', string='Differences', readonly=True)
     partner_id = fields.Many2one('res.partner', string='Partner')
     source_count = fields.Integer(string='Documents Checked', readonly=True)
+
+    @api.constrains('company_id')
+    def _check_qing_fapiao_country(self):
+        self.company_id._qing_check_fapiao_country()
 
     @api.model_create_multi
     def create(self, vals_list):

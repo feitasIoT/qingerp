@@ -6,7 +6,9 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_upload_fapiao" type="object" string="Upload Issued Tax Invoice" groups="account.group_account_manager" invisible="state != 'sale'"/>
+                <field name="qing_fapiao_upload_eligible" invisible="1" groups="account.group_account_manager"/>
+                <button name="action_upload_fapiao" type="object" string="Upload Issued Tax Invoice"
+                        groups="account.group_account_manager" invisible="not qing_fapiao_upload_eligible or state != 'sale'"/>
             </xpath>
         </field>
     </record>

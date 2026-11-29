@@ -1,0 +1,204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 05:26+0000\n"
+"PO-Revision-Date: 2026-11-27 05:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Already imported"
+msgstr "已导入"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Amount"
+msgstr "金额"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__journal_id
+msgid "Bank Journal"
+msgstr "银行日记账"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Bank reference"
+msgstr "银行流水号"
+
+#. module: qing_account_ofx
+#: model_terms:ir.ui.view,arch_db:qing_account_ofx.view_qing_bank_import_ofx_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__bank_account
+msgid "Confirm bank account number"
+msgstr "确认本方银行账号"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Date"
+msgstr "日期"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Description"
+msgstr "摘要"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__filename
+msgid "Filename"
+msgstr "文件名"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__allow_suspected
+msgid "I verified the possible duplicates are distinct transactions"
+msgstr "我已确认疑似重复项是独立交易"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__id
+msgid "ID"
+msgstr "编号"
+
+#. module: qing_account_ofx
+#: model_terms:ir.ui.view,arch_db:qing_account_ofx.view_qing_bank_import_ofx_form
+msgid "Import"
+msgstr "导入"
+
+#. module: qing_account_ofx
+#: model_terms:ir.ui.view,arch_db:qing_account_ofx.view_qing_bank_import_ofx_form
+msgid "Import Bank File"
+msgstr "导入银行文件"
+
+#. module: qing_account_ofx
+#: model:ir.actions.act_window,name:qing_account_ofx.action_qing_bank_import_ofx
+msgid "Import Bank File (OFX/QFX)"
+msgstr "导入银行文件（OFX/QFX）"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__file
+msgid "OFX / QFX File"
+msgstr "OFX / QFX 文件"
+
+#. module: qing_account_ofx
+#: model:ir.model,name:qing_account_ofx.model_qing_bank_import_ofx
+msgid "OFX/QFX Bank File Import"
+msgstr "OFX/QFX 银行文件导入"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Only accounting managers can import bank files."
+msgstr "仅财务管理员可以导入银行文件。"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Possible duplicate"
+msgstr "疑似重复"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__preview
+#: model_terms:ir.ui.view,arch_db:qing_account_ofx.view_qing_bank_import_ofx_form
+msgid "Preview"
+msgstr "预览"
+
+#. module: qing_account_ofx
+#: model:ir.model.fields,field_description:qing_account_ofx.field_qing_bank_import_ofx__preview_token
+msgid "Preview Token"
+msgstr "预览令牌"
+
+#. module: qing_account_ofx
+#: model:ir.module.module,summary:base.module_qing_account_ofx
+msgid "Preview and import bank files into QingERP Community"
+msgstr "在 QingERP 社区版预览及导入银行文件"
+
+#. module: qing_account_ofx
+#: model:ir.module.module,shortdesc:base.module_qing_account_ofx
+msgid "Qing Bank File Import (OFX/QFX)"
+msgstr "Qing 银行文件导入（OFX/QFX）"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Ready"
+msgstr "可导入"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "Review"
+msgstr "复核"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid ""
+"The account number inside the file does not match the confirmed bank account."
+msgstr "文件内的账户号码与确认的本方银行账号不一致。"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "The bank file currency does not match the journal."
+msgstr "银行文件币种与日记账不一致。"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid "The file contains an amount with excess currency precision."
+msgstr "文件中有金额超出币种精度。"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid ""
+"This file contains a bank correction. Review the original entry with "
+"accounting before importing."
+msgstr "文件含有银行更正指令。导入前请与财务核对原凭证。"
+
+#. module: qing_account_ofx
+#. odoo-python
+#: code:addons/qing_account_ofx/wizard/bank_import_ofx.py:0
+msgid ""
+"Upload an OFX or QFX file for one checking or savings account, within 1 MiB "
+"and 2,000 transactions."
+msgstr "请上传一个支票或储蓄账户的 OFX 或 QFX 文件，最多 1 MiB、2,000 笔交易。"

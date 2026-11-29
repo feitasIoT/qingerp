@@ -525,7 +525,6 @@ msgstr "请从来源账单重新创建申请，以重新校验可用额度。"
 
 #. module: qing_account_fapiao
 #. odoo-python
-#: code:addons/qing_account_fapiao/models/account_move.py:0
 #: code:addons/qing_account_fapiao/models/fapiao_request.py:0
 msgid "Only accounting administrators can process invoice requests."
 msgstr "仅财务管理员可处理开票申请。"
@@ -1077,3 +1076,15 @@ msgstr "已撤销"
 #: model:ir.model.fields.selection,name:qing_account_fapiao.selection__qing_fapiao_allocation__state__confirmed
 msgid "Confirmed"
 msgstr "已确认"
+
+#. module: qing_account_fapiao
+#. odoo-python
+#: code:addons/qing_account_fapiao/models/account_move.py:0
+msgid "Only accounting administrators can process tax invoices."
+msgstr "仅财务管理员可处理税票。"
+
+#. module: qing_account_fapiao
+#. odoo-python
+#: code:addons/qing_account_fapiao/models/res_company.py:0
+msgid "Chinese tax invoices require a company with China as its fiscal country."
+msgstr "中国税票仅适用于财税所属国家为中国的公司。"

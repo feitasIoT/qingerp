@@ -22,4 +22,20 @@
     <record id="account.menu_action_account_form" model="ir.ui.menu">
         <field name="group_ids" eval="[Command.link(ref('account.group_account_manager'))]"/>
     </record>
+
+    <!-- Period-end work shares the native closing group. Rename it for clarity and
+         expose it to Community accounting managers like the entries above. -->
+    <record id="account.account_closing_menu" model="ir.ui.menu">
+        <field name="name" model="res.lang"
+               eval="{'en_US': 'Period Closing', 'zh_CN': '期末处理'} if obj().search_count([('code', '=', 'zh_CN'), ('active', '=', True)]) else {'en_US': 'Period Closing'}"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_manager'))]"/>
+    </record>
+
+    <!-- Daily work is grouped by subject; setup records live under Configuration. -->
+    <menuitem id="menu_bank_root" name="Bank" parent="account.menu_finance_entries"
+              sequence="10" groups="account.group_account_manager"/>
+    <menuitem id="menu_partner_statement_root" name="Partner Statements" parent="account.menu_finance_entries"
+              sequence="12" groups="account.group_account_manager"/>
+    <menuitem id="menu_bank_configuration" name="Bank" parent="account.menu_finance_configuration"
+              sequence="12" groups="account.group_account_manager"/>
 </odoo>

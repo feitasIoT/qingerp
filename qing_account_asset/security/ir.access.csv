@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_schedule_manager,account.schedule.manager,qing.account.schedule,account.group_account_manager,crud,
+access_account_schedule_readonly,account.schedule.readonly,qing.account.schedule,account.group_account_readonly,r,
+account_schedule_company,account.schedule.company,qing.account.schedule,,crud,"[('company_id', 'in', company_ids)]"

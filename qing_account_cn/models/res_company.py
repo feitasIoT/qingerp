@@ -15,12 +15,18 @@ CHINA_CHARTS = ('cn', 'cn_large_bis')
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
+    def _qing_cn_applies(self):
+        self.ensure_one()
+        return self.qing_cn_fiscal_company
+
     def _qing_cn_check_configuration_access(self):
         if not self.env.user.has_group('account.group_account_manager'):
             raise AccessError(self.env._('仅财务管理员可以维护或检查核算配置。'))
         self.check_access('read')
         if self - self.env.companies:
             raise AccessError(self.env._('请先切换到已授权的目标公司。'))
+        if any(not company._qing_cn_applies() for company in self):
+            raise AccessError(self.env._('Chinese accounting settings require a company with China as its fiscal country.'))
 
     def _qing_cn_configuration_issues(self):
         """Inspect saved setup; never install a chart or change accounting data."""

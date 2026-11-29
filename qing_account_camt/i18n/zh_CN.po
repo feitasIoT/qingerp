@@ -1,0 +1,141 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_account_camt
+#: model_terms:ir.ui.view,arch_db:qing_account_camt.view_qing_bank_import_camt_form
+#: model:ir.actions.act_window,name:qing_account_camt.action_qing_bank_import_camt
+msgid "Import CAMT.053 Statement"
+msgstr "导入 CAMT.053 对账单"
+
+#. module: qing_account_camt
+#: model:ir.model,name:qing_account_camt.model_qing_bank_import_camt
+msgid "CAMT.053 Bank Statement Import"
+msgstr "CAMT.053 银行对账单导入"
+
+#. module: qing_account_camt
+#: model:ir.model.fields,field_description:qing_account_camt.field_qing_bank_import_camt__file
+msgid "CAMT.053 XML File"
+msgstr "CAMT.053 XML 文件"
+
+#. module: qing_account_camt
+#: model:ir.model.fields,field_description:qing_account_camt.field_qing_bank_import_camt__journal_id
+msgid "Bank Journal"
+msgstr "银行日记账"
+
+#. module: qing_account_camt
+#: model:ir.model.fields,field_description:qing_account_camt.field_qing_bank_import_camt__bank_account
+msgid "Confirm Own Bank Account Number"
+msgstr "确认本方银行账号"
+
+#. module: qing_account_camt
+#: model:ir.model.fields,field_description:qing_account_camt.field_qing_bank_import_camt__preview
+msgid "Preview Results"
+msgstr "预览结果"
+
+#. module: qing_account_camt
+#: model:ir.model.fields,field_description:qing_account_camt.field_qing_bank_import_camt__allow_suspected
+msgid "I verified that the possible duplicates are distinct transactions. Import them."
+msgstr "已核实疑似重复的记录是不同交易，仍要导入。"
+
+#. module: qing_account_camt
+#: model_terms:ir.ui.view,arch_db:qing_account_camt.view_qing_bank_import_camt_form
+msgid "Preview"
+msgstr "预览"
+
+#. module: qing_account_camt
+#: model_terms:ir.ui.view,arch_db:qing_account_camt.view_qing_bank_import_camt_form
+msgid "Import"
+msgstr "导入"
+
+#. module: qing_account_camt
+#: model_terms:ir.ui.view,arch_db:qing_account_camt.view_qing_bank_import_camt_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT statement is missing its account identifier or statement ID."
+msgstr "CAMT 对账单缺少银行账号或对账单编号。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT file contains an invalid currency or transaction amount."
+msgstr "CAMT 文件包含无效的币种或交易金额。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "A booked CAMT transaction has no valid booking date."
+msgstr "一笔已入账的 CAMT 交易缺少有效记账日期。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "An entry currency disagrees with its CAMT statement account currency."
+msgstr "交易币种与 CAMT 对账单账号的币种不一致。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "Import statements for one bank account at a time."
+msgstr "每次请导入同一个银行账号的对账单。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "A CAMT transaction has an invalid credit or debit direction."
+msgstr "CAMT 交易的借记或贷记方向无效。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT file has no booked transactions."
+msgstr "CAMT 文件中没有已入账的交易。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "A CAMT transaction has an unsupported booking status."
+msgstr "CAMT 交易包含无法识别的入账状态。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "Upload a CAMT.053.001.02 or CAMT.053.001.08 XML file within 8 MiB and 2,000 entries."
+msgstr "请上传 CAMT.053.001.02 或 CAMT.053.001.08 XML 文件，大小不超过 8 MiB，交易不超过 2,000 笔。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The account number in the CAMT statement differs from the confirmed bank account."
+msgstr "CAMT 文件中的银行账号与已确认的本方账号不一致。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT statement currency differs from the journal currency."
+msgstr "CAMT 对账单币种与银行日记账币种不一致。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "Enable the foreign currencies shown in the CAMT file before importing."
+msgstr "请先启用 CAMT 文件中的外币，再执行导入。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT file contains an amount with excess currency precision."
+msgstr "CAMT 文件中的金额超出币种精度。"
+
+#. module: qing_account_camt
+#. odoo-python
+#: code:addons/qing_account_camt/wizard/bank_import_camt.py:0
+msgid "The CAMT file contains a foreign amount with excess currency precision."
+msgstr "CAMT 文件中的原币金额超出币种精度。"

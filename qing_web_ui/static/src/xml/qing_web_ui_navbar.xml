@@ -30,9 +30,13 @@
             </div>
         </xpath>
         <xpath expr="//div[hasclass('o_navbar_breadcrumbs')]" position="after">
-            <button t-if="!this.ui.isSmall" class="o_qing_command_search" type="button" aria-label="Search menus and commands" t-on-click="this.openQingCommandPalette">
+            <button t-if="!this.ui.isSmall" class="o_qing_command_search" type="button" aria-label="Search menus and commands"
+                    t-att-aria-keyshortcuts="this.qingCommandShortcut" t-on-click="this.openQingCommandPalette">
                 <i class="oi" data-icon="search" aria-hidden="true"/>
-                <span>Search menus and commands…</span>
+                <span class="o_qing_command_search__label">Search menus and commands…</span>
+                <span class="o_qing_command_search__keys o_qing_cmd_keys" aria-hidden="true">
+                    <kbd t-foreach="this.qingCommandKeys" t-as="key" t-key="key_index" t-out="key.label"/>
+                </span>
             </button>
         </xpath>
         <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
